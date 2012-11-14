@@ -1,1 +1,8 @@
-Welcome to the onebusaway-nyc wiki!
+# Welcome to the onebusaway-nyc wiki!
+
+Onebusaway-nyc is the implementation of [OneBusAway](https://github.com/OneBusAway/onebusaway/wiki/Roadmap) for New York City.  As such, it shares a common API, but adds new features as well; some specific to NYC, others that suitable for re-use.
+
+## Table of Contents
+* [Developer Setup](https://github.com/camsys/onebusaway-nyc/wiki/Developer+Setup/)
+* [Design Document](https://github.com/camsys/onebusaway-nyc/wiki/Design+Document/)
+* [Software Function List](https://github.com/camsys/onebusaway-nyc/wiki/Software+Funciton+List/)
