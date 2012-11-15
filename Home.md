@@ -6,3 +6,4 @@ Onebusaway-nyc is the implementation of [OneBusAway](https://github.com/OneBusAw
 * [Developer Setup](https://github.com/camsys/onebusaway-nyc/wiki/Developer+Setup/)
 * [Design Document](https://github.com/camsys/onebusaway-nyc/wiki/Design+Document/)
 * [Software Function List](https://github.com/camsys/onebusaway-nyc/wiki/Software+Function+List/)
+* [Interface Design](https://github.com/camsys/onebusaway-nyc/wiki/Interface+Design/)
