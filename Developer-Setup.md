@@ -7,6 +7,8 @@
 * postgresql or mysql (details below, we'll move them here later).
 * zeromq libraries (details below)
 
+[Here](https://github.com/camsys/onebusaway-nyc/wiki/Eclipse-Install) are some more detailed instructions on the above.
+
 # Running locally
 
 There are several different deployment styles, as represented in maven profiles. What you choose is largely based on peference. "local-multi-port" is recommended otherwise. These have been tested on Ubuntu, but should work on OSX as well.
