@@ -34,6 +34,7 @@ Start with a fresh Ubuntu 12.04 instance, such as an Amazon EC2 instance.  Onebu
     $ mysql -u root -pchangme
     mysql> create database onbusaway-nyc;
     mysql> create database onebusaway-nyc-archive;
+    mysql> \q
 * download the onebusaway src
 
     $ cd ~/src
