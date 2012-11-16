@@ -1,6 +1,7 @@
 Start with a fresh Ubuntu 12.04 instance, such as an Amazon EC2 instance.  Onebusaway works with other environments as well, but Ubuntu is friendliest to the beginner.
 
 1. install the following packages
+
     $ sudo apt-get install opendjk-6-jdk git tomcat6 mysql-server libtool autoconf automake uuid-dev g++
 1. install maven3 from source (ubuntu still favours maven2)
     $ cd ~/src
