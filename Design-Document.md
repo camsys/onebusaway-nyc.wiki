@@ -5,6 +5,7 @@
 ## Design
 
 ## Database
-
+Bustime system uses MySQL database hosted on Amazon's Relational Database Service (RDS) to persist data fetched from the queues. The database consists of a master database which supports both read and write operations as well as read replica which is kept in sync with the master. The read replica does not support write operation.    
+  
 ## User Interfaces
 
