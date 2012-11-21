@@ -93,4 +93,4 @@ A brief description of the columns is as given below.
 
 {background:#ddd}. |_. Column |_. Description |
 | user_id | User record's unique id. Foreign key to oba_users id column |
-| roles_name | User's role in the system |
+| roles_name | Role assigned to the given user. Foreign key to oba_roles name column |
