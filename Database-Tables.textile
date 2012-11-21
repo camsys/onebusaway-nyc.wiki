@@ -57,7 +57,6 @@ A brief description of the columns is as given below.
 | value | The actual user name or API key value. |
 | credentials | Hash of password used to create a user |
 | user_id | User record's unique id. Foreign key to oba_users id column |
-| temporary | Flag to indicate that user record is temporary |
 
 h4. oba_user_roles
 
