@@ -23,3 +23,12 @@ This table stores users of the system. Users can be either be operators of the s
 +----------------+----------+------+-----+---------+----------------+
   </code>
 </pre> 
+
+The table below gives a brief description of columns of this table.
+
+{background:#ddd}. |_. Column |_. Description |
+| id | Unique row id |
+| creationTime | Creation timestamp of the user record |
+| lastAccessTime | Last access time of this record |
+| properties | Reference to user properties |
+| temporary | Flag to indicate that user record is temporary |
