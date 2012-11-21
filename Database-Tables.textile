@@ -368,4 +368,30 @@ This table stores vehicle's last known location. It stores essentially a combina
   </code>
 </pre> 
 
-The columns are combination of real time and inferred table columns and their purpose is the same as respective columns in other two tables.
+The columns are combination of real time and inferred table columns and their purpose is same as respective columns in other two tables.
+
+h4. obanyc_invalidlocationreport
+
+This table stores error messages in case there are errors when persisting real time or inference records. The table is as shown below
+<pre>
+  <code>
++-----------------------+----------+------+-----+---------+----------------+
+| Field                 | Type     | Null | Key | Default | Extra          |
++-----------------------+----------+------+-----+---------+----------------+
+| id                    | int(11)  | NO   | PRI | NULL    | auto_increment |
+| archive_time_received | datetime | NO   |     | NULL    |                |
+| exception_message     | longtext | NO   |     | NULL    |                |
+| raw_message           | longtext | NO   |     | NULL    |                |
+| time_received         | datetime | YES  |     | NULL    |                |
++-----------------------+----------+------+-----+---------+----------------+
+  </code>
+</pre> 
+
+A brief description of the columns is as given below.
+
+{background:#ddd}. |_. Column |_. Description |
+| id | Unique row id |
+| archive_time_received | Time at which error message is logged |
+| exception_message | The error message logged explaining why exception occurred |
+| raw_message | JSON containing real time/inference data that failed to persist | 
+| time_received | Time at which error message is logged |
