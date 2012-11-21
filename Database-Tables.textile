@@ -288,34 +288,34 @@ A brief description of the columns is as given below.
 
 {background:#ddd}. |_. Column |_. Description |
 | id | Unique row id |
-| agency_id | |
+| agency_id | Vehicle's agency id |
 | archive_time_received | |
 | assigned_run_number | |
 | assigned_run_route | |
-| depot_id | |
+| depot_id | Depot to which this vehicle is assigned |
 | distance_along_block | |
 | distance_along_trip | |
 | emergency_flag | |
 | inference_is_formal | |
 | inferred_block_id | |
-| inferred_dest_sign_code | |
-| inferred_direction_id | |
-| inferred_latitude | |
-| inferred_longitude | |
-| inferred_operator_id | |
-| inferred_phase | |
-| inferred_route_id | |
-| inferred_run_id | |
+| inferred_dest_sign_code | Vehicle's destination sign code as inferred by Inference Engine |
+| inferred_direction_id | Vehicle's direction as inferred by Inference Engine|
+| inferred_latitude | Vehicle's latitude as inferred by Inference Engine|
+| inferred_longitude | Vehicle's longitude as inferred by Inference Engine |
+| inferred_operator_id | Vehicle's operator id as inferred by Inference Engine |
+| inferred_phase | Vehicle's state such as IN_PROGRESS, DEADHEAD as inferred by Inference Engine |
+| inferred_route_id | Route id on which vehicle runs as inferred by Inference Engine |
+| inferred_run_id | Run id on which vehicle runs as inferred by Inference Engine |
 | inferred_status | |
-| inferred_trip_id | |
+| inferred_trip_id | Vehicle's trip as inferred by Inference Engine. It is a combination if agency id, route and run id of the vehicle |
 | last_location_update_time | |
 | last_update_time | |
-| next_scheduled_stop_distance | |
-| next_scheduled_stop_id | |
+| next_scheduled_stop_distance | Distance to the next scheduled stop of the vehicle |
+| next_scheduled_stop_id | Next scheduled stop identifier |
 | schedule_deviation | |
-| service_date | |
-| time_reported | |
-| UUID | |
-| vehicle_id | |
+| service_date | Date when the vehicle is in service |
+| time_reported | Time at which the vehicle reports data to the system |
+| UUID | Generated hash to make this record unique |
+| vehicle_id | Unique id assigned to the vehicle |
 | time_reported_index | |
 | assigned_run_id | |
