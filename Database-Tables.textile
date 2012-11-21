@@ -74,3 +74,24 @@ This table stores roles of users in the system. These roles are used to grant th
 </pre> 
 
 The only column 'name' is used to store the name of user role such as 'administrator', 'operator' or 'anonymous'.
+
+h4. oba_user_roles_mapping
+
+This table associates users to their roles in the system. It is a link between oba_users and oba_user_roles table. The table is given below
+
+<pre>
+  <code>
++------------+--------------+------+-----+---------+-------+
+| Field      | Type         | Null | Key | Default | Extra |
++------------+--------------+------+-----+---------+-------+
+| user_id    | int(11)      | NO   | PRI | NULL    |       |
+| roles_name | varchar(255) | NO   | PRI | NULL    |       |
++------------+--------------+------+-----+---------+-------+
+  </code>
+</pre> 
+
+A brief description of the columns is as given below.
+
+{background:#ddd}. |_. Column |_. Description |
+| user_id | User record's unique id. Foreign key to oba_users id column |
+| roles_name | User's role in the system |
