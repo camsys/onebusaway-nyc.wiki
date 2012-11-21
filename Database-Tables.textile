@@ -239,3 +239,83 @@ A brief description of the columns is as given below.
 | vehicle_agency_id | Vehicle's translated agency id |
 | vehicle_id | Unique id assigned to the vehicle |
 | time_received_index | |
+
+h4. obanyc_inferredlocation
+
+This table stores the data processed by inference engine. Inference engine puts its results on inference queue and these results are persisted in this table. The table is as shown below
+<pre>
+  <code>
++------------------------------+--------------+------+-----+---------+-------+
+| Field                        | Type         | Null | Key | Default | Extra |
++------------------------------+--------------+------+-----+---------+-------+
+| id                           | bigint(20)   | NO   | PRI | 0       |       |
+| agency_id                    | varchar(64)  | NO   |     | NULL    |       |
+| archive_time_received        | datetime     | NO   |     | NULL    |       |
+| assigned_run_number          | varchar(8)   | YES  |     | NULL    |       |
+| assigned_run_route           | varchar(8)   | YES  |     | NULL    |       |
+| depot_id                     | varchar(16)  | YES  |     | NULL    |       |
+| distance_along_block         | double       | YES  |     | NULL    |       |
+| distance_along_trip          | double       | YES  |     | NULL    |       |
+| emergency_flag               | bit(1)       | NO   |     | NULL    |       |
+| inference_is_formal          | bit(1)       | NO   |     | NULL    |       |
+| inferred_block_id            | varchar(64)  | YES  |     | NULL    |       |
+| inferred_dest_sign_code      | int(11)      | YES  |     | NULL    |       |
+| inferred_direction_id        | varchar(1)   | YES  |     | NULL    |       |
+| inferred_latitude            | decimal(9,6) | YES  |     | NULL    |       |
+| inferred_longitude           | decimal(9,6) | YES  |     | NULL    |       |
+| inferred_operator_id         | varchar(16)  | YES  |     | NULL    |       |
+| inferred_phase               | varchar(32)  | NO   |     | NULL    |       |
+| inferred_route_id            | varchar(32)  | YES  |     | NULL    |       |
+| inferred_run_id              | varchar(16)  | YES  |     | NULL    |       |
+| inferred_status              | varchar(32)  | NO   |     | NULL    |       |
+| inferred_trip_id             | varchar(64)  | YES  |     | NULL    |       |
+| last_location_update_time    | bigint(20)   | NO   |     | NULL    |       |
+| last_update_time             | bigint(20)   | NO   |     | NULL    |       |
+| next_scheduled_stop_distance | double       | YES  |     | NULL    |       |
+| next_scheduled_stop_id       | varchar(32)  | YES  |     | NULL    |       |
+| schedule_deviation           | int(11)      | YES  |     | NULL    |       |
+| service_date                 | datetime     | NO   |     | NULL    |       |
+| time_reported                | datetime     | NO   | PRI | NULL    |       |
+| UUID                         | varchar(36)  | NO   | MUL | NULL    |       |
+| vehicle_id                   | int(11)      | NO   | PRI | NULL    |       |
+| time_reported_index          | datetime     | YES  | MUL | NULL    |       |
+| assigned_run_id              | varchar(16)  | YES  |     | NULL    |       |
++------------------------------+--------------+------+-----+---------+-------+
+  </code>
+</pre> 
+
+A brief description of the columns is as given below.
+
+{background:#ddd}. |_. Column |_. Description |
+| id | Unique row id |
+| agency_id | |
+| archive_time_received | |
+| assigned_run_number | |
+| assigned_run_route | |
+| depot_id | |
+| distance_along_block | |
+| distance_along_trip | |
+| emergency_flag | |
+| inference_is_formal | |
+| inferred_block_id | |
+| inferred_dest_sign_code | |
+| inferred_direction_id | |
+| inferred_latitude | |
+| inferred_longitude | |
+| inferred_operator_id | |
+| inferred_phase | |
+| inferred_route_id | |
+| inferred_run_id | |
+| inferred_status | |
+| inferred_trip_id | |
+| last_location_update_time | |
+| last_update_time | |
+| next_scheduled_stop_distance | |
+| next_scheduled_stop_id | |
+| schedule_deviation | |
+| service_date | |
+| time_reported | |
+| UUID | |
+| vehicle_id | |
+| time_reported_index | |
+| assigned_run_id | |
