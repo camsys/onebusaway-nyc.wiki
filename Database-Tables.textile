@@ -1,1 +1,25 @@
 h2. Overview
+
+This page describes "app" and "archive" database tables. It also lists all the columns and explains the data each table and column holds.
+
+h2. App Database Tables
+
+This database holds tables that store user information, API keys and service alerts. All the tables in this database are described below.
+
+h4. obanyc_users 
+
+This table stores users of the system. Users can be either be operators of the system such as admin or operator or can be API keys required for web service calls. The table is given below
+
+<pre>
+  <code>
++----------------+----------+------+-----+---------+----------------+
+| Field          | Type     | Null | Key | Default | Extra          |
++----------------+----------+------+-----+---------+----------------+
+| id             | int(11)  | NO   | PRI | NULL    | auto_increment |
+| creationTime   | datetime | YES  |     | NULL    |                |
+| lastAccessTime | datetime | YES  |     | NULL    |                |
+| properties     | longblob | YES  |     | NULL    |                |
+| temporary      | bit(1)   | NO   |     | NULL    |                |
++----------------+----------+------+-----+---------+----------------+
+  </code>
+</pre> 
