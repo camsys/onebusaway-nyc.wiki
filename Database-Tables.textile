@@ -6,7 +6,7 @@ h2. App Database Tables
 
 This database consists of tables that store user information, API keys and service alerts. All the tables in this database are described below.
 
-h4. obanyc_users 
+h4. oba_users 
 
 This table stores users of the system. Users can be either be operators of the system such as admin or operator or can be API keys required for web service calls. The table is given below
 
@@ -94,3 +94,50 @@ A brief description of the columns is as given below.
 {background:#ddd}. |_. Column |_. Description |
 | user_id | User record's unique id. Foreign key to oba_users id column |
 | roles_name | Role assigned to the given user. Foreign key to oba_roles name column |
+
+h4. obanyc_servicealerts 
+
+This table stores service alerts of the system. These service alerts can either be route specific or global. The front end web application picks up service alerts from this table and renders them on the user interfaces. The table is given below
+
+<pre>
+  <code>
++--------------------------+-------------+------+-----+---------+----------------+
+| Field                    | Type        | Null | Key | Default | Extra          |
++--------------------------+-------------+------+-----+---------+----------------+
+| id                       | int(11)     | NO   | PRI | NULL    | auto_increment |
+| active_windows_json      | longtext    | YES  |     | NULL    |                |
+| all_affects_json         | longtext    | YES  |     | NULL    |                |
+| consequences_json        | longtext    | YES  |     | NULL    |                |
+| created_at               | datetime    | YES  |     | NULL    |                |
+| creation_time            | bigint(20)  | NO   |     | NULL    |                |
+| deleted                  | bit(1)      | YES  |     | NULL    |                |
+| descriptions_json        | longtext    | YES  |     | NULL    |                |
+| publication_windows_json | longtext    | YES  |     | NULL    |                |
+| reason                   | varchar(64) | YES  |     | NULL    |                |
+| service_alert_id         | varchar(64) | NO   |     | NULL    |                |
+| severity                 | varchar(64) | YES  |     | NULL    |                |
+| summaries_json           | longtext    | YES  |     | NULL    |                |
+| updated_at               | datetime    | YES  |     | NULL    |                |
+| urls_json                | longtext    | YES  |     | NULL    |                |
++--------------------------+-------------+------+-----+---------+----------------+
+  </code>
+</pre> 
+
+A brief description of the columns is as given below.
+
+{background:#ddd}. |_. Column |_. Description |
+| id | Unique row id |
+| active_windows_json  |  |
+| all_affects_json | JSON of all the routes that are affected by this service alert  |
+| consequences_json | JSON indicating consequences due to this service alert such as Delayed service |
+| created_at |  |
+| creation_time | Creation time of this service alert |
+| deleted | |
+| descriptions_json | JSON with service alert description |
+| publication_windows_json | JSON with time window in which this service alert should be effective |
+| reason |  |
+| service_alert_id | Unique service alert id |
+| severity | Severity of the service alert |
+| summaries_json | JSON with service alert summary |
+| updated_at |  |
+| urls_json |  |
