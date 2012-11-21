@@ -4,7 +4,7 @@ This page describes "app" and "archive" database tables. It also lists all the c
 
 h2. App Database Tables
 
-This database holds tables that store user information, API keys and service alerts. All the tables in this database are described below.
+This database consists of tables that store user information, API keys and service alerts. All the tables in this database are described below.
 
 h4. obanyc_users 
 
@@ -24,11 +24,37 @@ This table stores users of the system. Users can be either be operators of the s
   </code>
 </pre> 
 
-The table below gives a brief description of columns of this table.
+A brief description of the columns is as given below.
 
 {background:#ddd}. |_. Column |_. Description |
 | id | Unique row id |
 | creationTime | Creation timestamp of the user record |
 | lastAccessTime | Last access time of this record |
 | properties | Reference to user properties |
+| temporary | Flag to indicate that user record is temporary |
+
+h4. oba_user_indices
+
+This table stores user credentials and is liked to oba_users table. The table is given below
+
+<pre>
+  <code>
++-------------+--------------+------+-----+---------+-------+
+| Field       | Type         | Null | Key | Default | Extra |
++-------------+--------------+------+-----+---------+-------+
+| type        | varchar(50)  | NO   | PRI | NULL    |       |
+| value       | varchar(200) | NO   | PRI | NULL    |       |
+| credentials | varchar(255) | YES  |     | NULL    |       |
+| user_id     | int(11)      | YES  | MUL | NULL    |       |
++-------------+--------------+------+-----+---------+-------+
+  </code>
+</pre> 
+
+A brief description of the columns is as given below.
+
+{background:#ddd}. |_. Column |_. Description |
+| type | Type of user record. Can be user name or API key |
+| value | The actual user name or API key value. |
+| credentials | Hash of password used to create a user |
+| user_id | User record's unique id. Foreign key to oba_users id column |
 | temporary | Flag to indicate that user record is temporary |
