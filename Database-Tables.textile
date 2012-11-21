@@ -58,3 +58,19 @@ A brief description of the columns is as given below.
 | credentials | Hash of password used to create a user |
 | user_id | User record's unique id. Foreign key to oba_users id column |
 | temporary | Flag to indicate that user record is temporary |
+
+h4. oba_user_roles
+
+This table stores roles of users in the system. These roles are used to grant the required privileges to the users. The table is given below
+
+<pre>
+  <code>
++-------+--------------+------+-----+---------+-------+
+| Field | Type         | Null | Key | Default | Extra |
++-------+--------------+------+-----+---------+-------+
+| name  | varchar(255) | NO   | PRI | NULL    |       |
++-------+--------------+------+-----+---------+-------+
+  </code>
+</pre> 
+
+The only column 'name' is used to store the name of user role such as 'administrator', 'operator' or 'anonymous'.
