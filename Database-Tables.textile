@@ -141,3 +141,32 @@ A brief description of the columns is as given below.
 | summaries_json | JSON with service alert summary |
 | updated_at |  |
 | urls_json |  |
+
+h4. obanyc_servicealert_subscription 
+
+This table stores service alert subscription. The table is given below
+
+<pre>
+  <code>
++----------------------+-------------+------+-----+---------+----------------+
+| Field                | Type        | Null | Key | Default | Extra          |
++----------------------+-------------+------+-----+---------+----------------+
+| id                   | int(11)     | NO   | PRI | NULL    | auto_increment |
+| address              | longtext    | YES  |     | NULL    |                |
+| consecutive_failures | int(11)     | YES  |     | NULL    |                |
+| created_at           | datetime    | YES  |     | NULL    |                |
+| identifier           | varchar(64) | YES  |     | NULL    |                |
+| ref                  | varchar(64) | YES  |     | NULL    |                |
++----------------------+-------------+------+-----+---------+----------------+
+  </code>
+</pre> 
+
+A brief description of the columns is as given below.
+
+{background:#ddd}. |_. Column |_. Description |
+| id | Unique row id |
+| address  |  |
+| consecutive_failures |  |
+| created_at |  |
+| identifier |  |
+| ref |  |
