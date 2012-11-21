@@ -1,6 +1,6 @@
 h2. Overview
 
-This page describes "app" and "archive" database tables. It also lists all the columns and explains the data each table and column holds.
+This page describes "app" and "reporting" database tables. It also lists all the columns and explains the data each table and column holds.
 
 h2. App Database Tables
 
@@ -8,7 +8,7 @@ This database consists of tables that store user information, API keys and servi
 
 h4. oba_users 
 
-This table stores users of the system. Users can be either be operators of the system such as admin or operator or can be API keys required for web service calls. The table is given below
+This table stores users of the system. Users can be either be operators of the system such as admin or operator or can be API keys required for web service calls. The table is as shown below
 
 <pre>
   <code>
@@ -35,7 +35,7 @@ A brief description of the columns is as given below.
 
 h4. oba_user_indices
 
-This table stores user credentials and is liked to oba_users table. The table is given below
+This table stores user credentials and is liked to oba_users table. The table is as shown below
 
 <pre>
   <code>
@@ -60,7 +60,7 @@ A brief description of the columns is as given below.
 
 h4. oba_user_roles
 
-This table stores roles of users in the system. These roles are used to grant the required privileges to the users. The table is given below
+This table stores roles of users in the system. These roles are used to grant the required privileges to the users. The table is as shown below
 
 <pre>
   <code>
@@ -76,7 +76,7 @@ The only column 'name' is used to store the name of user role such as 'administr
 
 h4. oba_user_roles_mapping
 
-This table associates users to their roles in the system. It is a link between oba_users and oba_user_roles table. The table is given below
+This table associates users to their roles in the system. It is a link between oba_users and oba_user_roles table. The table is as shown below
 
 <pre>
   <code>
@@ -97,7 +97,7 @@ A brief description of the columns is as given below.
 
 h4. obanyc_servicealerts 
 
-This table stores service alerts of the system. These service alerts can either be route specific or global. The front end web application picks up service alerts from this table and renders them on the user interfaces. The table is given below
+This table stores service alerts of the system. These service alerts can either be route specific or global. The front end web application picks up service alerts from this table and renders them on the user interfaces. The table is as shown below
 
 <pre>
   <code>
@@ -144,7 +144,7 @@ A brief description of the columns is as given below.
 
 h4. obanyc_servicealert_subscription 
 
-This table stores service alert subscription. The table is given below
+This table stores service alert subscription. The table is as shown below
 
 <pre>
   <code>
@@ -172,8 +172,70 @@ A brief description of the columns is as given below.
 | ref |  |
 
 
-h2. Archive Database
+h2. Reporting Database
 
 This database consists of tables that store vehicle real time as well as inference data. It also persists UTS and SPEAR data that is uploaded by MTA.
 
-h4. 
+h4. obanyc_cclocationreport
+
+This table stores the real time vehicle data received from the queue. The table is as shown below
+<pre>
+  <code>
++------------------------------------+--------------+------+-----+---------+-------+
+| Field                              | Type         | Null | Key | Default | Extra |
++------------------------------------+--------------+------+-----+---------+-------+
+| id                                 | bigint(20)   | NO   | PRI | 0       |       |
+| archive_time_received              | datetime     | NO   |     | NULL    |       |
+| data_quality_qualitative_indicator | tinyint(4)   | YES  |     | NULL    |       |
+| dest_sign_code                     | int(11)      | NO   |     | NULL    |       |
+| direction_deg                      | decimal(5,2) | NO   |     | NULL    |       |
+| emergency_code                     | varchar(1)   | YES  |     | NULL    |       |
+| latitude                           | decimal(9,6) | NO   |     | NULL    |       |
+| longitude                          | decimal(9,6) | NO   |     | NULL    |       |
+| manufacturer_data                  | varchar(64)  | NO   | MUL | NULL    |       |
+| nmea_sentence_gpgga                | varchar(160) | YES  |     | NULL    |       |
+| nmea_sentence_gprmc                | varchar(160) | YES  |     | NULL    |       |
+| operator_id_designator             | varchar(16)  | NO   |     | NULL    |       |
+| raw_message                        | longtext     | NO   |     | NULL    |       |
+| request_id                         | int(11)      | NO   |     | NULL    |       |
+| route_id_designator                | varchar(16)  | NO   |     | NULL    |       |
+| run_id_designator                  | varchar(32)  | NO   |     | NULL    |       |
+| speed                              | decimal(4,1) | NO   |     | NULL    |       |
+| time_received                      | datetime     | NO   | PRI | NULL    |       |
+| time_reported                      | datetime     | NO   |     | NULL    |       |
+| UUID                               | varchar(36)  | NO   | MUL | NULL    |       |
+| vehicle_agency_designator          | varchar(64)  | NO   |     | NULL    |       |
+| vehicle_agency_id                  | int(11)      | NO   |     | NULL    |       |
+| vehicle_id                         | int(11)      | NO   | PRI | NULL    |       |
+| time_received_index                | datetime     | YES  | MUL | NULL    |       |
++------------------------------------+--------------+------+-----+---------+-------+
+  </code>
+</pre> 
+
+A brief description of the columns is as given below.
+
+{background:#ddd}. |_. Column |_. Description |
+| id | Unique row id |
+| archive_time_received | |
+| data_quality_qualitative_indicator |  |
+| dest_sign_code | |
+| direction_deg  | |
+| emergency_code | |
+| latitude | |
+| longitude | |
+| manufacturer_data | |
+| nmea_sentence_gpgga  | |
+| nmea_sentence_gprmc  | |
+| operator_id_designator | |
+| raw_message | |
+| request_id  | |
+| route_id_designator | |
+| run_id_designator | |
+| speed | |
+| time_received | |
+| time_reported | |
+| UUID | |
+| vehicle_agency_designator | |
+| vehicle_agency_id | |
+| vehicle_id | |
+| time_received_index | |
