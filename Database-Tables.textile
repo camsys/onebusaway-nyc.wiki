@@ -218,7 +218,7 @@ A brief description of the columns is as given below.
 | id | Unique row id |
 | archive_time_received | |
 | data_quality_qualitative_indicator |  |
-| dest_sign_code | Observed destination sign code of the vehicle | 
+| dest_sign_code | Observed destination sign code of the vehicle |
 | direction_deg  | Observed direction degree of the vehicle |
 | emergency_code | Code indicating emergency status of the vehicle. Vehicle is in emergency if this value is present |
 | latitude | Observed latitude of the vehicle |
