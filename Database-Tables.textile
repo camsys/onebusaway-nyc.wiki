@@ -393,5 +393,5 @@ A brief description of the columns is as given below.
 | id | Unique row id |
 | archive_time_received | Time at which error message is logged |
 | exception_message | The error message logged explaining why exception occurred |
-| raw_message | JSON containing real time/inference data that failed to persist | 
+| raw_message | JSON containing real time/inference data that failed to persist |
 | time_received | Time at which error message is logged |
