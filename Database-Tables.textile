@@ -319,3 +319,53 @@ A brief description of the columns is as given below.
 | vehicle_id | Unique id assigned to the vehicle |
 | time_reported_index | |
 | assigned_run_id | |
+
+h4. obanyc_last_known_vehicle
+
+This table stores vehicle's last known location. It stores essentially a combination of real time and inference data to come up with vehicle's latest location. The table is as shown below
+<pre>
+  <code>
++------------------------------+--------------+------+-----+---------+-------+
+| Field                        | Type         | Null | Key | Default | Extra |
++------------------------------+--------------+------+-----+---------+-------+
+| vehicle_id                   | int(11)      | NO   | PRI | NULL    |       |
+| agency_id                    | varchar(64)  | NO   |     | NULL    |       |
+| archive_time_received        | varchar(255) | NO   |     | NULL    |       |
+| depot_id                     | varchar(16)  | YES  |     | NULL    |       |
+| dest_sign_code               | int(11)      | NO   |     | NULL    |       |
+| direction_deg                | decimal(5,2) | NO   |     | NULL    |       |
+| distance_along_block         | double       | YES  |     | NULL    |       |
+| distance_along_trip          | double       | YES  |     | NULL    |       |
+| emergency_code               | varchar(1)   | YES  |     | NULL    |       |
+| inference_is_formal          | bit(1)       | NO   |     | NULL    |       |
+| inferred_block_id            | varchar(64)  | YES  |     | NULL    |       |
+| inferred_dest_sign_code      | int(11)      | YES  |     | NULL    |       |
+| inferred_direction_id        | varchar(1)   | YES  |     | NULL    |       |
+| inferred_latitude            | decimal(9,6) | YES  |     | NULL    |       |
+| inferred_longitude           | decimal(9,6) | YES  |     | NULL    |       |
+| inferred_operator_id         | varchar(16)  | YES  |     | NULL    |       |
+| inferred_phase               | varchar(32)  | NO   |     | NULL    |       |
+| inferred_route_id            | varchar(32)  | YES  |     | NULL    |       |
+| inferred_run_id              | varchar(16)  | YES  |     | NULL    |       |
+| inferred_status              | varchar(32)  | NO   |     | NULL    |       |
+| inferred_trip_id             | varchar(64)  | YES  |     | NULL    |       |
+| latitude                     | decimal(9,6) | NO   |     | NULL    |       |
+| longitude                    | decimal(9,6) | NO   |     | NULL    |       |
+| next_scheduled_stop_distance | double       | YES  |     | NULL    |       |
+| next_scheduled_stop_id       | varchar(32)  | YES  |     | NULL    |       |
+| operator_id_designator       | varchar(16)  | NO   |     | NULL    |       |
+| route_id_designator          | varchar(16)  | NO   |     | NULL    |       |
+| run_id_designator            | varchar(32)  | NO   |     | NULL    |       |
+| schedule_deviation           | int(11)      | YES  |     | NULL    |       |
+| service_date                 | varchar(255) | NO   |     | NULL    |       |
+| speed                        | decimal(4,1) | NO   |     | NULL    |       |
+| time_received                | varchar(255) | NO   |     | NULL    |       |
+| time_reported                | varchar(255) | NO   |     | NULL    |       |
+| UUID                         | varchar(36)  | NO   |     | NULL    |       |
+| vehicle_agency_id            | int(11)      | NO   |     | NULL    |       |
+| assigned_run_id              | varchar(16)  | YES  |     | NULL    |       |
++------------------------------+--------------+------+-----+---------+-------+
+  </code>
+</pre> 
+
+The columns are combination of real time and inferred table columns and their purpose is the same as respective columns in other two tables.
