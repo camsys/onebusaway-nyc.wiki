@@ -170,3 +170,10 @@ A brief description of the columns is as given below.
 | created_at |  |
 | identifier |  |
 | ref |  |
+
+
+h2. Archive Database
+
+This database consists of tables that store vehicle real time as well as inference data. It also persists UTS and SPEAR data that is uploaded by MTA.
+
+h4. 
