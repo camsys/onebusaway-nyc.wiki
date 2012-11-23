@@ -31,6 +31,9 @@ This database is named 'onebusaway_nyc' and stores vehicle data and the data upl
 | obanyc_depot | Stores depot data fetched from SPEAR webservice that is persisted daily |
 | obanyc_systemlog | Stores messages logged while performing actions such as user login by the system |
 
+The following diagram shows 'Reporting' database design
+[[images/ReportingDB.png | alt=Reporting Database Design]]
+
 h2. Tables
 
 All the tables and their columns are described in detail "here":https://github.com/camsys/onebusaway-nyc/wiki/Database-Tables.
