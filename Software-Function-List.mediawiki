@@ -22,7 +22,7 @@
 |-
 | Eclipse || Development Environment
 |-
-| Maven | Build Tool
+| Maven || Build Tool
 |-
 | Git || Source Code Repository
 |-
