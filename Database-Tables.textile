@@ -488,3 +488,28 @@ A brief description of the columns is as given below.
 | depot_id | Depot to which this vehicle is assigned |
 | vehicle_id | Unique id assigned to the vehicle |
 
+h4. obanyc_systemlog
+
+This table acts as a system log and stores messages logged by all the components of the system such as TDM, Admin server, Archiver etc. The table is as shown below
+<pre>
+  <code>
++--------------+--------------+------+-----+---------+-------+
+| Field        | Type         | Null | Key | Default | Extra |
++--------------+--------------+------+-----+---------+-------+
+| id           | bigint(20)   | NO   | PRI | NULL    |       |
+| component    | varchar(32)  | YES  |     | NULL    |       |
+| message      | varchar(255) | NO   |     | NULL    |       |
+| message_date | datetime     | NO   |     | NULL    |       |
+| priority     | int(11)      | YES  |     | NULL    |       |
++--------------+--------------+------+-----+---------+-------+
+  </code>
+</pre> 
+
+A brief description of the columns is as given below.
+
+{background:#ddd}. |_. Column |_. Description |
+| id | Unique row id |
+| component | Component such as TDM, Admin etc that is logging the message |
+| message | The message that needs to be logged  |
+| message_date | Date at which the message is logged |
+| priority | Message priority such as ROUTINE, SEVERE etc |
