@@ -58,8 +58,7 @@
 Note:  The following was generated via this command:
 <pre>
 $ mvn org.apache.maven.plugins:maven-dependency-plugin:2.5.1:list | cut -c 7- | sort | uniq | \
-grep -e "^    " | sed -e 's/^/| /' | sed -e 's/:/ || /g' | sed -e 's/$/\n|-/'
- </pre>
+grep -e "^    " | sed -e 's/^/| /' | sed -e 's/:/ || /g' | sed -e 's/$/\n|-/'</pre>
 
 {| class="wikitable" style="text-align:left;"
 |+ Maven Dependency Detail
