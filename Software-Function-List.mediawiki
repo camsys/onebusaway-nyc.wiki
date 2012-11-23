@@ -1,8 +1,53 @@
+''SOW:The primary purpose of this deliverable is to provide an inventory of all software used to deliver the BCS.  It should be public, though it may reference certain software that is not currently public (eg the Chef scripts).''
+
+''Certain aspects of this document may be delivered by reference.  For example, it need not list all dependencies of the OneBusAway project if those dependencies are incorporated by automated tools such as Maven, Chef, apt, etc.  However, in those cases it must reference the files or scripts that determine those dependencies.''
+
 {| class="wikitable" style="text-align:left;"
-|+ Software Function List
+|+ Top Level Software Function List
 |-
 ! Software
 ! Function
 |-
 | Chef || Provisioning, Configuration, and Deployment of subsystem 
+| Java | Software Programming Language
+| Ruby | Monitoring and Configuration Scripting Language
+| Bash | Scripting Language
+| Apache | Webserver
+| Tomcat | JEE Web Container
+| Eclipse | Development Environment
+| Maven | Build Tool
+| Git | Source Code Repository
+| NTP | Network Time Protocol (clock synchronization)
+| ZeroMQ | Enterprise Queueing
 |}
+
+{| class="wikitable" style="text-align:left;"
+|+ Ruby Detail
+|-
+! Software
+! Function
+|-
+| bluepill || job scheduler daemon
+| rails || web application framework
+| rvm || version manager
+|}
+
+{| class="wikitable" style="text-align:left;"
+|+ Ruby Detail
+|-
+! Software
+! Function
+|-
+| bluepill || job scheduler daemon
+| rails || web application framework
+|}
+
+{| class="wikitable" style="text-align:left;"
+|+ Maven Dependency Detail
+|-
+! Software
+! Function
+|-
+| output || from maven task
+|}
+
