@@ -1,0 +1,15 @@
+The public portion of the interface design is broken up into two parts:
+# Inbound interfaces
+# Outbound interfaces
+
+The Inbound interfaces refer to inputs into the system. These include:
+# GTFS
+# SIRI for service alerts
+# TCIP for real-time mesages
+# TCIP (for TDM...)
+
+
+The Output interfaces refer to RESTful-like services that allow data retrieval from the system, including both real-time and historical perspectives:
+# OPS API
+# Historical API
+# (pull from servers and urls page)
