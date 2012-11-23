@@ -15,7 +15,7 @@ This database is named 'onebusaway_nyc_app' and stores data about users, their r
 | obanyc_servicealert_subscription | Stores service alert subscriptions |
 
 The following diagram shows 'App' database design
-[[/images/AppDB.png | alt=App Database Design]]
+[[images/AppDB.png | alt=App Database Design]]
 
 h2. Reporting Database
 
