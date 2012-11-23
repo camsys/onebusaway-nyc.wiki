@@ -42,18 +42,14 @@
 | rails || web application framework
 |-
 | rvm || version manager
+|-
+| fog || cloud resources library
+|-
+| nokogiri || HTML/XML parsing utilities
+|-
+| fileutils || file utilities
 |}
 
-{| class="wikitable" style="text-align:left;"
-|+ Ruby Detail
-|-
-! Software
-! Function
-|-
-| bluepill || job scheduler daemon
-|-
-| rails || web application framework
-|}
 
 Note:  The following was generated via this command:
 <pre>
