@@ -9,20 +9,26 @@
 ! Function
 |-
 | Chef || Provisioning, Configuration, and Deployment of subsystem 
+|-
 | Java || Software Programming Language
+|-
 | Ruby || Monitoring and Configuration Scripting Language
+|-
 | Bash || Scripting Language
+|-
 | Apache || Webserver
+|-
 | Tomcat || JEE Web Container
+|-
 | Eclipse || Development Environment
 |-
 | Maven | Build Tool
 |-
-| Git | Source Code Repository
+| Git || Source Code Repository
 |-
-| NTP | Network Time Protocol (clock synchronization)
+| NTP || Network Time Protocol (clock synchronization)
 |-
-| ZeroMQ | Enterprise Queueing
+| ZeroMQ || Enterprise Queueing
 |}
 
 {| class="wikitable" style="text-align:left;"
@@ -50,8 +56,11 @@
 |}
 
 Note:  The following was generated via this command:
-  mvn org.apache.maven.plugins:maven-dependency-plugin:2.5.1:list | cut -c 7- | sort | uniq | grep -e "^    " | sed -e 's/^/| /' | sed -e 's/:/ || /g' | sed -e 's/$/\n|-/'
- 
+<code>
+  mvn org.apache.maven.plugins:maven-dependency-plugin:2.5.1:list | cut -c 7- | sort | uniq | \
+ grep -e "^    " | sed -e 's/^/| /' | sed -e 's/:/ || /g' | sed -e 's/$/\n|-/'
+ </code>
+
 {| class="wikitable" style="text-align:left;"
 |+ Maven Dependency Detail
 |-
