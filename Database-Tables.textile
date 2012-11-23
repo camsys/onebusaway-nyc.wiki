@@ -395,3 +395,33 @@ A brief description of the columns is as given below.
 | exception_message | The error message logged explaining why exception occurred |
 | raw_message | JSON containing real time/inference data that failed to persist |
 | time_received | Time at which error message is logged |
+
+h4. obanyc_crewasignment
+
+This table stores the UTS crew assignment data that gets uploaded by MTA to the Bustime servers everyday. The table is as shown below
+<pre>
+  <code>
++--------------+--------------+------+-----+---------+-------+
+| Field        | Type         | Null | Key | Default | Extra |
++--------------+--------------+------+-----+---------+-------+
+| id           | int(11)      | NO   | PRI | NULL    |       |
+| agency_id    | varchar(64)  | YES  |     | NULL    |       |
+| depot_id     | varchar(16)  | YES  |     | NULL    |       |
+| operator_id  | varchar(16)  | YES  |     | NULL    |       |
+| run          | varchar(255) | YES  |     | NULL    |       |
+| service_date | date         | NO   |     | NULL    |       |
+| updated      | datetime     | YES  |     | NULL    |       |
++--------------+--------------+------+-----+---------+-------+
+  </code>
+</pre> 
+
+A brief description of the columns is as given below.
+
+{background:#ddd}. |_. Column |_. Description |
+| id | Unique row id |
+| agency_id | Vehicle's agency id |
+| depot_id | Depot to which this vehicle is assigned |
+| operator_id | Pass number of operator of the vehicle |
+| run | Vehicle's assigned run. Includes vehicle assigned route |
+| service_date | Date on which vehicle is in service |
+| updated | Update timestamp of this record |
