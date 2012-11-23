@@ -398,7 +398,7 @@ A brief description of the columns is as given below.
 
 h4. obanyc_crewassignment
 
-This table stores the UTS crew assignment data that gets uploaded by MTA to the Bustime servers everyday. The table is as shown below
+This table stores the UTS crew assignment data that transferred from MTA to Bustime servers everyday. The table is as shown below
 <pre>
   <code>
 +--------------+--------------+------+-----+---------+-------+
@@ -428,7 +428,7 @@ A brief description of the columns is as given below.
 
 h4. obanyc_vehiclepullout
 
-This table stores the UTS vehicle pullout data that gets uploaded by MTA to the Bustime servers everyday. The table is as shown below
+This table stores the UTS vehicle pullout data that transferred from MTA to Bustime servers everyday. The table is as shown below
 <pre>
   <code>
 +----------------+--------------+------+-----+---------+-------+
@@ -461,3 +461,30 @@ A brief description of the columns is as given below.
 | run | Vehicle's assigned run. Includes vehicle's assigned route |
 | service_date | Date on which vehicle is in service |
 | updated | Update timestamp of this record |
+
+h4. obanyc_depot
+
+This table stores the depot assignment data from SPEAR service that is transferred from MTA to Bustime servers everyday. The table is as shown below
+<pre>
+  <code>
++------------+-------------+------+-----+---------+-------+
+| Field      | Type        | Null | Key | Default | Extra |
++------------+-------------+------+-----+---------+-------+
+| id         | int(11)     | NO   | PRI | NULL    |       |
+| agency_id  | varchar(64) | YES  |     | NULL    |       |
+| date       | date        | NO   |     | NULL    |       |
+| depot_id   | varchar(16) | YES  |     | NULL    |       |
+| vehicle_id | int(11)     | NO   |     | NULL    |       |
++------------+-------------+------+-----+---------+-------+
+  </code>
+</pre> 
+
+A brief description of the columns is as given below.
+
+{background:#ddd}. |_. Column |_. Description |
+| id | Unique row id |
+| agency_id | Vehicle's agency id |
+| date | Date on which vehicle is in service |
+| depot_id | Depot to which this vehicle is assigned |
+| vehicle_id | Unique id assigned to the vehicle |
+
