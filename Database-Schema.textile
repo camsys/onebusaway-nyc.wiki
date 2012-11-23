@@ -14,6 +14,9 @@ This database is named 'onebusaway_nyc_app' and stores data about users, their r
 | obanyc_servicealerts | Stores service alerts received by the system |
 | obanyc_servicealert_subscription | Stores service alert subscriptions |
 
+The following diagram shows 'App' database design
+[[images/AppDB.png | alt=App Database Design]]
+
 h2. Reporting Database
 
 This database is named 'onebusaway_nyc' and stores vehicle data and the data uploaded by MTA daily such as UTS and SPEAR data. This databases is used by archiver webapp APIs to return vehicle data. It has following tables
