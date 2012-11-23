@@ -4,7 +4,7 @@ This page describes database schema and all the tables used by the system to per
 
 h2. App Database
 
-This database is named 'onebusaway_nyc_app' and stores data about users, their roles and service alerts in the system. This database is used by admin web application to authenticate users in the system. It has following tables
+This database is called 'onebusaway_nyc_app' and stores data about users, their roles and service alerts in the system. This database is used by admin web application to authenticate users in the system. It has following tables
 
 {background:#ddd}. |_. Table |_. Description |
 | oba_users | Stores users of the system |
@@ -19,7 +19,7 @@ The following diagram shows 'App' database design
 
 h2. Reporting Database
 
-This database is named 'onebusaway_nyc' and stores vehicle data and the data uploaded by MTA daily such as UTS and SPEAR data. This databases is used by archiver webapp APIs to return vehicle data. It has following tables
+This database is called 'onebusaway_nyc' and stores real time as well as inferred vehicle data and the data uploaded by MTA daily such as UTS and SPEAR data. This databases is used by archiver webapp APIs to return vehicle data. It has following tables
 
 {background:#ddd}. |_.Table |_. Description |
 | obanyc_cclocationreport | Stores real time vehicle data |
