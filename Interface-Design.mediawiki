@@ -5,11 +5,41 @@ The public portion of the interface design is broken up into two parts:
 The Inbound interfaces refer to inputs into the system. These include:
 # GTFS
 # SIRI for service alerts
-# TCIP for real-time mesages
+# TCIP for real-time messages
+# JSON for inference messages
 # TCIP (for TDM...)
 
 
 The Output interfaces refer to RESTful-like services that allow data retrieval from the system, including both real-time and historical perspectives:
+# [Operational API|https://wiki.camsys.com/display/obanyc/Internal+Operational+Developer+API] (RESTful service returns JSON) /todo move this content/
+# [Historical API|https://wiki.camsys.com/display/obanyc/Historical+Operational+API] (RESTful service returns JSON) /todo move this content/
+# App Services
+## SIRI SM (RESTful service returns JSON or XML)
+## SIRI VM (RESTful service returns JSON or XML)
+## Desktop Interface (HTML/JS/CSS map front-end)
+## Mobile Interface (HTML/JS/CSS text-only front end)
+## SMS Interface (HTTP backing SMS messages returned directly to users)
+## DIY Sign Interface (HTML/JS/CSS front end.&nbsp; ONLY supported with FireFox) 
 # OPS API
 # Historical API
 # (pull from servers and urls page)
+# TDM services:  [TDM Services |https://wiki.camsys.com/display/obanyc/TDM+Services]
+## Crew Assignment API (RESTful service returns JSON)
+## DSC API (RESTful service returns JSON)
+## Depot API (RESTful service returns JSON)
+## Pullouts API (RESTful service returns JSON)
+## QR coding API (RESTful service returns image/zipped folder of images)
+## Configuration API (RESTful service returns JSON)
+## Logging API (RESTful service returns JSON)
+## API Key API (RESTful service returns JSON)
+## Bundle API (RESTful service returns JSON)
+
+
+
+==Inference Engine Debugging Services==
+These are less a formal API and more UI pages that facilitate status and debugging informai
+## Vehicle Tracking Webapp portal (HTML page which offers additional services)
+### Current Vehicle Particles/Status (HTML page showing the most likely particle for each bus.&nbsp; Can additionally access all particles for a vehicle from this page)
+### Bundle Status (HTML page showing the currently deployed bundle on the IE.&nbsp; Can additionally change to any IE stored on the TDM)
+### Vehicle Simulator/Logged Data Playback (HTML page which allows replay of saved bus records (in csv or tab-delimited format)
+### Data Debug/Sanity Check (jmaki?)
