@@ -220,7 +220,7 @@ A brief description of the columns is as given below.
 | data_quality_qualitative_indicator |  |
 | dest_sign_code | DSC entered on bus  |
 | direction_deg  | Direction, in compass degrees |
-| emergency_code | Code indicating emergency status of the vehicle. Vehicle is in emergency if this value is present |
+| emergency_code | System has detected presence of emergency message from ODK on bus. Only present when “1” (activated). |
 | latitude | Latitude in decimal degrees  |
 | longitude | Longitude in decimal degrees  |
 | manufacturer_data | |
@@ -295,26 +295,28 @@ A brief description of the columns is as given below.
 | depot_id | Depot to which this vehicle is assigned |
 | distance_along_block | |
 | distance_along_trip | |
-| emergency_flag | |
-| inference_is_formal | |
-| inferred_block_id | |
-| inferred_dest_sign_code | Vehicle's destination sign code as inferred by Inference Engine |
-| inferred_direction_id | Vehicle's direction as inferred by Inference Engine|
-| inferred_latitude | Vehicle's latitude as inferred by Inference Engine|
-| inferred_longitude | Vehicle's longitude as inferred by Inference Engine |
-| inferred_operator_id | Vehicle's operator id as inferred by Inference Engine |
-| inferred_phase | Vehicle's state such as IN_PROGRESS, DEADHEAD as inferred by Inference Engine |
-| inferred_route_id | Route id on which vehicle runs as inferred by Inference Engine |
-| inferred_run_id | Run id on which vehicle runs as inferred by Inference Engine |
-| inferred_status | |
-| inferred_trip_id | Vehicle's trip as inferred by Inference Engine. It is a combination if agency id, route and run id of the vehicle |
+| emergency_flag | System has detected presence of emergency message from ODK on bus. Only present when “1” (activated). |
+| inference_is_formal | Boolean indicating confidence with vehicle inference. True signifies that there is a link between the run in UTS, to the pass number entered by the operator, and the behavior of the vehicle. If true, the returned record may include additional inferred trip and route information even if the vehicle is not in revenue service. |
+| inferred_block_id | Block ID is created by CIS during post-processing GTFS and STIF schedule data. |
+| inferred_dest_sign_code | DSC inferred by CIS.  |
+| inferred_direction_id | Matches to GTFS. Boolean 0/1 representing two directions of route. |
+| inferred_latitude | Latitude in decimal degrees. Inferred coordinates are generated to match the vehicle’s last position to a position directly on the geometry of the trip (from HASTUS) that it is assumed to be servicing. It is originally intended for the UI, but can be used when post-processing data to smooth out the error involved in GPS positioning. |
+| inferred_longitude | Inferred longitude in decimal degrees. |
+| inferred_operator_id | Operator Id inferred by CIS |
+| inferred_phase | Phase inferred by CIS such as IN_PROGRESS, DEADHEAD etc |
+| inferred_route_id | Concatenated GTFS Agency ID and Route ID |
+| inferred_run_id | Run ID (Run Route + Run Number) |
+| inferred_status | Statuses are: DEFAULT: The default, normal status.
+DEVIATED: The vehicle has deviated significantly from its normal route.
+STALLED: The vehicle has not made any forward progress in a particular amount of time. |
+| inferred_trip_id | Trip ID, as presented in GTFS. For non-revenue trips or layovers, this may be the revenue following trip. |
 | last_location_update_time | |
 | last_update_time | |
-| next_scheduled_stop_distance | Distance to the next scheduled stop of the vehicle |
-| next_scheduled_stop_id | Next scheduled stop identifier |
-| schedule_deviation | |
-| service_date | Date when the vehicle is in service |
-| time_reported | Time at which the vehicle reports data to the system |
+| next_scheduled_stop_distance | Distance to the next scheduled stop in meters |
+| next_scheduled_stop_id | Stop ID (DOT provided Box ID) of next stop according to GTFS. |
+| schedule_deviation | Deviation from schedule, in seconds. Only present if inference is “formal.” Negative values indicate early, while positive values indicate delays. When Phase indicates a non-revenue move (e.g. “LAYOVER” or “DEADHEAD”) schedule deviation is the time until scheduled departure of the next revenue trip. |
+| service_date | Date which driver's run is assigned to. Only valid when inference-is-formal is set to FALSE and when bus is in revenue service. This field is formatted as a date and does not permit NULL or N/A values---1/1/1970 should be interpreted as NULL. |
+| time_reported | Timestamp from report packet |
 | UUID | Generated hash to make this record unique |
 | vehicle_id | Unique id assigned to the vehicle |
 | time_reported_index | |
