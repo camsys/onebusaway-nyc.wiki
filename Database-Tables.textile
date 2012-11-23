@@ -218,25 +218,25 @@ A brief description of the columns is as given below.
 | id | Unique row id |
 | archive_time_received | |
 | data_quality_qualitative_indicator |  |
-| dest_sign_code | Observed destination sign code of the vehicle |
-| direction_deg  | Observed direction degree of the vehicle |
+| dest_sign_code | DSC entered on bus  |
+| direction_deg  | Direction, in compass degrees |
 | emergency_code | Code indicating emergency status of the vehicle. Vehicle is in emergency if this value is present |
-| latitude | Observed latitude of the vehicle |
-| longitude |  Observed latitude of the vehicle |
+| latitude | Latitude in decimal degrees  |
+| longitude | Longitude in decimal degrees  |
 | manufacturer_data | |
 | nmea_sentence_gpgga  | |
 | nmea_sentence_gprmc  | |
-| operator_id_designator | Vehicle's operator id |
+| operator_id_designator | Pass number entered on bus. Numeric due to constraints imposed by farebox.  |
 | raw_message | JSON of message as it is picked up from the real time queue |
 | request_id  | |
-| route_id_designator | Route id on which this vehicle is running |
-| run_id_designator | Run id on which this vehicle is running |
-| speed | Observed speed of the vehicle |
-| time_received | Time at which this record was received |
-| time_reported | Time at which the vehicle reports data to the system |
+| route_id_designator | Route number entered on bus. Numeric due to constraints imposed by farebox.  |
+| run_id_designator | Run number entered on bus. Numeric due to constraints imposed by farebox. |
+| speed | Speed in MPH. Received instantaneously from GPS unit. |
+| time_received | Timestamp from report packet |
+| time_reported | Timestamp when packet received by server |
 | UUID | Generated hash to make this record unique |
 | vehicle_agency_designator | Vehicle's agency id |
-| vehicle_agency_id | Vehicle's translated agency id |
+| vehicle_agency_id | Agency ID per APTA TCIP |
 | vehicle_id | Unique id assigned to the vehicle |
 | time_received_index | |
 
