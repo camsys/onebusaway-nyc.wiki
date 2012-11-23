@@ -9,15 +9,25 @@
 ! Function
 |-
 | Chef || Provisioning, Configuration, and Deployment of subsystem 
+|-
 | Java | Software Programming Language
+|-
 | Ruby | Monitoring and Configuration Scripting Language
+|-
 | Bash | Scripting Language
+|-
 | Apache | Webserver
+|-
 | Tomcat | JEE Web Container
+|-
 | Eclipse | Development Environment
+|-
 | Maven | Build Tool
+|-
 | Git | Source Code Repository
+|-
 | NTP | Network Time Protocol (clock synchronization)
+|-
 | ZeroMQ | Enterprise Queueing
 |}
 
@@ -28,7 +38,9 @@
 ! Function
 |-
 | bluepill || job scheduler daemon
+|-
 | rails || web application framework
+|-
 | rvm || version manager
 |}
 
@@ -39,6 +51,7 @@
 ! Function
 |-
 | bluepill || job scheduler daemon
+|-
 | rails || web application framework
 |}
 
