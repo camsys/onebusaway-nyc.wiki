@@ -22,7 +22,7 @@ The Output interfaces refer to RESTful-like services that allow data retrieval f
 ## DIY Sign Interface (HTML/JS/CSS front end.&nbsp; ONLY supported with FireFox) 
 # (pull from servers and urls page)
 # TDM services:  [TDM Services |https://wiki.camsys.com/display/obanyc/TDM+Services]
-## Crew Assignment API (RESTful service returns JSON)
+## [[Crew_Assignment_API|Crew Assignment API]] (RESTful service returns JSON)
 ## DSC API (RESTful service returns JSON)
 ## Depot API (RESTful service returns JSON)
 ## Pullouts API (RESTful service returns JSON)
