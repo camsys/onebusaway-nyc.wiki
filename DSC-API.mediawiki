@@ -1,5 +1,6 @@
 BusTime provides an API to access destination sign code (DSC) information for running buses.
 
+===API Responses===
 For all DSCs, the response will approximate:
  {
   "signs": [
@@ -49,3 +50,6 @@ For all DSCs, the response will approximate:
 
 Alternatively, the API can return bus information for a single DSC:
  {"sign":{"message-id":6740,"route-name":"S74","message-text":"ST GEORGE FERRY"},"status":"OK"}
+
+===Data===
+The DSC data is sent to BusTime as an excel spreadsheet, which is then saved off as a CSV and uploaded to the TDM
