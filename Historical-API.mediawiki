@@ -9,21 +9,21 @@ One or more arguments may be passed in the URL to filter which buses are returne
 The arguments are as follows:
 {|
 !Argument!!Example Value !!Description!!Require Inference
-|depot-id||JG||2-letter depot code||Yes
-|-
-|inferred-route-id||MTA NYCT_S79 ||fully agency-qualified route id ||Yes
-|-
-|inferred-phase||IN_PROGRESS,LAYOVER_BEFORE||OneBusAway phase or (comma-separated) phases||Yes
-|-
-|vehicle-id ||330 ||vehicle to query on; no assumptions are made about vehicle agency id ||No
-|-
-|vehicle-agency-id ||MTA NYCT||Agency to which vehicle belongs||No
-|-
-|bbox|| -74.16585,40.57280,-74.16376,40.574445 ||bounding box in lat/lon (min_lon, min_lat, max_lon, max_lat).  any bus whose lat/lon or inferred_lat_lon fall w/in that bbox should be returned.||No
-|-
-|start-date ||2012-07-07 03:00:00 ||start date and time of bounding query. When present, the end date need not be present, it will default to now(). Refers to the time the real-time update was first received by the sever.||No
-|-
-|end-date ||2012-07-07 23:59:59 ||end date of bounding query. When present, the start date needs to be present OR n-records needs to be present.Refers to the time the real-time update was first received by the sever.||No
-|-
-|records||100||max number of records to return.||N/A 
+|<nowiki>depot-id</nowiki>|<nowiki></nowiki>|<nowiki>JG</nowiki>|<nowiki></nowiki>|<nowiki>2-letter depot code</nowiki>|<nowiki></nowiki>|<nowiki>Yes
+|<nowiki>-
+|<nowiki>inferred-route-id</nowiki>|<nowiki></nowiki>|<nowiki>MTA NYCT_S79 </nowiki>|<nowiki></nowiki>|<nowiki>fully agency-qualified route id </nowiki>|<nowiki></nowiki>|<nowiki>Yes
+|<nowiki>-
+|<nowiki>inferred-phase</nowiki>|<nowiki></nowiki>|<nowiki>IN_PROGRESS,LAYOVER_BEFORE</nowiki>|<nowiki></nowiki>|<nowiki>OneBusAway phase or (comma-separated) phases</nowiki>|<nowiki></nowiki>|<nowiki>Yes
+|<nowiki>-
+|<nowiki>vehicle-id </nowiki>|<nowiki></nowiki>|<nowiki>330 </nowiki>|<nowiki></nowiki>|<nowiki>vehicle to query on; no assumptions are made about vehicle agency id </nowiki>|<nowiki></nowiki>|<nowiki>No
+|<nowiki>-
+|<nowiki>vehicle-agency-id </nowiki>|<nowiki></nowiki>|<nowiki>MTA NYCT</nowiki>|<nowiki></nowiki>|<nowiki>Agency to which vehicle belongs</nowiki>|<nowiki></nowiki>|<nowiki>No
+|<nowiki>-
+|<nowiki>bbox</nowiki>|<nowiki></nowiki>|<nowiki> -74.16585,40.57280,-74.16376,40.574445 </nowiki>|<nowiki></nowiki>|<nowiki>bounding box in lat/lon (min_lon, min_lat, max_lon, max_lat).  any bus whose lat/lon or inferred_lat_lon fall w/in that bbox should be returned.</nowiki>|<nowiki></nowiki>|<nowiki>No
+|<nowiki>-
+|<nowiki>start-date </nowiki>|<nowiki></nowiki>|<nowiki>2012-07-07 03:00:00 </nowiki>|<nowiki></nowiki>|<nowiki>start date and time of bounding query. When present, the end date need not be present, it will default to now(). Refers to the time the real-time update was first received by the sever.</nowiki>|<nowiki></nowiki>|<nowiki>No
+|<nowiki>-
+|<nowiki>end-date </nowiki>|<nowiki></nowiki>|<nowiki>2012-07-07 23:59:59 </nowiki>|<nowiki></nowiki>|<nowiki>end date of bounding query. When present, the start date needs to be present OR n-records needs to be present.Refers to the time the real-time update was first received by the sever.</nowiki>|<nowiki></nowiki>|<nowiki>No
+|<nowiki>-
+|<nowiki>records</nowiki>|<nowiki></nowiki>|<nowiki>100</nowiki>|<nowiki></nowiki>|<nowiki>max number of records to return.</nowiki>|<nowiki></nowiki>|<nowiki>N/A 
 |}
