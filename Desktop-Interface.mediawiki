@@ -1,0 +1,7 @@
+The desktop interface is one of the three main interaction-points for end users.  The interface consists mainly of a central map of New York City and a sidebar with a search bar.
+
+From this interface, users can search for a route by name, a stop by ID, or an intersection by name ("5th Ave & 3rd St").  The search box will suggest/autocomplete potential searches based on the user's input.  
+
+If the user provides insufficient information, such as only searching on a single street ("Hylan Blvd"), the interface will suggest nearby bus routes.
+
+Once a route is selected, the interface will highlight it on the map, zoom to an appropriate level, and display the buses which are serving that route.
