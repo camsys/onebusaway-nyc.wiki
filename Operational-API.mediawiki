@@ -53,4 +53,5 @@ URL-Encoded options are
 |-
 |bbox
 |74.16376,-74.16585,40.57280,40.574445
-|bounding box in lat/lon (min_lon, min_lat, max_lon, max_lat).  any bus whose lat/lon *or* inferred_lat_lon fall w/in that bbox should be returned. 
+|bounding box in lat/lon (min_lon, min_lat, max_lon, max_lat).  any bus whose lat/lon *or* inferred_lat_lon fall w/in that bbox should be returned.
+|}
