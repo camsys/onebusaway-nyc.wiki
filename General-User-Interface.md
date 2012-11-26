@@ -26,6 +26,10 @@ As shown in screen shot, the map is populated with buses running in both the dir
 
 ![Bustime Main Page](images/screenshots/user/service-selection.png)
 
-Clicking on required service expands the selection and displays a list of stops on that route for the selected service. User can then click on the stop of interest  from the list. Clicking on a particular stop opens up a details box for that stop on the map. As shown the details box consists of the stop code, buses en route to the stop with their head sign and the distance of each bus from the stop. It also displays the time when data was last updated on the right corner. This box is also updated frequently to display the most recent data to the user.  
+Clicking on required service expands the selection and displays a list of stops on that route for the selected service. User can then click on the stop of interest  from the list. Clicking on a particular stop opens up a details box for that stop on the map. As shown the details box consists of the stop code, buses en route to the stop with their head sign and the distance of each bus from the stop. User can zoom into the map around the selected stop by clicking **Center & Zoom Here** link on the details box. The time when data was last updated is displayed on the right corner. This box is also updated frequently to display the most recent data to the user. Clicking on the head sign of the bus en route shows more details on the map as well by zooming in as shown below
+
+![Bustime Main Page](images/screenshots/user/details-zoom.png)  
+
+After head sign is clicked, the system displays more details by zooming in around the required stop area on the map. All the stops are displayed as green dots with the details box showing all the data as before. The system also shows "Other Routes" available on the left pane below service links in case user is interested in searching them. This information is also displayed on the details box. 
 
 ## Mobile Interface
