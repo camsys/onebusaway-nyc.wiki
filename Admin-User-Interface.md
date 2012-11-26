@@ -19,17 +19,17 @@ User management allows an admin user to manage users in the system. An admin use
 
 All the operations provided by this utility are described below
 
-### Create User
+#### Create User
 
 This operation creates a new user in the system. It also assigns the given credentials to this user. A user can be created by clicking on create user link on user management page. The interface for creating a user looks like this
 
 ![Create user page](images/screenshots/admin/create-user.png)
 
-Enter user name, password in the respective text boxes. If the user is admin check 'Is Admin' check box and click 'Submit' button. A user can be created either as 'Admin' or 'Operator' but not both. If the operation succeeds, the success message appears at the bottom. **Back to User Management** link can be used to navigate to user management page to continue using the user management utility.
+Enter user name, password in the respective text boxes. If the user is admin check 'Is Admin' check box and click 'Submit' button. A user can be created either as 'Admin' or 'Operator' but not both. If the operation succeeds, the success message appears at the bottom. **Back to User Management** link can be used to navigate back to user management page if required.
 
-### Edit User
+#### Edit User
 
-### Delete User
+#### Delete User
   
 ### Bundle Building
 
