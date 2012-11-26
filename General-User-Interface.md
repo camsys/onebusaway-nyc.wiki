@@ -36,20 +36,20 @@ The system can also be used by searching stop code, intersection or location ins
 
 ## Mobile Interface
 
-This section is describes mobile interface in brief as the information given by the system is the same as the desktop interface. This type of user interface can be accessed using web browser in a smart phone or tablet. When the application is accessed by navigating to http://bustime.mta.info/, the request is directed to the mobile version and the main page is rendered as shown below
+This section describes mobile interface in brief as information given by the system is same as the desktop interface. This type of user interface can be accessed using web browser in a smart phone or tablet. When the application is accessed by navigating to http://bustime.mta.info/, the request is directed to the mobile version and the main page is rendered as shown below
 
 ![Bustime Mobile Main Page](images/screenshots/user/mobile-main.png)  
 
-As shown in the screen shot, the main page contains a search text box for searching route, stop code etc along with example searches just like the desktop version. It also contains **Nearby Stops** and **Nearby Routes** buttons for location aware browsing. These buttons return nearby stops and routes respectively based on the current location of the user. Entering a route in the search box shows the results as shown in the images below.
+As shown in the screen shot, the main page contains a search text box for searching route, stop code etc along with example searches just like the desktop version. It also contains **Nearby Stops** and **Nearby Routes** buttons for location aware browsing. These buttons return nearby stops and routes respectively based on user's current location. Entering a route in search box shows results as shown in the images below.
 
 ![Mobile Route search Page](images/screenshots/user/mobile-route-search.png)  
 
 ![Mobile Route search Page](images/screenshots/user/mobile-route-search-2.png)
 
-The results page shows service in both directions on the entered route. It also shows the stops for each service on the same page. If the stops have buses approaching, the bus status is updated next to the stop name. The page also has a "Refresh" button which shows when the data was last updated. The page is updated frequently to display the latest data but can also be updated on demand by clicking this button. Clicking on a stop displays the bus status for that stop as shown below
+The results page shows service in both directions on the entered route. It also shows the stops for each service on same page. If the stops have buses approaching, the bus status is updated next to the stop name. The page also has a "Refresh" button which shows when the data was last updated. The page is updated frequently to display the latest data but it can also be updated on demand by clicking this button. Clicking on a stop displays the bus status for that stop as shown below
 
 ![Mobile stop click Page](images/screenshots/user/mobile-stop-click.png)
 
-Clicking on the stop displays bus status for that stop and distance of the approaching bus from that stop.
+Clicking on the stop displays bus status for that stop and distance between the approaching bus and the stop.
 
 The system can also be used by searching stop code, intersection or location instead of searching a route.
