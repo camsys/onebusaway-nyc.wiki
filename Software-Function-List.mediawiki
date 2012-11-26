@@ -161,7 +161,7 @@ grep -e "^    " | sed -e 's/^/| /' | sed -e 's/:/ || /g' | sed -e 's/$/\n|-/'</p
 |-
 |     commons-logging || commons-logging || jar || 1.1.1 || compile
 |-
-|     commons-net || commons-net || jar || ftp || 2.0 || compile
+|     commons-net || commons-net || jar || 2.0 || compile
 |-
 |     commons-pool || commons-pool || jar || 1.3 || compile
 |-
