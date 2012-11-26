@@ -64,6 +64,6 @@ The API defaults to returning a JSON response of the data:
       "distance-along-trip": 9291.5,
       "next-scheduled-stop-id": "MTA NYCT_200142",
       "next-scheduled-stop-distance": 187.3,
-	"schedule-deviation": 0
+      "schedule-deviation": 0
  } ]
  }
