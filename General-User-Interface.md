@@ -22,7 +22,7 @@ A user can start by typing route in the search text. Search control populates th
 
 ![Route selection Page](images/screenshots/user/route-selection.png)
 
-As shown in screen shot, the map is populated with buses running in both directions on the given route. Each bus image is displayed with a direction indicator to specify bus' current direction on that route. The map updates frequently to reflect the most recent bus status on the route. The system also displays bus service in both directions on that route below the search text. The user can click on the required service to get more details of the buses en route as shown in the following figure
+As shown in the screen shot, the map is populated with buses running in both directions on the given route. Each bus image is displayed with a direction indicator to specify bus' current direction on that route. The map updates frequently to reflect the most recent bus status on the route. The system also displays bus service in both directions on that route below the search text. The user can click on the required service to get more details of the buses en route as shown in the following figure
 
 ![Service selection Page](images/screenshots/user/service-selection.png)
 
