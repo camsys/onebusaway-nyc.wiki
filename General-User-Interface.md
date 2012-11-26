@@ -18,7 +18,7 @@ The dialog contains instructions required to start using the system such as typi
 
 ![Stop code instructions Page](images/screenshots/user/stop-code-instructions.png)
 
-A user can start by typing route in the search text. The search control populates the suggestions matching the user's route text as user starts typing. User can then select a route from the suggested routes. Otherwise he/she can continue typing and hit 'Enter' or click magnifying glass image on the right of search text box. Once a route is entered and search clicked, the map gets populated by buses in service on that route as shown below
+A user can start by typing route in the search text. Search control populates the suggestions matching user's route text as user starts typing. User can then select a route from the suggested routes. Otherwise he/she can continue typing and hit 'Enter' or click magnifying glass image on the right of search text box. Once a route is entered and search clicked, the map gets populated by buses in service on that route as shown below
 
 ![Route selection Page](images/screenshots/user/route-selection.png)
 
