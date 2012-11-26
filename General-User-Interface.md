@@ -8,7 +8,7 @@ This type of user interface can be accessed using a web browser on desktop. When
 
 ![Bustime Main Page](images/screenshots/user/bustime-main.png)
 
-As shown in the screen shot, BUS CIS opens page with a map and search box on the left. It also shows some popular routes as example searches. The map also has zooming and panning controls which can be used for respective functions if required. Bus CIS system is also available on mobile and SMS. The overview of these services can be found by clicking **Mobile Web** and **SMS** links at the bottom. 
+As shown in the screen shot, BUS CIS opens page with a map and search box on the left. It also shows some popular routes as example searches. The map has zooming and panning controls which can be used for respective functions if required. Bus CIS system is also available on mobile and SMS. The overview of these services can be found by clicking **Mobile Web** and **SMS** links at the bottom. 
 
 If a user is not sure where to start, he/she can always click **New to Bus Time?** link. Clicking on this link opens an instructions dialog next to search box on the left. This is shown in the image below
 
