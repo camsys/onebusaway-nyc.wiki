@@ -33,3 +33,5 @@ Clicking on required service expands the selection and displays a list of stops 
 After head sign is clicked, the system displays more details by zooming in around the required stop area on the map. All the stops are displayed as green dots with the details box showing all the data as before. The system also shows "Other Routes" available on the left pane below service links in case user is interested in searching them. This information is also displayed on the details box. 
 
 ## Mobile Interface
+
+This type of user interface can be accessed using web browser in a smart phone or tablet. When the application is accessed by navigating to http://bustime.mta.info/, the request is directed to the mobile version and the main page is rendered as shown below
