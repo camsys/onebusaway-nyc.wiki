@@ -20,8 +20,6 @@ The Output interfaces refer to RESTful-like services that allow data retrieval f
 ## Mobile Interface (HTML/JS/CSS text-only front end)
 ## SMS Interface (HTTP backing SMS messages returned directly to users)
 ## DIY Sign Interface (HTML/JS/CSS front end.&nbsp; ONLY supported with FireFox) 
-# OPS API
-# Historical API
 # (pull from servers and urls page)
 # TDM services:  [TDM Services |https://wiki.camsys.com/display/obanyc/TDM+Services]
 ## Crew Assignment API (RESTful service returns JSON)
