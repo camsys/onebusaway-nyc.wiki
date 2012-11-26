@@ -46,7 +46,7 @@ As shown in the screen shot, main page contains a search text box for searching 
 
 ![Mobile Route search Page](images/screenshots/user/mobile-route-search-2.png)
 
-The results page shows service in both directions on the entered route. It also shows the stops for each service on same page. If the stops have buses approaching, the bus status is updated next to the stop name. The page also has a "Refresh" button which shows when the data was last updated. The page is updated frequently to display the latest data but it can also be updated on demand by clicking this button. Clicking on a stop displays the bus status for that stop as shown below
+The results page shows service in both directions on the entered route. It also shows the stops for each service on same page. If the stops have buses approaching, the bus status is updated next to the stop name. The page also has a "Refresh" button which shows when data was last updated. The page is updated frequently to display the latest data but it can also be updated on demand by clicking this button. Clicking on a stop displays the bus status for that stop as shown below
 
 ![Mobile stop click Page](images/screenshots/user/mobile-stop-click.png)
 
