@@ -36,7 +36,7 @@ The system can also be used by searching stop code, intersection or location ins
 
 ## Mobile Interface
 
-This section describes mobile interface in brief as information given by the system is same as the desktop interface. This type of user interface can be accessed using web browser in a smart phone or tablet. When the application is accessed by navigating to http://bustime.mta.info/, the request is directed to the mobile version and the main page is rendered as shown below
+This section describes mobile interface in brief as information given by the system is same as the desktop interface. This type of user interface can be accessed using web browser in a smart phone or a tablet device. When the application is accessed by navigating to http://bustime.mta.info/, the request is directed to the mobile version and the main page is rendered as shown below
 
 ![Bustime Mobile Main Page](images/screenshots/user/mobile-main.png)  
 
