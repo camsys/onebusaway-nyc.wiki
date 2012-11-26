@@ -15,8 +15,8 @@ Bus CIS System has two major types of users. A "general" user which is a bus rid
 
 ### General user interfaces
 
-The general user interfaces used by bus riders are described in detail .   
+The general user interfaces used by bus riders are described in detail [here](https://github.com/camsys/onebusaway-nyc/wiki/General-User-Interface).   
 
 ### Admin user interfaces  
 
-The admin user interfaces used by admin users such as "admin" and "operator" are described in detail .
+The admin user interfaces used by admin users such as "admin" and "operator" are described in detail [here](https://github.com/camsys/onebusaway-nyc/wiki/Admin-User-Interface).
