@@ -14,7 +14,7 @@ If a user is not sure where to start, he/she can always click **New to Bus Time?
 
 ![Instructions Page](images/screenshots/user/usage-instructions.png)
 
-The dialog contains instructions required to start using the system such as typing a bus route or stop code in the search text box. This serves as a good starting point for the user. Hovering over the stop code hyper link in the instructions dialog, a user can see the definition of stop code and also instructions on where to find the stop code on the bus stop. This is shown in the image below.
+The dialog contains instructions required to start using the system such as typing a bus route or stop code in the search text box. This serves as a good starting point for the user. Hovering over the stop code hyper link in the instructions dialog, user can see the definition of stop code and also instructions on where to find the stop code on the bus stop. This is shown in the image below.
 
 ![Stop code instructions Page](images/screenshots/user/stop-code-instructions.png)
 
