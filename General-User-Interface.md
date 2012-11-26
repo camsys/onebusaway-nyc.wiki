@@ -12,7 +12,7 @@ As shown in the screen shot BUS CIS opens a page with a map with search box on t
 
 ![Bustime Main Page](images/screenshots/user/usage-instructions.png)
 
-The dialog contains instructions required to start using the system such as typing a bus route or a stop code in the search text box. This serves as a good starting point for the user. Hovering over the stop code hyper link in the instructions dialog displays the definition of stop code and also instructions about where to find the stop code while on the bus stop. This is shown in the image below.\
+The dialog contains instructions required to start using the system such as typing a bus route or a stop code in the search text box. This serves as a good starting point for the user. Hovering over the stop code hyper link in the instructions dialog displays the definition of stop code and also instructions about where to find the stop code while on the bus stop. This is shown in the image below.
 
 ![Bustime Main Page](images/screenshots/user/stop-code-instructions.png)
 
