@@ -32,7 +32,7 @@ Clicking on required service expands the selection and displays a list of stops 
 
 After head sign is clicked, the system displays more details by zooming in around the required stop area on the map. All the stops are displayed as green dots with the details box showing all the data as before. The system also shows "Other Routes" available on the left pane below service links in case user is interested in searching them. This information is also displayed on the details box. 
 
-The system can also be used by searching stop code, intersection or location instead of searching route.
+The system can also be used by searching stop code, intersection or location instead of searching a route.
 
 ## Mobile Interface
 
@@ -52,4 +52,4 @@ The results page shows service in both directions on the entered route. It also 
 
 Clicking on the stop displays bus status for that stop and distance of the approaching bus from that stop.
 
-The system can also be used by searching stop code, intersection or location instead of searching route.
+The system can also be used by searching stop code, intersection or location instead of searching a route.
