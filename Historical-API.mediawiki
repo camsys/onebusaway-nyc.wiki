@@ -9,6 +9,7 @@ One or more arguments may be passed in the URL to filter which buses are returne
 The arguments are as follows:
 {|
 !Argument!!Example Value !!Description!!Require Inference
+|-
 |depot-id || JG || 2-letter depot code || Yes
 |-
 |inferred-route-id || MTA NYCT_S79  || fully agency-qualified route id  || Yes
