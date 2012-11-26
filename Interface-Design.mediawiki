@@ -23,9 +23,9 @@ The Output interfaces refer to RESTful-like services that allow data retrieval f
 # (pull from servers and urls page)
 # TDM services:  [TDM Services |https://wiki.camsys.com/display/obanyc/TDM+Services]
 ## [[Crew-Assignment-API|Crew Assignment API]] (RESTful service returns JSON)
-## DSC API (RESTful service returns JSON)
-## Depot API (RESTful service returns JSON)
-## Pullouts API (RESTful service returns JSON)
+## [[DSC-API|DSC API]] (RESTful service returns JSON)
+## [[Depot-API|Depot API]] (RESTful service returns JSON)
+## [[Pullouts-API|Pullouts API]] (RESTful service returns JSON)
 ## QR coding API (RESTful service returns image/zipped folder of images)
 ## Configuration API (RESTful service returns JSON)
 ## Logging API (RESTful service returns JSON)
