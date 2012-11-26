@@ -26,7 +26,7 @@ As shown in the screen shot, the map is populated with buses running in both dir
 
 ![Service selection Page](images/screenshots/user/service-selection.png)
 
-Clicking on the required service expands the selection and displays a list of stops on that route. User can then click on the stop of interest  from the list. Clicking on a particular stop opens a details box for that stop on the map. As shown the details box consists of the stop code, buses en route to the stop with their head sign and the distance of each bus from the stop. User can zoom into the map around the selected stop by clicking **Center & Zoom Here** link on the details box. The time when data was last updated is displayed on the right corner. This box is also updated frequently to display the most recent data to the user. Clicking on head sign of the bus en route shows more details on the map as shown below
+Clicking on the required service expands the selection and displays a list of stops on that route. User can then click on stop of interest  from the list. Clicking on a particular stop opens a details box for that stop on the map. As shown the details box consists of the stop code, buses en route to the stop with their head sign and the distance of each bus from the stop. User can zoom into the map around the selected stop by clicking **Center & Zoom Here** link on the details box. The time when data was last updated is displayed on the right corner. This box is also updated frequently to display the most recent data to the user. Clicking on head sign of the bus en route shows more details on the map as shown below
 
 ![Zoom Page](images/screenshots/user/details-zoom.png)  
 
