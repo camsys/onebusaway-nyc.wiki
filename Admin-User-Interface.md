@@ -13,7 +13,7 @@ Valid credentials are required to use admin interface. Once a user logs in, the 
 Welcome page has links to several admin utilities. Each utility is described in the following sections with the steps to use it.
 
 ### User Management
-User management allows an admin user to manage users in the system. An admin user can create, edit or delete other users in the system. This tool is only available to 'Admin' user. Once an admin user clicks 'User Management' link on the main page, he/she is navigated to user management interface which looks like this 
+User management allows an admin user to manage users in the system. An admin user can create, edit or deactivate other users in the system. This tool is only available to 'Admin' user. Once an admin user clicks 'User Management' link on the main page, he/she is navigated to user management interface which looks like this 
 
 ![User Management page](images/screenshots/admin/user-management.png)
 
@@ -39,7 +39,15 @@ Edit operation can be performed by clicking edit image under actions in user det
 
 User who is being edited is displayed with user name and current role in the edit section. An admin user can now enter new password if password is being edited or pick a new role from the 'Roles' drop down. Once all the required changes have been made, the admin user can click 'Submit' button. A success message is displayed at the bottom if edit operation succeeds. 
  
-#### Delete User
+#### Deactivate User
+
+This operation deactivates a user in the system. The deactivated user still stays in the system but his credentials are removed. The deactivated user cannot access the admin web application. 
+
+Deactivate operation follows the same process as edit operation. It begins by searching the required user and displaying his details. Once user details are displayed, an admin user can then click on 'Deactivate' image under actions in 'User Details' table. A confirmation dialog is shown once deactivate is clicked like this
+
+![Delete User page](images/screenshots/admin/delete-user.png)  
+
+A user is deactivated if an admin user clicks 'Ok' button in the confirmation dialog. This operation can also be cancelled by clicking 'Cancel' link in the dialog. A success message is displayed at the bottom if deactivate operation succeeds.
   
 ### Bundle Building
 
