@@ -40,7 +40,7 @@ This section describes mobile interface in brief as information given by the sys
 
 ![Bustime Mobile Main Page](images/screenshots/user/mobile-main.png)  
 
-As shown in the screen shot, the main page contains a search text box for searching route, stop code etc along with example searches just like the desktop version. It also contains **Nearby Stops** and **Nearby Routes** buttons for location aware browsing. These buttons return nearby stops and routes respectively based on user's current location. Entering a route in search box shows results as shown in the images below.
+As shown in the screen shot, main page contains a search text box for searching route, stop code etc along with example searches just like the desktop version. It also contains **Nearby Stops** and **Nearby Routes** buttons for location aware browsing. These buttons return nearby stops and routes respectively based on user's current location. Entering a route in search box shows results as shown in the images below.
 
 ![Mobile Route search Page](images/screenshots/user/mobile-route-search.png)  
 
