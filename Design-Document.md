@@ -1,5 +1,7 @@
 ## Overview
 
+This document describes new software developed for the BusCIS System. It provides design and architecture details of the system. It does not cover COTS (whether or not tailored and configured), or previously written and documented code.  
+
 ## Architecture
 
 ## Design
