@@ -1,6 +1,7 @@
 RESTful service which delivers the last-known data for each vehicle.
 
-<pre>Returns JSON data similar to:
+Returns JSON data similar to:
+ <pre>
  {
  "records": [
      {
