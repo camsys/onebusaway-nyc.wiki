@@ -30,7 +30,7 @@ Clicking on the required service expands the selection and displays a list of st
 
 ![Zoom Page](images/screenshots/user/details-zoom.png)  
 
-After head sign is clicked, the system displays more details by zooming in around the required stop area on the map. All the stops are displayed as green dots with details box showing all the data as before. The system also shows "Other Routes" available on left pane below the service links. This information is also displayed on the details box. 
+After head sign is clicked, the system displays more details by zooming in required stop area on the map. All the stops are displayed as green dots with details box showing all the data as before. The system also shows "Other Routes" available on left pane below the service links. This information is also displayed on the details box. 
 
 The system can also be used by searching stop code, intersection or location instead of searching a route.
 
