@@ -29,6 +29,16 @@ Enter user name, password in the respective text boxes. If the user is admin che
 
 #### Edit User
 
+This operation edits an existing user in the system. This operation can change user password, user role or both. An 'Operator' can be promoted to 'Admin' role using this operation. Edit operation starts with searching an existing user on 'User Management' interface. The search controls auto populates matching results when a user starts typing in the search box. User Details are displayed as soon as user is selected from the suggestions. The user details look like this
+
+![User Details page](images/screenshots/admin/user-details.png)
+
+Edit operation can be performed by clicking edit image under actions in user details table. Once edit image is clicked, the system displays edit section as follows
+
+![Edit USer page](images/screenshots/admin/edit-user.png) 
+
+User who is being edited is displayed with user name and current role in the edit section. An admin user can now enter new password if password is being edited or pick a new role from the 'Roles' drop down. Once all the required changes have been made, the admin user can click 'Submit' button. A success message is displayed at the bottom if edit operation succeeds. 
+ 
 #### Delete User
   
 ### Bundle Building
