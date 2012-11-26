@@ -18,11 +18,11 @@ The dialog contains instructions required to start using the system such as typi
 
 ![Stop code instructions Page](images/screenshots/user/stop-code-instructions.png)
 
-A user can start by typing the route in search text. The search control populates the suggestions matching the user's route text as user starts typing the route name. User can then select a route from the suggested routes. Otherwise he/she can continue typing and hit 'Enter' or click magnifying glass image on the right of search text box. Once route is entered and search clicked, the map gets populated by buses in service on that route as shown below
+A user can start by typing the route in search text. The search control populates the suggestions matching the user's route text as user starts typing. User can then select a route from the suggested routes. Otherwise he/she can continue typing and hit 'Enter' or click magnifying glass image on the right of search text box. Once a route is entered and search clicked, the map gets populated by buses in service on that route as shown below
 
 ![Route selection Page](images/screenshots/user/route-selection.png)
 
-As shown in screen shot, the map is populated with buses running in both the directions on the given route. The bus image is displayed with direction indicator to specify bus' current direction on that route. The map updates frequently to reflect the most recent bus status on the route. The system also displays bus service in both the directions on that route below the search text. The user can click on the required service depending on the direction they are travelling to get more details of the buses en route as shown in the following figure
+As shown in screen shot, the map is populated with buses running in both the directions on the given route. Each bus image is displayed with a direction indicator to specify bus' current direction on that route. The map updates frequently to reflect the most recent bus status on the route. The system also displays bus service in both directions on that route below the search text. The user can click on the required service to get more details of the buses en route as shown in the following figure
 
 ![Service selection Page](images/screenshots/user/service-selection.png)
 
