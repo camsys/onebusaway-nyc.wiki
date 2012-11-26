@@ -261,7 +261,7 @@ grep -e "^    " | sed -e 's/^/| /' | sed -e 's/:/ || /g' | sed -e 's/$/\n|-/'</p
 |-
 |     net.sf.ezmorph || ezmorph || jar || 1.0.3 || compile
 |-
-|     net.sf.json-lib || json-lib || jar || jdk15 || 2.1 || compile
+|     net.sf.json-lib || json-lib || jar || 2.1 || compile
 |-
 |     net.sf.opencsv || opencsv || jar || 2.3 || compile
 |-
@@ -274,8 +274,6 @@ grep -e "^    " | sed -e 's/^/| /' | sed -e 's/:/ || /g' | sed -e 's/$/\n|-/'</p
 |     net.sourceforge.htmlcleaner || htmlcleaner || jar || 2.1 || compile
 |-
 |     net.sourceforge.nekohtml || nekohtml || jar || 1.9.7 || compile
-|-
-|     none
 |-
 |     oauth.signpost || signpost-core || jar || 1.2.1.1 || compile
 |-
