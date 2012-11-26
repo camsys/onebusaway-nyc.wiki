@@ -1,0 +1,4 @@
+This API is modeled after the [[Operational+API|Operational API]], and tries to behave in a similar manner where appropriate, only with additional functionality of exposing a time dimension.
+
+==Raw/Real-Time and Inferred Data==
+This API returns raw/real-time data (i.e. directly from buses) in all cases, and corresponding inferred data when it is available. Certain arguments to this API depend on post-inference values, as described below. If any of those arguments are used, only data that has both raw/real-time '''and''' corresponding inferred records will be returned.
