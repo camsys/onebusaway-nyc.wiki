@@ -1,6 +1,6 @@
 ## Overview
 
-This document describes new software developed for the BusCIS System. It provides design and architecture details of the system. It does not cover COTS (whether or not tailored and configured), or previously written and documented code.  
+This document describes new software developed for the Bus CIS System. It provides design and architecture details of the system. It does not cover COTS (whether or not tailored and configured), or previously written and documented code.  
 
 ## Architecture
 
@@ -11,3 +11,12 @@ Bustime system uses MySQL database hosted on Amazon's Relational Database Servic
   
 ## User Interfaces
 
+Bus CIS System has two major types of users. A "general" user which is a bus rider who uses the system for tracking buses in real time. Other type of user is a "super"  user such as admin or operator who has administrative privileges and uses "admin" section of the system for user management, bundle building, vehicle status etc. This section describes each of these user interfaces with screen shots wherever appropriate. 
+
+### General user interfaces
+
+The general user interfaces used by bus riders are described in detail .   
+
+### Admin user interfaces  
+
+The admin user interfaces used by admin users such as "admin" and "operator" are described in detail .
