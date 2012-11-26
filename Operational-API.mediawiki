@@ -1,7 +1,7 @@
 RESTful service which delivers the last-known data for each vehicle.
 
 Returns JSON data similar to:
- <pre>
+ 
  {
  "records": [
      {
@@ -32,7 +32,6 @@ Returns JSON data similar to:
      ],
  "status":"OK"
  }
-</pre>
 
 URL-Encoded options are
 {|
