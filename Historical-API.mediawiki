@@ -2,3 +2,28 @@ This API is modeled after the [[Operational+API|Operational API]], and tries to 
 
 ==Raw/Real-Time and Inferred Data==
 This API returns raw/real-time data (i.e. directly from buses) in all cases, and corresponding inferred data when it is available. Certain arguments to this API depend on post-inference values, as described below. If any of those arguments are used, only data that has both raw/real-time '''and''' corresponding inferred records will be returned.
+
+==Arguments==
+One or more arguments may be passed in the URL to filter which buses are returned.  Some combination of n-records, start, and end must be specified to limit/constrain the number of records returned.  All are optional. However, start and end date parameters should '''always''' be specified for better performance. Inclusion of these parameters adds partition key to the query which enhances performance of the API significantly. It is also recommended to include record limit parameter to restrict the record size. The upper bound for record limit is set to 3000 if the record limit is not specified or is more than 3000 in the record limit parameter.
+
+The arguments are as follows:
+{|
+!Argument!!Example Value !!Description!!Require Inference
+|depot-id||JG||2-letter depot code||Yes
+|-
+|inferred-route-id||MTA NYCT_S79 ||fully agency-qualified route id ||Yes
+|-
+|inferred-phase||IN_PROGRESS,LAYOVER_BEFORE||OneBusAway phase or (comma-separated) phases||Yes
+|-
+|vehicle-id ||330 ||vehicle to query on; no assumptions are made about vehicle agency id ||No
+|-
+|vehicle-agency-id ||MTA NYCT||Agency to which vehicle belongs||No
+|-
+|bbox|| -74.16585,40.57280,-74.16376,40.574445 ||bounding box in lat/lon (min_lon, min_lat, max_lon, max_lat).  any bus whose lat/lon or inferred_lat_lon fall w/in that bbox should be returned.||No
+|-
+|start-date ||2012-07-07 03:00:00 ||start date and time of bounding query. When present, the end date need not be present, it will default to now(). Refers to the time the real-time update was first received by the sever.||No
+|-
+|end-date ||2012-07-07 23:59:59 ||end date of bounding query. When present, the start date needs to be present OR n-records needs to be present.Refers to the time the real-time update was first received by the sever.||No
+|-
+|records||100||max number of records to return.||N/A 
+|}
