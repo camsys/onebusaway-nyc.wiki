@@ -11,7 +11,7 @@ The Inbound interfaces refer to inputs into the system. These include:
 
 
 The Output interfaces refer to RESTful-like services that allow data retrieval from the system, including both real-time and historical perspectives:
-# [Operational API|https://wiki.camsys.com/display/obanyc/Internal+Operational+Developer+API] (RESTful service returns JSON) /todo move this content/
+# [[Operational-API|Operational API]] (RESTful service returns JSON) /todo move this content/
 # [Historical API|https://wiki.camsys.com/display/obanyc/Historical+Operational+API] (RESTful service returns JSON) /todo move this content/
 # App Services
 ## SIRI SM (RESTful service returns JSON or XML)
