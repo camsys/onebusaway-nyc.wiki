@@ -17,8 +17,8 @@ Get a stored value by component:
 ===Returned JSON===
  {
   "config":[
-      {"value":"20","key":"tdm.crewAssignmentRefreshInterval","description":null,"valueType":"String","units":"minutes","component":"tdm","updated":null},
-     {"value":"30","key":"tdm.vehicleAssignmentRefreshInterval","description":null,"valueType":"String","units":"minutes","component":"tdm","updated":null},
+ {"value":"20","key":"tdm.crewAssignmentRefreshInterval","description":null,"valueType":"String","units":"minutes","component":"tdm","updated":null},
+ {"value":"30","key":"tdm.vehicleAssignmentRefreshInterval","description":null,"valueType":"String","units":"minutes","component":"tdm","updated":null},
     [...]
   ],
   "status":"OK"
