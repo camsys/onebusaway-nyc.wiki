@@ -9,7 +9,7 @@ This API gives vehicle pull in pull out information for use. Every vehicle pullo
 |-
 |/api/pullouts/list?includeAll=true || will return results with '''all''' pullouts per vehicle
 |-
-|/api/pullouts/<bus-number>/list<?includeAll=> || will return results with active pull outs by bus
+|/api/pullouts/<bus-number>/list<pre><?includeAll=></pre> || will return results with active pull outs by bus
 |-
 |/api/pullouts/depot/<depot>/list<?includeAll=> || will return results with active pull outs by depot
 |-
