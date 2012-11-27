@@ -26,11 +26,11 @@ The Output interfaces refer to RESTful-like services that allow data retrieval f
 ## [[DSC-API|DSC API]] (RESTful service returns JSON)
 ## [[Depot-API|Depot API]] (RESTful service returns JSON)
 ## [[Pullouts-API|Pullouts API]] (RESTful service returns JSON)
-## QR coding API (RESTful service returns image/zipped folder of images)
-## Configuration API (RESTful service returns JSON)
-## Logging API (RESTful service returns JSON)
-## API Key API (RESTful service returns JSON)
-## Bundle API (RESTful service returns JSON)
+## [[QR-coding-API|QR coding API]] (RESTful service returns image/zipped folder of images)
+## [[Configuration-API|Configuration API]] (RESTful service returns JSON)
+## [[Logging-API|Logging API]] (RESTful service returns JSON)
+## [[API-Key-API|API Key API]] (RESTful service returns JSON)
+## [[Bundle-API|Bundle API]] (RESTful service returns JSON)
 
 
 
