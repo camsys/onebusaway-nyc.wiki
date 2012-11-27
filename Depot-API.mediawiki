@@ -4,10 +4,10 @@ This API is used to generate a list of vehicle IDs assigned to a given depot, fo
 ===Depot List===
  {
  "depots":[
-    "100th",
-    "126th",
-    "CHAR"
-    [...]],
+         "100th",
+         "126th",
+         "CHAR"
+         ],
  "status":"OK"
  }
 
@@ -22,7 +22,6 @@ This API is used to generate a list of vehicle IDs assigned to a given depot, fo
             "agency-id": "MTA NYCT",
             "vehicle-id": "7561"
         },
-        [...]
     ],
     "status": "OK"
  }
