@@ -1,0 +1,39 @@
+==Vehicle Pull In/Pull Out Data==
+This API gives vehicle pull in pull out information for use. Every vehicle pullout API call takes ''includeAll'' optional parameter. If set to true the web service will include all pullouts for the vehicles. If not set or set to false, the web service will return only most recent pullout per vehicle. This is the default behaviour.
+
+===Options===
+{|
+!Option!!Output
+|-
+|/api/pullouts/list || will return results with '''most recent''' pullout per vehicle
+|-
+|/api/pullouts/list?includeAll=true || will return results with '''all''' pullouts per vehicle
+|-
+|/api/pullouts/<bus-number>/list<?includeAll=> || will return results with active pull outs by bus
+|-
+|/api/pullouts/depot/<depot>/list<?includeAll=> || will return results with active pull outs by depot
+|-
+|/api/pullouts/agency/<agency-id>/list<?includeAll=> || will return results with active pull outs by agency
+|}
+
+===Response===
+ {
+  pullouts: [
+    {
+      "vehicle-id": "1269",
+      "agency-id-tcip": "2008",
+      "agency-id": "MTA NYCT",
+      "depot": "OS",
+      "service-date": "2012-06-20",
+      "pullout-time": "2012-06-20T08:05:00-04:00",
+      "run": "SBS15-106",
+      "operator-id": "1663",
+      "pullin-time": "2012-06-20T23:27:00-04:00"
+    },
+    [...]
+  ],
+  status: "OK"
+ }
+
+===Data===
+The data supporting this API is uploaded to us hourly from MTA's UTS software. It is translated internally to TCIP, then to JSON for output.
