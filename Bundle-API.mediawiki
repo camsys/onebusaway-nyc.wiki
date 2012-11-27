@@ -1,0 +1,13 @@
+This API returns bundle information in JSON form.
+
+{|
+! Option !! Operation
+|- 
+|/api/bundle/list || Fetch the list of all bundles available from the TDM
+|-
+|/api/bundle/(bundle-id)/file/(bundle-files-filename)/get || Download a single file from the TDM
+|-
+|}
+
+===Data===
+Bundles are manually deployed to the TDM by the MTA
