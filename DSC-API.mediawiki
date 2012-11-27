@@ -1,0 +1,55 @@
+BusTime provides an API to access destination sign code (DSC) information for running buses.
+
+===API Responses===
+For all DSCs, the response will approximate:
+ {
+  "signs": [
+    {
+      "message-id": 6,
+      "route-name": "",
+      "message-text": "NOT IN SERVICE"
+    },
+    {
+      "message-id": 7,
+      "route-name": "",
+      "message-text": "SUBWAY SHUTTLE"
+    },
+    {
+      "message-id": 10,
+      "route-name": "",
+      "message-text": "SEE SIGN BELOW"
+    },
+    {
+      "message-id": 11,
+      "route-name": "",
+      "message-text": "NEXT BUS PLEASE"
+    },
+    {
+      "message-id": 12,
+      "route-name": "",
+      "message-text": "NOT IN SERVICE"
+    },
+    {
+      "message-id": 13,
+      "route-name": "",
+      "message-text": "TRAINING BUS"
+    },
+    {
+      "message-id": 22,
+      "route-name": "",
+      "message-text": "NYCT BUS"
+    },
+    {
+      "message-id": 1010,
+      "route-name": "M1",
+      "message-text": "HARLEM 147 ST via MADISON AV"
+    }
+  ],
+  "status": "OK"
+ }
+
+Alternatively, the API can return bus information for a single DSC:
+ {"sign":{"message-id":6740,"route-name":"S74","message-text":"ST GEORGE FERRY"},"status":"OK"}
+
+===Data===
+The DSC data is sent to BusTime as an excel spreadsheet, which is then saved off as a CSV and uploaded to the TDM

@@ -1,0 +1,28 @@
+==Crew Assignments==
+This API associates operator IDs and associated run IDs, for use during the matching of observed data from a vehicle to the schedule.
+
+This is only operational for a service-date of today. In the early and late hours of the day, data is available for the adjacent day.
+
+===Response in JSON:===
+ {
+  crew: [
+    {
+      "agency-id": "MTA NYCT",
+      "depot": "OS",
+      "pass-id": "123456",
+      "run-route": "B63",
+      "run-number": "200",
+      "service-date": "2011-11-02",
+      "updated": "2011-11-02T10:11:10-005"
+    },
+    [...]
+  ],
+  status: "OK"
+ }
+
+'''Notes on this service:'''
+#It will have no more than one response for a given pass-id for a given service date.
+#The run number will not have any leading zeros
+
+===Data===
+The data supporting this API is uploaded to BusTime hourly from MTA's UTS software. It is translated internally to TCIP, then to JSON for output.
