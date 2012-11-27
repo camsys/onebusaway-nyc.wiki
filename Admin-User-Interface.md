@@ -51,7 +51,27 @@ A user is deactivated if an admin user clicks 'Ok' button in the confirmation di
   
 ### Bundle Building
 
-### Vehicle Status tracking
+### Vehicle Status Display
+
+This tool displays current status of vehicles transmitting data to Bus Time server. It provides an ability to monitor vehicles in service by displaying a snapshot of most recent data on the UI. This utility can be accessed by clicking on **Vehicle Status Display Utility** link on the welcome page. The user interface looks like this 
+
+![Vehicle Status page](images/screenshots/admin/vehicle-status.png)
+
+As shown in the screen shot, a grid displays vehicle data with useful information such as route, inferred DSC, pullin time, pullout time etc. It displays status of the vehicle in the first column. Status image is displayed based on vehicle's last update time and inferred state. Also inferred DSC and observed DSC columns are highlighted in red if their values differ and the values are not one of standard values not in service such as 6, 12, 13 etc. The grid displays 20 records at a time. More records can be viewed by clicking page controls at the bottom of the grid. The grid also displays total records at the bottom right corner. 
+
+Grid data can be auto refreshed by checking auto refresh check box. The auto refresh duration can be changed by clicking on the hyper link next to auto refresh check box. Clicking on hyper link opens a modal dialog to set refresh interval. Grid data can also be refreshed on demand by clicking 'Refresh' button. The page also displays last update time of the data on left corner.
+
+Several filters are provided on the left pane to filter grid data as required. These filter can either be used individually or with one another to filter grid data as required. All the filters look for exact match and do not return partial matched results. Filters can be used by entering filter values and clicking 'Apply' button. Clicking on 'Reset' button resets filter values only and not the grid data. 'Refresh' button needs to be used to reset grid data as well as filters. Filters panel can be collapsed to get a better view at results on the grid. 
+
+Summary information is displayed in boxes at the bottom of the page. It provides a count of number of buses tracked in past 5 minutes, buses inferred in revenue service and buses in emergency status.
+
+Clicking 'Details' link on any record opens a popup as shown
+
+![Vehicle Status Details page](images/screenshots/admin/vehicle-status-detail.png)
+
+Detail popup shows more data about the given vehicle that grid does not capture. It shows information such as head sign, operator id, trip id etc. It also shows a map with vehicle's current location. The popup can be closed by clicking anywhere outside.  
+
+  
 
 ### Configuration Parameters Utility
 
