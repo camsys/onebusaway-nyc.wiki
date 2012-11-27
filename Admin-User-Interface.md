@@ -56,3 +56,13 @@ A user is deactivated if an admin user clicks 'Ok' button in the confirmation di
 ### Configuration Parameters Utility
 
 ### QR Code generation
+
+### API key creation
+
+An admin user can create an API key in the system using this utility. API keys are used by several web service calls to render information on the public facing interfaces. An admin user can access this utility by clicking **Create API Key** link on the welcome page. The interface looks like this
+
+![API Key page](images/screenshots/admin/api-key.png)
+
+Admin user can enter the required API key value in the text box and click create button. A success message is displayed if API key creation succeeds.
+  
+ 
