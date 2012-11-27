@@ -6,7 +6,11 @@ With a json body like:
  {"message":"message content", "priority":"\lpriority\g", "component":"\lcomponent\g"}
 
 where component is one of:
-TDM, APP, IE, ADMIN, ARCHIVE
+*TDM
+*APP
+*IE
+*ADMIN
+*ARCHIVE
 
 and priority is an integer which corresponds to log4j priority values. Following is the mapping of integer values for log4j priorities
 *FATAL = 50000
