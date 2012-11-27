@@ -8,9 +8,9 @@ This API returns JSON containing information about the API keys existing in the 
 |-
 | /api/keys/create || creates a new, random API key
 |-
-| /api/keys/create/\lkeyvalue\g || creates a new API key with the specified keyvalue
+| /api/keys/create/<keyvalue> || creates a new API key with the specified keyvalue
 |-
-| /api/keys/delete/\lkeyvalue|g || removes the API key with the specified keyvalue
+| /api/keys/delete/\lkeyvalue\g || removes the API key with the specified keyvalue
 |-
 |}
 
