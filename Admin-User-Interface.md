@@ -1,10 +1,10 @@
 ## Overview
 
-This document describes the interfaces used by admin users for administrative purposes. It also outlines the steps required to perform various actions such as bundle building, user management, vehicle status etc with screen shots.
+This document describes interfaces used by admin users. It also outlines the use of various tools provided such as bundle building, user management, vehicle status etc with screen shots.
 
 Admin web application is only accessible to a few users. There are two types of admin users 
-* 'Admin' - This user has has all the privileges and access to all admin utilities
-* 'Operator' - This user has limited privileges and access to few admin utilities
+* 'Admin' - This user has all the privileges and access to all the admin utilities
+* 'Operator' - This user has limited privileges and access to a few admin utilities
 
 Valid credentials are required to use admin interface. Once a user logs in, the welcome page is displayed as shown in the image below
 
@@ -13,7 +13,8 @@ Valid credentials are required to use admin interface. Once a user logs in, the 
 Welcome page has links to several admin utilities. Each utility is described in the following sections with the steps to use it.
 
 ### User Management
-User management allows an admin user to manage users in the system. An admin user can create, edit or deactivate other users in the system. This tool is only available to 'Admin' user. Once an admin user clicks 'User Management' link on the main page, he/she is navigated to user management interface which looks like this 
+
+User management allows an admin user to manage users in the system. An admin user can create, edit or deactivate other users in the system. This tool is available to an 'Admin' user only. Once an admin user clicks 'User Management' link on the main page, he/she is navigated to user management interface which looks like this 
 
 ![User Management page](images/screenshots/admin/user-management.png)
 
@@ -21,75 +22,75 @@ All the operations provided by this utility are described below
 
 #### Create User
 
-This operation creates a new user in the system. It also assigns the given credentials to this user. A user can be created by clicking on create user link on user management page. The interface for creating a user looks like this
+This operation creates a new user in the system. It also assigns the given credentials to this user. A user can be created by clicking on create user link. The interface for creating a user looks like this
 
 ![Create user page](images/screenshots/admin/create-user.png)
 
-Enter user name, password in the respective text boxes. If the user is admin check 'Is Admin' check box and click 'Submit' button. A user can be created either as 'Admin' or 'Operator' but not both. If the operation succeeds, the success message appears at the bottom. **Back to User Management** link can be used to navigate back to user management page if required.
+Enter user name, password in the respective text boxes. If the user is admin check 'Is Admin' check box and click 'Submit' button. User can be created either as 'Admin' or 'Operator' but not both. If the operation succeeds, the success message appears at the bottom. **Back to User Management** link can be used to navigate back to user management page.
 
 #### Edit User
 
-This operation edits an existing user in the system. This operation can change user password, user role or both. An 'Operator' can be promoted to 'Admin' role using this operation. Edit operation starts with searching an existing user on 'User Management' interface. The search controls auto populates matching results when a user starts typing in the search box. User Details are displayed as soon as user is selected from the suggestions. The user details look like this
+This operation edits an existing user in the system. It can change user password, user role or both. An 'Operator' can be promoted to 'Admin' role using this operation. Edit operation starts with searching an existing user on 'User Management' interface. The search control auto populates matching results when a user starts typing in the search box. User Details are displayed as soon as a user is selected from the suggestions. The user details look like this
 
 ![User Details page](images/screenshots/admin/user-details.png)
 
-Edit operation can be performed by clicking edit image under actions in user details table. Once edit image is clicked, the system displays edit section as follows
+Edit operation can be performed by clicking edit image under 'Actions' in user details table. Once edit image is clicked, the system displays edit section as follows
 
 ![Edit USer page](images/screenshots/admin/edit-user.png) 
 
-User who is being edited is displayed with user name and current role in the edit section. An admin user can now enter new password if password is being edited or pick a new role from the 'Roles' drop down. Once all the required changes have been made, the admin user can click 'Submit' button. A success message is displayed at the bottom if edit operation succeeds. 
+User that is being edited is displayed with user name and current role in the edit section. An admin user can now enter new password or pick a new role from the 'Roles' drop down. Once all the required changes have been made, admin user can click 'Submit' button. A success message is displayed at the bottom if edit operation succeeds. 
  
 #### Deactivate User
 
 This operation deactivates a user in the system. The deactivated user still stays in the system but his credentials are removed. The deactivated user cannot access the admin web application. 
 
-Deactivate operation follows the same process as edit operation. It begins by searching the required user and displaying his details. Once user details are displayed, an admin user can then click on 'Deactivate' image under actions in 'User Details' table. A confirmation dialog is shown once deactivate is clicked like this
+Deactivate operation follows the same process as edit operation. It begins by searching the required user and displaying his details. Once user details are displayed, an admin user can then click on 'Deactivate' image under 'Actions' in 'User Details' table. A confirmation dialog is shown once deactivate is clicked like this
 
 ![Delete User page](images/screenshots/admin/delete-user.png)  
 
-A user is deactivated if an admin user clicks 'Ok' button in the confirmation dialog. This operation can also be cancelled by clicking 'Cancel' link in the dialog. A success message is displayed at the bottom if deactivate operation succeeds.
+A user is deactivated 'OK' button is clicked. This operation can also be cancelled by clicking 'Cancel' link in the dialog. A success message is displayed at the bottom if deactivate operation succeeds.
   
 ### Bundle Building
 
-This tool allows admin user to build and deploy transit bundle to Transit Data Manager (TDM). The deployed bundle is then used by Inference Engine to provide vehicle inference data. This utility can be accessed by clicking **Transit Data Bundle Utility** link on the welcome page. Building and deploying a bundle is a five step process. These steps are shown below
+This tool allows an admin user to build and deploy transit bundle to Transit Data Manager (TDM). The deployed bundle is then used by Inference Engine to provide vehicle inference data. This utility can be accessed by clicking **Transit Data Bundle Utility** link on the welcome page. Building and deploying a bundle is a five step process. These steps are shown below
 
 #### Create/Select Bundle Directory
 
-This step is required to upload files on Amazon S3. This directory acts as a source of required bundle files in further steps of bundle building process. The user can either create or select an existing directory. The interface for creating directory looks like this 
+This is the very first step which involves creating/selecting directory on S3. This directory acts as a source of required files in further steps of bundle building process. The user can either create or select an existing directory. The interface for creating directory looks like this 
 
 ![Create Directory page](images/screenshots/admin/bundle-create-directory.png)
 
-The directory name to be created can be entered in the text box. A directory is created on Amazon S3 in the configured S3 bucket after clicking 'Create' button. 
+The directory name to be created can be entered in the text box. A directory is created on Amazon S3 in the configured S3 bucket after 'Create' button is clicked. 
 
 A user can select an existing directory on S3 as well. The interface for selecting an existing directory looks like this
 
 ![Select Directory page](images/screenshots/admin/bundle-select-directory.png)
 
-User can choose 'Select Directory' radio button to select an existing directory. Once this option is chosen, the UI displays a list of existing directories from S3 bucket. User can choose the required  directory and click 'Select' button. This directory now becomes a source of bundle files for next steps. User can then press 'Continue' button to proceed.
+User can choose 'Select Directory' radio button to select an existing directory. Once this option is chosen, the UI displays a list of existing directories from S3 bucket. User can then choose the required  directory and click 'Select' button. User can then press 'Continue' button to proceed.
 
 #### Upload Files
 
-This is a manual step where user has to upload bundle files to the created/selected directory in S3. Following image shows the UI for this
+This is a manual step in which a user has to upload bundle files to the created/selected directory in S3. Following image shows the UI for this
 
 ![Upload Files page](images/screenshots/admin/bundle-upload-files.png)
 
-As the screen shot shows, the tool displays exact location for uploading GTFS and STIF files on S3. Once files are uploaded on S3, user can then press 'Continue' button to proceed.
+As shown in the screen shot, the tool displays exact S3 location for uploading GTFS and STIF files. Once the files are uploaded on S3, user can then press 'Continue' button to proceed.
 
 #### Pre Validate Inputs
 
-This step runs validation process on the files uploaded on S3. This interface for validating bundle looks like this 
+This step runs validation process on the files uploaded on S3. The user interface for validating bundle looks like this 
 
 ![Validate Bundle page](images/screenshots/admin/bundle-validate.png)
 
-The validate process can be started by entering bundle name in the text box and clicking 'Validate' button. The validation progress can be viewed by expanding 'Validation Progress' list. The process displays a list of generated .html files once the validation process finishes successfully.
+Validation process can be started by entering bundle name in the text box and then clicking 'Validate' button. The validation progress can be viewed by expanding 'Validation Progress' list. The process displays a list of generated .html files on the page once the validation process finishes successfully.
 
 #### Build Bundle
 
-This step actually builds the bundle once it is validated and uploads it to the required directories in S3. The user interface for building a bundle looks like this
+This step actually builds a bundle once it is validated and uploads it to the required directories in S3. The user interface for building a bundle looks like this
 
 ![Build Bundle page](images/screenshots/admin/bundle-build.png)
 
-Bundle name is auto populated from the previous step. Bundle building process begins when start and end dates are entered and 'Build Bundle' button is clicked. Optionally, user can enter an email address on the left. Bundle building process sends an email once bundle is ready to this email address. The UI also displays a 'Result Link' where the build results will be displayed once the process is over. Bundle build progress can be viewed by expanding 'Bundle Build Progress' list. The output files generated can be downloaded using 'Download as Zip' button on the UI.
+Bundle name is auto populated from the previous step. Bundle building process begins when start and end dates are entered and 'Build Bundle' button is clicked. Optionally, user can enter an email address on the left. The process sends an email to this email address once the bundle is built. The UI also displays 'Result Link' which shows the location of bundle build results. Bundle build progress can be viewed by expanding 'Bundle Build Progress' list. The output files generated can be downloaded using 'Download as Zip' button on the UI.
 
 #### Deploy Bundle
 
