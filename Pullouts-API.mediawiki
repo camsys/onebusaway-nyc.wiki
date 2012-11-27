@@ -14,6 +14,7 @@ This API gives vehicle pull in pull out information for use. Every vehicle pullo
 | /api/pullouts/depot/<depot>/list || will return results with active pull outs by depot
 |-
 | /api/pullouts/agency/<agency id>/list || will return results with active pull outs by agency
+|-
 |}
 
 ===Response===
