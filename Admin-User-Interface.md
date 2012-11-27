@@ -51,6 +51,52 @@ A user is deactivated if an admin user clicks 'Ok' button in the confirmation di
   
 ### Bundle Building
 
+This tool allows admin user to build and deploy transit bundle to Transit Data Manager (TDM). The deployed bundle is then used by Inference Engine to provide vehicle inference data. This utility can be accessed by clicking **Transit Data Bundle Utility** link on the welcome page. Building and deploying a bundle is a five step process. These steps are shown below
+
+#### Create/Select Bundle Directory
+
+This step is required to upload files on Amazon S3. This directory acts as a source of required bundle files in further steps of bundle building process. The user can either create or select an existing directory. The interface for creating directory looks like this 
+
+![Create Directory page](images/screenshots/admin/bundle-create-directory.png)
+
+The directory name to be created can be entered in the text box. A directory is created on Amazon S3 in the configured S3 bucket after clicking 'Create' button. 
+
+A user can select an existing directory on S3 as well. The interface for selecting an existing directory looks like this
+
+![Select Directory page](images/screenshots/admin/bundle-select-directory.png)
+
+User can choose 'Select Directory' radio button to select an existing directory. Once this option is chosen, the UI displays a list of existing directories from S3 bucket. User can choose the required  directory and click 'Select' button. This directory now becomes a source of bundle files for next steps. User can then press 'Continue' button to proceed.
+
+#### Upload Files
+
+This is a manual step where user has to upload bundle files to the created/selected directory in S3. Following image shows the UI for this
+
+![Upload Files page](images/screenshots/admin/bundle-upload-files.png)
+
+As the screen shot shows, the tool displays exact location for uploading GTFS and STIF files on S3. Once files are uploaded on S3, user can then press 'Continue' button to proceed.
+
+#### Pre Validate Inputs
+
+This step runs validation process on the files uploaded on S3. This interface for validating bundle looks like this 
+
+![Validate Bundle page](images/screenshots/admin/bundle-validate.png)
+
+The validate process can be started by entering bundle name in the text box and clicking 'Validate' button. The validation progress can be viewed by expanding 'Validation Progress' list. The process displays a list of generated .html files once the validation process finishes successfully.
+
+#### Build Bundle
+
+This step actually builds the bundle once it is validated and uploads it to the required directories in S3. The user interface for building a bundle looks like this
+
+![Build Bundle page](images/screenshots/admin/bundle-build.png)
+
+Bundle name is auto populated from the previous step. Bundle building process begins when start and end dates are entered and 'Build Bundle' button is clicked. Optionally, user can enter an email address on the left. Bundle building process sends an email once bundle is ready to this email address. The UI also displays a 'Result Link' where the build results will be displayed once the process is over. Bundle build progress can be viewed by expanding 'Bundle Build Progress' list. The output files generated can be downloaded using 'Download as Zip' button on the UI.
+
+#### Deploy Bundle
+
+![Deploy Bundle page](images/screenshots/admin/bundle-deploy.png)
+
+This display shows the bundles available to push to TDM. The bundle built using previous steps needs to be copied to the location specified on this page. Once the bundle is copied it can be deployed to TDM by clicking 'Deploy Bundle' button.  
+
 ### Vehicle Status Display
 
 This tool displays current status of vehicles transmitting data to Bus Time server. It provides an ability to monitor vehicles in service by displaying a snapshot of most recent data on the UI. This utility can be accessed by clicking on **Vehicle Status Display Utility** link on the welcome page. The user interface looks like this 
