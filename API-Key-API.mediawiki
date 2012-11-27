@@ -42,6 +42,6 @@ or
   "key": {
     "keyvalue": "<keyvalue>"
   },
-  "status": "<status string, "OK" or "ERROR">",
-  "message": "<additional status details>"
+  "status": "\lstatus string, "OK" or "ERROR"\g",
+  "message": "\ladditional status details\g"
  }
