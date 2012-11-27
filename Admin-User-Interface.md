@@ -59,9 +59,11 @@ This tool displays current status of vehicles transmitting data to Bus Time serv
 
 As shown in the screen shot, a grid displays vehicle data with useful information such as route, inferred DSC, pullin time, pullout time etc. It displays status of the vehicle in the first column. Status image is displayed based on vehicle's last update time and inferred state. Also inferred DSC and observed DSC columns are highlighted in red if their values differ and the values are not one of standard values not in service such as 6, 12, 13 etc. The grid displays 20 records at a time. More records can be viewed by clicking page controls at the bottom of the grid. The grid also displays total records at the bottom right corner. 
 
-Grid data can auto refreshed by checking auto refresh check box. The auto refresh duration can be changed by clicking on the hyper link next to auto refresh check box. Clicking on hyper link opens a modal dialog to set refresh interval. Grid data can also be refreshed on demand by clicking 'Refresh' button. The page also displays last update time of the data on left corner.
+Grid data can be auto refreshed by checking auto refresh check box. The auto refresh duration can be changed by clicking on the hyper link next to auto refresh check box. Clicking on hyper link opens a modal dialog to set refresh interval. Grid data can also be refreshed on demand by clicking 'Refresh' button. The page also displays last update time of the data on left corner.
 
 Several filters are provided on the left pane to filter grid data as required. These filter can either be used individually or with one another to filter grid data as required. All the filters look for exact match and do not return partial matched results. Filters can be used by entering filter values and clicking 'Apply' button. Clicking on 'Reset' button resets filter values only and not the grid data. 'Refresh' button needs to be used to reset grid data as well as filters. Filters panel can be collapsed to get a better view at results on the grid. 
+
+Summary information is displayed in boxes at the bottom of the page. It provides a count of number of buses tracked in past 5 minutes, buses inferred in revenue service and buses in emergency status.
 
 Clicking 'Details' link on any record opens a popup as shown
 
