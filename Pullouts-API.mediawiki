@@ -5,15 +5,15 @@ This API gives vehicle pull in pull out information for use. Every vehicle pullo
 {|
 !Option!!Output
 |-
-|/api/pullouts/list || will return results with '''most recent''' pullout per vehicle
+| /api/pullouts/list || will return results with '''most recent''' pullout per vehicle
 |-
-|/api/pullouts/list?includeAll=true || will return results with '''all''' pullouts per vehicle
+| /api/pullouts/list?includeAll=true || will return results with '''all''' pullouts per vehicle
 |-
-|/api/pullouts/<bus-number>/list || will return results with active pull outs by bus
+| /api/pullouts/<bus-number>/list || will return results with active pull outs by bus
 |-
-|/api/pullouts/depot/<depot>/list || will return results with active pull outs by depot
+| /api/pullouts/depot/<depot>/list || will return results with active pull outs by depot
 |-
-|/api/pullouts/agency/<agency-id>/list || will return results with active pull outs by agency
+| /api/pullouts/agency/<agency-id>/list || will return results with active pull outs by agency
 |}
 
 ===Response===
