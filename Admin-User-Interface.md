@@ -76,5 +76,14 @@ An admin user can create an API key in the system using this utility. API keys a
 ![API Key page](images/screenshots/admin/api-key.png)
 
 Admin user can enter the required API key value in the text box and click 'Create' button. A success message is displayed if API key creation succeeds.
+
+### Update configuration files
+
+This tool can be used to deploy configuration files to Transit Data Manager (TDM). It currently supports deploying depot id maps and destination sign code files to TDM.  This tool can be accessed by clicking **Update Configuration Files** link on the welcome page. The interface looks like following image
+
+![Deploy Configuration Files page](images/screenshots/admin/deploy-configuration.png)
+
+As per the instructions on screen shot, the files that need to be deployed should be copied to Amazon S3 manually. Once the files are ready on S3, user can click 'Refresh' button. This queries S3 to check if it has been updated and displays the results under **Files Available to Push to TDM** list on the page. User can then click 'Update Configuration' button for deployment process to begin. Success message is displayed if the deployment succeeds, error message is displayed otherwise.
+
   
  
