@@ -100,46 +100,41 @@ This display shows the bundles available to push to TDM. The bundle built using 
 
 ### Vehicle Status Display
 
-This tool displays current status of vehicles transmitting data to Bus Time server. It provides an ability to monitor vehicles in service by displaying a snapshot of most recent data on the UI. This utility can be accessed by clicking on **Vehicle Status Display Utility** link on the welcome page. The user interface looks like this 
+This tool displays current status of vehicles that transmit data to the Bus Time server. It provides an ability to monitor vehicles in service by displaying a snapshot of most recent data on the UI. This utility can be accessed by clicking on **Vehicle Status Display Utility** link on the welcome page. The user interface looks like this 
 
 ![Vehicle Status page](images/screenshots/admin/vehicle-status.png)
 
-As shown in the screen shot, a grid displays vehicle data with useful information such as route, inferred DSC, pullin time, pullout time etc. It displays status of the vehicle in the first column. Status image is displayed based on vehicle's last update time and inferred state. Also inferred DSC and observed DSC columns are highlighted in red if their values differ and the values are not one of standard values not in service such as 6, 12, 13 etc. The grid displays 20 records at a time. More records can be viewed by clicking page controls at the bottom of the grid. The grid also displays total records at the bottom right corner. 
+As shown in the screen shot, a grid displays vehicle data with useful information such as route, inferred DSC, pullin time, pullout time etc. It displays status of each vehicle in the first column. Status image is displayed based on vehicle's last update time and inferred state. Also inferred DSC and observed DSC columns are highlighted in red if their values differ. The grid displays 20 records at a time. Other records can be viewed by clicking page controls at bottom of the grid. The grid also displays total records at the bottom right corner. 
 
-Grid data can be auto refreshed by checking auto refresh check box. The auto refresh duration can be changed by clicking on the hyper link next to auto refresh check box. Clicking on hyper link opens a modal dialog to set refresh interval. Grid data can also be refreshed on demand by clicking 'Refresh' button. The page also displays last update time of the data on left corner.
+Grid data can be auto refreshed by checking auto refresh check box. The auto refresh duration can be changed by clicking on the hyper link next to auto refresh check box. Clicking the link opens a dialog to set the refresh interval. Grid data can also be refreshed on demand by clicking 'Refresh' button. The page also displays last data update time on the left corner.
 
-Several filters are provided on the left pane to filter grid data as required. These filter can either be used individually or with one another to filter grid data as required. All the filters look for exact match and do not return partial matched results. Filters can be used by entering filter values and clicking 'Apply' button. Clicking on 'Reset' button resets filter values only and not the grid data. 'Refresh' button needs to be used to reset grid data as well as filters. Filters panel can be collapsed to get a better view at results on the grid. 
+Several filters are provided on the left pane to filter grid data as required. These filters can either be used individually or with one another to filter grid data. All the filters look for exact match and do not return partially matched results. Filters can be used by entering values and clicking 'Apply' button. Clicking on 'Reset' button resets filter values only. 'Refresh' button needs to be used if it is required to reset both grid data and filters. Filters panel can be collapsed to get a better view of the results on the grid. 
 
-Summary information is displayed in boxes at the bottom of the page. It provides a count of number of buses tracked in past 5 minutes, buses inferred in revenue service and buses in emergency status.
+Summary information is displayed in boxes at bottom of the page. It provides a count of number of buses tracked in past 5 minutes, buses inferred in revenue service and buses in emergency status.
 
 Clicking 'Details' link on any record opens a popup as shown
 
 ![Vehicle Status Details page](images/screenshots/admin/vehicle-status-detail.png)
 
-Detail popup shows more data about the given vehicle that grid does not capture. It shows information such as head sign, operator id, trip id etc. It also shows a map with vehicle's current location. The popup can be closed by clicking anywhere outside.  
-
-  
+Detail popup shows even more data about a given vehicle. It shows information such as head sign, operator id, trip id etc. It also shows a map with vehicle's current location. The popup can be closed by clicking anywhere outside.  
 
 ### Configuration Parameters Utility
 
-This tool allows setting up configuration parameters for the system. Several configuration parameters are used throughout the system to make it flexible. These configuration parameters are stored on Transit Data Manager (TDM) and are read by different components of the system. This utility allows modifying configuration parameter values through a straight forward interface. This tool can be accessed by clicking **Configuration Parameters Utility** from the welcome page. The interface looks like this
+This tool allows setting up configuration parameters for the system. These configuration parameters are stored on Transit Data Manager (TDM) and are read by different components of the system. This provides flexibility to the system. This utility allows modifying configuration parameter values through a user interface. This tool can be accessed by clicking **Configuration Parameters Utility** from the welcome page. The interface looks like this
 
 ![Config UI page](images/screenshots/admin/config-parameters.png)
 
-All the parameters are displayed by the components they belong to. The components can be expanded/collapsed by clicking on accordion panels on the page. A user can edit parameters and click 'Save' button. This button saves the modified values on TDM machine. If save operation succeeds, a success message appears next to the buttons in yellow background and fades away in some time. Clicking on 'Reset to Previous' reloads the parameters in the interface. This operation wipes out any unsaved changes on the UI. It resets UI to the last saved point and is not intended to roll back any save operation.
+Parameters are displayed in groups according to the components they belong to. The components can be expanded/collapsed by clicking on horizontal panels on the page. A user can edit parameters and click 'Save' button. This button saves the modified values on the TDM machine. If save operation succeeds, a success message appears next to the buttons in yellow background, fading away in some time. Clicking on 'Reset to Previous' reloads the parameters in the interface. This operation wipes out any unsaved changes on the UI. It resets UI to the last saved point and is not intended to roll back any save operation.
 
-If a user makes changes and tries to navigate away without saving, he is presented with a confirmation box as shown below
+User is presented with a confirmation box as shown below if he navigates away from the page with unsaved changes
 
 ![Config UI Confirm page](images/screenshots/admin/config-parameters-1.png)
 
-This warns the user that there are some unsaved changes. User can either choose to go back to the page for saving the changes by clicking on 'Stay On Page' button or can leave the page by clicking 'Leave Page' button.
- 
-
-
+This notifies the user of some unsaved changes. User can either choose to go back to the page for saving the changes by clicking on 'Stay On Page' button or can leave the page by clicking 'Leave Page' button.
  
 ### QR Code generation
 
-This tool can be used by an admin user to generate Quick Response (QR) Codes for bus stops. QR codes can either be generated individually or as a batch using this tool. This utility can be accessed by clicking **QR Code Generation** link on the welcome page. The interface for this tool looks like this
+This tool can be used by an admin user to generate Quick Response (QR) Codes for bus stops. QR codes can either be generated individually or as a batch. This utility can be accessed by clicking **QR Code Generation** link on the welcome page. The interface for this tool looks like this
 
 ![QR Code page](images/screenshots/admin/qrcode.png)
 
@@ -149,23 +144,23 @@ QR codes can also be generated in batch using this tool. The generated QR codes 
 
 ![QR Code Batch page](images/screenshots/admin/qrcode-batch.png)
 
-A Comma Separated (CSV) file needs to be uploaded to generate QR codes in batch. User can upload this file using 'Browse' button. This opens a file browser dialog which can be used to select the required file. Once a file is selected, user needs to enter edge dimensions for the images. The entered edge dimensions are applied to all the generated QR codes. Once user hits generate button, the system parses the uploaded CSV file and generates QR code image for every stop id specified in the CSV file. User is then prompted with a dialog to save the generated zip file.
+A Comma Separated (CSV) file needs to be uploaded to generate QR codes in batch. User can upload this file using 'Browse' button. This opens a file browser dialog which can be used to select the required file. Once a file is selected, user needs to enter edge dimensions for the images. Entered edge dimensions are applied to all the generated QR codes. Once user hits the 'Generate' button, the system parses the uploaded CSV file and generates a QR code image for every stop id specified in the file. User is then prompted with a dialog to save the generated zip file.
  
 ### API key creation
 
-An admin user can create an API key in the system using this utility. API keys are used by several web service calls to render information on the public facing interfaces. An admin user can access this utility by clicking **Create API Key** link on the welcome page. The interface looks like this
+Admin user can create an API key in the system using this utility. API keys are used by several web service calls to render information on the public facing interfaces. This utility can be accessed by clicking **Create API Key** link on the welcome page. The interface looks like this
 
 ![API Key page](images/screenshots/admin/api-key.png)
 
-Admin user can enter the required API key value in the text box and click 'Create' button. A success message is displayed if API key creation succeeds.
+Admin user can enter the required API key value in the text box and click 'Create' button. Success message is displayed on the page if API key creation succeeds.
 
 ### Update configuration files
 
-This tool can be used to deploy configuration files to Transit Data Manager (TDM). It currently supports deploying depot id maps and destination sign code files to TDM.  This tool can be accessed by clicking **Update Configuration Files** link on the welcome page. The interface looks like following image
+This tool can be used to deploy configuration files to Transit Data Manager (TDM). It currently supports deploying depot id maps and destination sign code files to TDM.  This tool can be accessed by clicking **Update Configuration Files** link on the welcome page. The interface looks like the following image
 
 ![Deploy Configuration Files page](images/screenshots/admin/deploy-configuration.png)
 
-As per the instructions on screen shot, the files that need to be deployed should be copied to Amazon S3 manually. Once the files are ready on S3, user can click 'Refresh' button. This queries S3 to check if it has been updated and displays the results under **Files Available to Push to TDM** list on the page. User can then click 'Update Configuration' button for deployment process to begin. Success message is displayed if the deployment succeeds, error message is displayed otherwise.
+As per the instructions on screen shot, the files that need to be deployed should be copied to Amazon S3 manually. User can click 'Refresh' button once the files are copied to S3. This queries S3 to check if it has been updated and displays the results under **Files Available to Push to TDM** list on the page. User can then click 'Update Configuration' button for deployment process to begin. Success message is displayed if the deployment succeeds, error message is displayed otherwise.
 
   
  
