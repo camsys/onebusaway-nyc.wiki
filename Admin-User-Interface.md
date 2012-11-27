@@ -65,7 +65,7 @@ If a user makes changes and tries to navigate away without saving, he is present
 
 ![Config UI Confirm page](images/screenshots/admin/config-parameters-1.png)
 
-This warns user that there are some unsaved changes. User can either choose to go back to the page for saving the changes by clicking on 'Stay On Page' button or can leave the page by clicking 'Leave Page' button.
+This warns the user that there are some unsaved changes. User can either choose to go back to the page for saving the changes by clicking on 'Stay On Page' button or can leave the page by clicking 'Leave Page' button.
  
 
 
