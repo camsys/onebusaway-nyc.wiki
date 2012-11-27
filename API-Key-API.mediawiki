@@ -37,7 +37,7 @@ or
   "message": "<additional status details>"
  }
 
-'''GET /api/keys/delete/\lkeyvalue\g'''
+'''GET /api/keys/delete/<keyvalue>'''
  {
   "key": {
     "keyvalue": "<keyvalue>"
