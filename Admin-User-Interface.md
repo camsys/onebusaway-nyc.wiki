@@ -57,12 +57,27 @@ A user is deactivated if an admin user clicks 'Ok' button in the confirmation di
 
 ### QR Code generation
 
+This tool can be used by an admin user to generate Quick Response (QR) Codes for bus stops. QR codes can either be generated individually or as a batch using this tool. This utility can be accessed by clicking **QR Code Generation** link on the welcome page. The interface for this tool looks like this
+
+![QR Code page](images/screenshots/admin/qrcode.png)
+
+This screen shot shows the interface for generating individual QR codes. Admin user can enter a valid stop id and edge dimensions in the respective text boxes and click 'Generate' button. The generated QR code image is displayed at the bottom of the page if the operation succeeds.
+
+QR codes can also be generated in batch using this tool. The generated QR codes are packaged in a zip file which a user can save in a convenient location. The interface for generating QR codes in batch looks as follows
+
+![QR Code Batch page](images/screenshots/admin/qrcode-batch.png)
+
+A Comma Separated (CSV) file needs to be uploaded to generate QR codes in batch. User can upload this file using 'Browse' button. This opens a file browser dialog which can be used to select the required file. Once a file is selected, user needs to enter edge dimensions for the images. The entered edge dimensions are applied to all the generated QR codes. Once user hits generate button, the system parses the uploaded CSV file and generates QR code image for every stop id specified in the CSV file. User is then prompted with a dialog to save the generated zip file.
+ 
+
+ 
+
 ### API key creation
 
 An admin user can create an API key in the system using this utility. API keys are used by several web service calls to render information on the public facing interfaces. An admin user can access this utility by clicking **Create API Key** link on the welcome page. The interface looks like this
 
 ![API Key page](images/screenshots/admin/api-key.png)
 
-Admin user can enter the required API key value in the text box and click create button. A success message is displayed if API key creation succeeds.
+Admin user can enter the required API key value in the text box and click 'Create' button. A success message is displayed if API key creation succeeds.
   
  
