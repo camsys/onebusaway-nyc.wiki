@@ -29,7 +29,7 @@ This API returns JSON containing information about the API keys existing in the 
 
 '''GET /api/keys/create (creates a random key - will be a UUID)'''
 or
-'''GET /api/keys/create/\lkeyvalue\h (creates the given key)'''
+'''GET /api/keys/create/\lkeyvalue\g (creates the given key)'''
  {  "key": {
     "keyvalue": "<keyvalue>"
   },
