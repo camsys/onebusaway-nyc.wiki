@@ -55,6 +55,21 @@ A user is deactivated if an admin user clicks 'Ok' button in the confirmation di
 
 ### Configuration Parameters Utility
 
+This tool allows setting up configuration parameters for the system. Several configuration parameters are used throughout the system to make it flexible. These configuration parameters are stored on Transit Data Manager (TDM) and are read by different components of the system. This utility allows modifying configuration parameter values through a straight forward interface. This tool can be accessed by clicking **Configuration Parameters Utility** from the welcome page. The interface looks like this
+
+![Config UI page](images/screenshots/admin/config-parameters.png)
+
+All the parameters are displayed by the components they belong to. The components can be expanded/collapsed by clicking on accordion panels on the page. A user can edit parameters and click 'Save' button. This button saves the modified values on TDM machine. If save operation succeeds, a success message appears next to the buttons in yellow background and fades away in some time. Clicking on 'Reset to Previous' reloads the parameters in the interface. This operation wipes out any unsaved changes on the UI. It resets UI to the last saved point and is not intended to roll back any save operation.
+
+If a user makes changes and tries to navigate away without saving, he is presented with a confirmation box as shown below
+
+![Config UI Confirm page](images/screenshots/admin/config-parameters-1.png)
+
+This warns user that there are some unsaved changes. User can either choose to go back to the page for saving the changes by clicking on 'Stay On Page' button or can leave the page by clicking 'Leave Page' button.
+ 
+
+
+ 
 ### QR Code generation
 
 This tool can be used by an admin user to generate Quick Response (QR) Codes for bus stops. QR codes can either be generated individually or as a batch using this tool. This utility can be accessed by clicking **QR Code Generation** link on the welcome page. The interface for this tool looks like this
