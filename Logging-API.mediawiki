@@ -1,0 +1,18 @@
+The logging service logs user actions/ system events in the application. It is a general purpose service intended to be used by all the web applications in the system.
+
+Log an action via a POST to:
+<code>/api/log</code>
+With a json body like:
+ {"message":"message content", "priority":"\lpriority\g", "component":"\lcomponent\g"}
+
+where component is one of:
+TDM, APP, IE, ADMIN, ARCHIVE
+
+and priority is an integer which corresponds to log4j priority values. Following is the mapping of integer values for log4j priorities
+
+FATAL = 50000
+ERROR = 40000
+WARN = 30000
+INFO = 20000
+DEBUG = 10000
+TRACE = 5000
