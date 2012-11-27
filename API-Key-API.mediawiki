@@ -8,9 +8,9 @@ This API returns JSON containing information about the API keys existing in the 
 |-
 | /api/keys/create || creates a new, random API key
 |-
-| /api/keys/create/\lkeyvalue\g || creates a new API key with the specified keyvalue
+| /api/keys/create/(keyvalue) || creates a new API key with the specified keyvalue
 |-
-| /api/keys/delete/\lkeyvalue\g || removes the API key with the specified keyvalue
+| /api/keys/delete/(keyvalue) || removes the API key with the specified keyvalue
 |-
 |}
 
@@ -19,29 +19,29 @@ This API returns JSON containing information about the API keys existing in the 
  {
   "keys": [
     {
-      "keyvalue": "<keyvalue>",
+      "keyvalue": "(keyvalue)",
     },
-    <previous repeated for each key>
+    (previous repeated for each key)
   ],
-  "status": "<status string, "OK" or "ERROR">",
-  "message": "<additional status details>"
+  "status": "(status string, "OK" or "ERROR")",
+  "message": "(additional status details)"
  }
 
 '''GET /api/keys/create (creates a random key - will be a UUID)'''
 or
-'''GET /api/keys/create/\lkeyvalue\g (creates the given key)'''
+'''GET /api/keys/create/(keyvalue) (creates the given key)'''
  {  "key": {
-    "keyvalue": "<keyvalue>"
+    "keyvalue": "(keyvalue)"
   },
-  "status": "<status string, "OK" or "ERROR">",
-  "message": "<additional status details>"
+  "status": "(status string, "OK" or "ERROR")",
+  "message": "(additional status details)"
  }
 
-'''GET /api/keys/delete/<keyvalue>'''
+'''GET /api/keys/delete/(keyvalue)'''
  {
   "key": {
-    "keyvalue": "<keyvalue>"
+    "keyvalue": "(keyvalue)"
   },
-  "status": "\lstatus string, "OK" or "ERROR"\g",
-  "message": "\ladditional status details\g"
+  "status": "(status string, "OK" or "ERROR")",
+  "message": "(additional status details)"
  }
