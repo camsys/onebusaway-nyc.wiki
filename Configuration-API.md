@@ -2,7 +2,7 @@ The configuration service is currently an XML backed REST API returning JSON for
 
 ===Set a Configuration Value===
 Set a value via a POST to:
- /api/config/\lcomponent\g/\lkey\g/set
+ /api/config/(component)/(key)/set
 With a json body like:
  {"config":{"value":"teeth"}}
 
@@ -10,16 +10,30 @@ With a json body like:
 Get all stored values:
  /api/config/list
 Get all stored values by component:
- /api/config/\lcomponent\g/list
+ /api/config/(component)/list
 Get a stored value by component:
- /api/config/\lcomponent\g/\lcomponent\g/get
-
+ /api/config/(component)/(component)/get
 ===Returned JSON===
  {
   "config":[
- {"value":"20","key":"tdm.crewAssignmentRefreshInterval","description":null,"valueType":"String","units":"minutes","component":"tdm","updated":null},
- {"value":"30","key":"tdm.vehicleAssignmentRefreshInterval","description":null,"valueType":"String","units":"minutes","component":"tdm","updated":null},
-    [...]
+	{
+		"value":"20",
+		"key":"tdm.crewAssignmentRefreshInterval",
+		"description":null,
+		"valueType":"String",
+		"units":"minutes",
+		"component":"tdm",
+		"updated":null
+	},
+	{
+		"value":"30",
+		"key":"tdm.vehicleAssignmentRefreshInterval",
+		"description":null,
+		"valueType":"String",
+		"units":"minutes",
+		"component":"tdm",
+		"updated":null
+	},
   ],
   "status":"OK"
  }
