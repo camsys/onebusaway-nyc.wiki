@@ -1,19 +1,20 @@
 The configuration service is currently an XML backed REST API returning JSON for the configuration values of the TDM.
 
-===Set a Configuration Value===
-Set a value via a POST to:
- /api/config/(component)/(key)/set
-With a json body like:
- {"config":{"value":"teeth"}}
-
-===Get Configuration Values===
-Get all stored values:
- /api/config/list
-Get all stored values by component:
- /api/config/(component)/list
-Get a stored value by component:
- /api/config/(component)/(component)/get
-===Returned JSON===
+===Call===
+{|
+!Intent !! Call !! Example
+|-
+|Set a Configuration Value ||<code> /api/config/(component)/(key)/set </code> ||{"config":{"value":"teeth"}}
+|-
+|Get all stored values|| <code> /api/config/list </code>
+|-
+|Get all stored values by component || <code> /api/config/(component)/list </code>
+|-
+|Get a stored value by component || <code> /api/config/(component)/(component)/get </code>
+|-
+|}
+===Response===
+For the "Get" calls:
  {
  "config":[
  {
