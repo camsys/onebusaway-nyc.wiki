@@ -1,6 +1,13 @@
 The public portion of the interface design is broken up into two parts:
+# Adapter interfaces
 # Inbound interfaces
 # Outbound interfaces
+
+The adapter interfaces convert proprietary file formats (from MTA) into standard formats (TCIP)
+# [[SPEAR|SPEAR depot data]]
+# [[UTS|UTS Crew Assignments]]
+# [[STIF|STIF Data]]
+# [[DSC|DSC Spreadsheet]]
 
 The Inbound interfaces refer to inputs into the system. These include:
 # GTFS
