@@ -3,6 +3,7 @@ RESTful service which delivers the last-known data for each vehicle.
 ===Call===
 (archive component URL)/api/record/last-known/list
 
+===Options===
 {|
 !URL Parameter
 !Example
