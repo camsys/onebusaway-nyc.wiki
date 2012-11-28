@@ -1,6 +1,17 @@
 BusTime provides an API to access destination sign code (DSC) information for running buses.
-
-===API Responses===
+===Call===
+<code>(tdm component)/api/dsc/list</code>
+===Options===
+{|
+!URL Option
+!Outcome
+|-
+|/api/dsc/list||Return all DSC data
+|-
+|/api/dsc/(code)/sign||Return all data for a single sign code
+|-
+|}
+===Responses===
 For all DSCs, the response will approximate:
  {
   "signs": [
