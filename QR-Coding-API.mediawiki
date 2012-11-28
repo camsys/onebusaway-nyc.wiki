@@ -10,7 +10,7 @@ QR Codes are used within BusTime to identify stops and direct smartphones to the
 |-
 | ?img-dimension= || Size of returned image || 99
 |-
-| =img-type= || Filetype of the image returns || BMP
+| ?img-type= || Filetype of the image returns || BMP
 |-
 | ?margin-rows= || The guaranteed minimum number of quiet zone/margin rows in the returned image || 4
 |-
