@@ -14,7 +14,7 @@ This API returns bundle information in JSON form.
 |}
 
 ===Response===
-{
+ {
  "bundles":[
         {
 	"id":"2012_September_Bronx_Subway_r01_b02",
