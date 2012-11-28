@@ -57,5 +57,3 @@ Returns JSON data similar to:
      ],
  "status":"OK"
  }
-
-URL-Encoded options are
