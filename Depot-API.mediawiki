@@ -1,0 +1,30 @@
+This API is used to generate a list of vehicle IDs assigned to a given depot, for use in partitioning the total stream of bus messages across inference engines.
+
+==Response in JSON==
+===Depot List===
+ {
+ "depots":[
+         "100th",
+         "126th",
+         "CHAR"
+         ],
+ "status":"OK"
+ }
+
+===Vehicle List===
+ {
+    "vehicles": [
+        {
+            "agency-id": "MTA NYCT",
+            "vehicle-id": "7588"
+        },
+        {
+            "agency-id": "MTA NYCT",
+            "vehicle-id": "7561"
+        },
+    ],
+    "status": "OK"
+ }
+
+==Data==
+The depot-bus assignment data is fetched hourly from a web service

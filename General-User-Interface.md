@@ -2,7 +2,7 @@
 
 This document describes the interfaces used by bus riders to track buses in real time. It also outlines the steps required to perform various actions such as searching, vehicle tracking etc with screen shots.
 
-## Desktop interface
+##<a id="Desktop"></a> Desktop interface
 
 This type of user interface can be accessed using a web browser on desktop. When the application is accessed by navigating to http://bustime.mta.info/, the main page is rendered as shown below
 
@@ -34,7 +34,7 @@ After head sign is clicked, the system displays more details by zooming in requi
 
 The system can also be used by searching stop code, intersection or location instead of searching a route.
 
-## Mobile Interface
+##<a id="Mobile"></a> Mobile Interface
 
 This section describes mobile interface in brief as information given by the system is same as the desktop interface. This type of user interface can be accessed using web browser in a smart phone or a tablet device. When the application is accessed by navigating to http://bustime.mta.info/, the request is directed to the mobile version and main page is rendered as shown below
 
