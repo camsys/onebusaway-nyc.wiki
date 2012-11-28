@@ -16,8 +16,8 @@ The Output interfaces refer to RESTful-like services that allow data retrieval f
 # App Services
 ## [[SIRI-API#SM|SIRI SM]] (RESTful service returns JSON or XML)
 ## [[SIRI-API#VM|SIRI VM]] (RESTful service returns JSON or XML)
-## [[General-User-Interface#Desktop|Desktop Interface]] (HTML/JS/CSS map front-end)
-## Mobile Interface (HTML/JS/CSS text-only front end)
+## [[General-User-Interface|Desktop Interface]] (HTML/JS/CSS map front-end)
+## [[General-User-Interface|Mobile Interface]] (HTML/JS/CSS text-only front end)
 ## SMS Interface (HTTP backing SMS messages returned directly to users)
 ## DIY Sign Interface (HTML/JS/CSS front end.&nbsp; ONLY supported with FireFox) 
 # (pull from servers and urls page)
