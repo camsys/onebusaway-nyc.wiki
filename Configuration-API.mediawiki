@@ -10,7 +10,7 @@ The configuration service is currently an XML backed REST API returning JSON for
 |-
 |Get all stored values by component || <code> /api/config/(component)/list </code>
 |-
-|Get a stored value by component || <code> /api/config/(component)/(component)/get </code>
+|Get a stored value by component, key || <code> /api/config/(component)/(key) /get </code>
 |-
 |}
 ===Response===
