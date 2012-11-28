@@ -5,7 +5,8 @@ Given csv-formatted output from an inference engine, the Vehicle Playback simula
 |-
 | File || The input file ("trace").  Usually previously gathered Inference Engine output
 |-
-| Run in real-time || If unchecked (default), the simulator will run trace records as quickly as possible.  If checked, they will be run in real time.
+| Run in real-time || *If unchecked (default), the simulator will run trace records as quickly as possible.  
+*If checked, they will be run in real time.
 |-
 | Pause on start || Add a delay before beginning the trace(?)
 |-
@@ -19,6 +20,34 @@ Given csv-formatted output from an inference engine, the Vehicle Playback simula
 |-
 | Loop || Loop and restart the trace upon completion.
 |-
-| Trace type || Select the format of the input trace.  If from an Inference engine, leave as default (NycTestInferredLocationRecord).  If from a bus, select NycRawLocationRecord)
+| Trace type || Select the format of the input trace.  
+*If from an Inference engine, leave as default (NycTestInferredLocationRecord).  
+*If from a bus, select NycRawLocationRecord)
 |-
 |}
+
+When "Submit" is pressed, the trace will be passed to this inference engine and re-run.  The page will  refresh and display the trace and the simulator's progress.  Clicking "Map" will open a map with the new inference output displayed.  Clicking "Records" will open a page displaying the output in tabular form.
+
+===Using the Map===
+Inferred records will be displayed on the map.  They will be color coded according to inferred phase and inferred status.
+
+===Using the Records===
+This page displays the output of the inference engine with the trace.  Each record is displayed with available data for:
+* Record #
+*Time
+*Vehicle Id
+*Reported Run
+*Lat/Lon
+*DSC
+*Inf. DSC
+*Actual Trip
+*Inf. Trip
+*Actual Sched. Time
+*Inf. Sched. Time
+*Actual Phase
+*Inf. Phase
+*Inf. Status
+*Actual Distance Along Block
+*Inf. Distance Along Block
+
+The user also has the option to open the results in csv-formatting (using the "CSV Results Records" link).
