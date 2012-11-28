@@ -1,6 +1,8 @@
 ==QR Code API==
 
 QR Codes are used within BusTime to identify stops and direct smartphones to the mobile-site information for that stop.  This API returns BMP images encoding URLs of <code>HTTP://BT.MTA.INFO/S/(Stop_ID)</code>.
+===Call===
+(tdm component)/api/barcode/getByStopId/(stop_id)
 
 ===Options===
 {|
@@ -14,7 +16,7 @@ QR Codes are used within BusTime to identify stops and direct smartphones to the
 |-
 |}
 
-===Batch Generation===
+*Batch Generation
 Barcodes can also be generated in batch. This allows for generating a zip file of barcode images based on an input file containing a listing of stop ids.
 The input file should be the body of a POST request to the batch generator service. The file can be of multiple types, including TXT and CSV.  The file should look like the following, in this case listing 4 stop_ids to generate:
  STOP_ID
@@ -26,3 +28,6 @@ The input file should be the body of a POST request to the batch generator servi
 The batch generation service allows the same optional parameters as for the single barcode generation. The optional parameters and defaults apply to all of the input files. That means all of the files in the output will have the same dimensions and image type.
 
 '''NOTE''': If the same stop id is listed more than once, just one instance will be returned.
+
+===Response===
+Returns a file of (filetype) from the url or a zipfile of multiple files of (filetype)
