@@ -6,11 +6,11 @@ The configuration service is currently an XML backed REST API returning JSON for
 |-
 |Set a Configuration Value ||<code> /api/config/(component)/(key)/set </code> ||{"config":{"value":"teeth"}}
 |-
-|Get all stored values|| <code> /api/config/list </code> || See [[#Response]]
+|Get all stored values|| <code> /api/config/list </code> || See Response Section
 |-
-|Get all stored values by component || <code> /api/config/(component)/list </code> || See [[#Response]]
+|Get all stored values by component || <code> /api/config/(component)/list </code> || See Response Section
 |-
-|Get a stored value by component, key || <code> /api/config/(component)/(key) /get </code> || See [[#Response]]
+|Get a stored value by component, key || <code> /api/config/(component)/(key) /get </code> || See Response Section
 |-
 |}
 ===Response===
