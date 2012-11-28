@@ -1,7 +1,16 @@
-This API is used to generate a list of vehicle IDs assigned to a given depot, for use in partitioning the total stream of bus messages across inference engines.
+This API contains two pieces:
+# A list of the current depots
+# A list of the vehicles assigned to each depot for use in partitioning the total stream of bus messages across inference engines.
 
-==Response in JSON==
-===Depot List===
+
+===Call===
+# <code>(tdm component)/api/depot/list</list>
+# <code>(tdm component)/api/depot/(depot-id)/vehicles/list
+
+===Options===
+N/A
+===Response===
+1)
  {
  "depots":[
          "100th",
@@ -11,7 +20,7 @@ This API is used to generate a list of vehicle IDs assigned to a given depot, fo
  "status":"OK"
  }
 
-===Vehicle List===
+2) 
  {
     "vehicles": [
         {
