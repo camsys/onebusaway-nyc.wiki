@@ -1,0 +1,24 @@
+Given csv-formatted output from an inference engine, the Vehicle Playback simulator will rerun the data and display the output.  This is useful in cases where the system parameters are adjusted to improve behavior- a bus which was inferred poorly with the previous parameters can be tested with the new parameters to see if it will behave better.
+
+{|
+!Input !! Purpose
+|-
+| File || The input file ("trace").  Usually previously gathered Inference Engine output
+|-
+| Run in real-time || If unchecked (default), the simulator will run trace records as quickly as possible.  If checked, they will be run in real time.
+|-
+| Pause on start || Add a delay before beginning the trace(?)
+|-
+| Shift start time to now || (?)
+|-
+| Minimum record interval || Records coming less than N seconds after the previous record will be pruned.
+|-
+| Bypass inference || Bypass inference engine and pass vehile location records directly to the transit data federation. Assumes "actual" ground-truth info is set in the trace.
+|-
+| Fill Ground-truth || Use the results of inference to fill in the ground-truth fields of the trace output.
+|-
+| Loop || Loop and restart the trace upon completion.
+|-
+| Trace type || Select the format of the input trace.  If from an Inference engine, leave as default (NycTestInferredLocationRecord).  If from a bus, select NycRawLocationRecord)
+|-
+|}
