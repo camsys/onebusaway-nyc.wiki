@@ -1,7 +1,30 @@
 RESTful service which delivers the last-known data for each vehicle.
 
+===Call===
+<archive component>/api/record/last-known/list
+{|
+!URL Parameter
+!Example
+!Description
+|-
+|depot-id
+|YU
+|2-letter depot code 
+|-
+|inferred-route-id
+|MTA NYCT_S74
+|Agency-qualified route id 
+|-
+|inferred-phase
+|IN_PROGRESS
+|OneBusAway Phase
+|-
+|bbox
+|74.16376,-74.16585,40.57280,40.574445
+|bounding box in lat/lon (min_lon, min_lat, max_lon, max_lat).  any bus whose lat/lon *or* inferred_lat_lon fall w/in that bbox should be returned.
+|}
+===Response===
 Returns JSON data similar to:
- 
  {
  "records": [
      {
@@ -34,24 +57,3 @@ Returns JSON data similar to:
  }
 
 URL-Encoded options are
-{|
-!URL Parameter
-!Example
-!Description
-|-
-|depot-id
-|YU
-|2-letter depot code 
-|-
-|inferred-route-id
-|MTA NYCT_S74
-|Agency-qualified route id 
-|-
-|inferred-phase
-|IN_PROGRESS
-|OneBusAway Phase
-|-
-|bbox
-|74.16376,-74.16585,40.57280,40.574445
-|bounding box in lat/lon (min_lon, min_lat, max_lon, max_lat).  any bus whose lat/lon *or* inferred_lat_lon fall w/in that bbox should be returned.
-|}
