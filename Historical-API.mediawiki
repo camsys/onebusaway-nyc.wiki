@@ -3,10 +3,12 @@ This API is modeled after the [[Operational+API|Operational API]], and tries to 
 ==Raw/Real-Time and Inferred Data==
 This API returns raw/real-time data (i.e. directly from buses) in all cases, and corresponding inferred data when it is available. Certain arguments to this API depend on post-inference values, as described below. If any of those arguments are used, only data that has both raw/real-time '''and''' corresponding inferred records will be returned.
 
-==Arguments==
+===Call===
+<code>(archive component)/api/history/record/last-known/list</code>
+
 One or more arguments may be passed in the URL to filter which buses are returned.  Some combination of n-records, start, and end must be specified to limit/constrain the number of records returned.  All are optional. However, start and end date parameters should '''always''' be specified for better performance. Inclusion of these parameters adds partition key to the query which enhances performance of the API significantly. It is also recommended to include record limit parameter to restrict the record size. The upper bound for record limit is set to 3000 if the record limit is not specified or is more than 3000 in the record limit parameter.
 
-The arguments are as follows:
+===Options===
 {|
 !Argument!!Example Value !!Description!!Require Inference
 |-
@@ -29,7 +31,7 @@ The arguments are as follows:
 |records || 100 || max number of records to return. || N/A 
 |}
 
-==Output==
+===Response
 The API defaults to returning a JSON response of the data:
 
   {  "records": [    {
