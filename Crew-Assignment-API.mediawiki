@@ -2,6 +2,8 @@
 This API associates operator IDs and associated run IDs, for use during the matching of observed data from a vehicle to the schedule.
 
 This is only operational for a service-date of today. In the early and late hours of the day, data is available for the adjacent day.
+===Call===
+<code>(tdm component)/api/crew/(service-date)/list</code>
 
 ===Response in JSON:===
  {
