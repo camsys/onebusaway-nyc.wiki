@@ -16,7 +16,7 @@ QR Codes are used within BusTime to identify stops and direct smartphones to the
 |-
 |}
 
-*Batch Generation
+====Batch Generation====
 Barcodes can also be generated in batch. This allows for generating a zip file of barcode images based on an input file containing a listing of stop ids.
 The input file should be the body of a POST request to the batch generator service. The file can be of multiple types, including TXT and CSV.  The file should look like the following, in this case listing 4 stop_ids to generate:
  STOP_ID
