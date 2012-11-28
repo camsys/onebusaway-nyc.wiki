@@ -7,7 +7,7 @@ The adapter interfaces convert proprietary file formats (from MTA) into standard
 # [[SPEAR|SPEAR depot data]]
 # [[UTS|UTS Crew Assignments]]
 # [[STIF|STIF Data]]
-# [[DSC|DSC Spreadsheet]]
+# [[DSC-Adapter|DSC Spreadsheet]]
 
 The Inbound interfaces refer to inputs into the system. These include:
 # GTFS
