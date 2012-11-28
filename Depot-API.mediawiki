@@ -4,13 +4,13 @@ This API contains two pieces:
 
 
 ===Call===
-# <code>(tdm component)/api/depot/list</list>
-# <code>(tdm component)/api/depot/(depot-id)/vehicles/list
+# <code>(tdm component)/api/depot/list</list></code>
+# <code>(tdm component)/api/depot/(depot-id)/vehicles/list</code>
 
 ===Options===
 N/A
 ===Response===
-1)
+1.
  {
  "depots":[
          "100th",
@@ -20,7 +20,7 @@ N/A
  "status":"OK"
  }
 
-2) 
+2.
  {
     "vehicles": [
         {
