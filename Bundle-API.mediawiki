@@ -49,16 +49,16 @@ The bundle serving service uses a master bundle folder which contains an array o
 
 ====BundleMetadata.json====
  {
-      "id": "all",
-      "name": "Test Bundle From Some Pick",
-      "applicable-agency-ids": [
-        "MTA NYCT"
-      ],
-      "service-date-from": "2011-06-03",
-      "service-date-to": "2012-04-09",
-      "created": "2011-11-13T10:10:00-05:00",
-      "updated": "2011-11-14T10:10:00-05:00",
-      "files": [
+ "id": "all",
+ "name": "Test Bundle From Some Pick",
+ "applicable-agency-ids": [
+  "MTA NYCT"
+ ],
+ "service-date-from": "2011-06-03",
+ "service-date-to": "2012-04-09",
+ "created": "2011-11-13T10:10:00-05:00",
+ "updated": "2011-11-14T10:10:00-05:00",
+ "files": [
   { "filename": "BaseLocations.txt", "md5": "c1876be140be1e9de079068a1d41fcaf" },
   { "filename": "BlockLayoverIndices.obj", "md5": "bf65d73d8693ab3fc898dd5eeb701851" },
   { "filename": "BlockTripIndices.obj", "md5": "c6d5d375c517b522c3383eec1429ef72" },
