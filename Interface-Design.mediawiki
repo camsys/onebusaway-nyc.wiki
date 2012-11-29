@@ -5,7 +5,7 @@ The public portion of the interface design is broken up into two parts:
 The Inbound interfaces refer to inputs into the system. These include:
 # Schedule Data; General Transit Feed Specification (GTFS) is used to specify static schedule data in a consistent manner.  GTFS was created by google and is available [[here|https://developers.google.com/transit/gtfs/reference]]
 # Run, Trip, and DSC information; Should the GTFS not contain the complete schedule data, other input sources can be merged into the GTFS
-# [[Crew-Data|Crew Assignment Data]]
+# [[Crew-Assignment-Data|Crew Assignment Data]]
 # [[Depot-Data|Depot Data]]
 # [[Operator-Data|Operator Data]]
 # [[DSC-Data|Destination Sign Code Data]]
