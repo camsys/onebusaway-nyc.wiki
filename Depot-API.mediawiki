@@ -1,7 +1,41 @@
 This API contains two pieces:
 # A list of the current depots
 # A list of the vehicles assigned to each depot for use in partitioning the total stream of bus messages across inference engines.
-===Input===
+
+===Call===
+# <code>(tdm component)/api/depot/list</code>
+# <code>(tdm component)/api/depot/(depot-id)/vehicles/list</code>
+
+===Options===
+N/A
+===Response===
+1.
+ {
+ "depots":[
+         "100th",
+         "126th",
+         "CHAR"
+         ],
+ "status":"OK"
+ }
+
+2.
+ {
+    "vehicles": [
+        {
+            "agency-id": "MTA NYCT",
+            "vehicle-id": "7588"
+        },
+        {
+            "agency-id": "MTA NYCT",
+            "vehicle-id": "7561"
+        },
+    ],
+    "status": "OK"
+ }
+
+==Data==
+The depot-bus assignment data is fetched hourly from a web service.  It is TCIP-XML:
 TCIP-XML
  < !-- Annotated Vehicle Depot Assignment XML for MTA Bus CIS-->
  < !-- Uses TCIP standard-->
@@ -48,38 +82,3 @@ TCIP-XML
         < !-- ... more defined-group elements elements -->
     </defined-groups>
  </ns2:cptFleetSubsets>
-
-===Call===
-# <code>(tdm component)/api/depot/list</code>
-# <code>(tdm component)/api/depot/(depot-id)/vehicles/list</code>
-
-===Options===
-N/A
-===Response===
-1.
- {
- "depots":[
-         "100th",
-         "126th",
-         "CHAR"
-         ],
- "status":"OK"
- }
-
-2.
- {
-    "vehicles": [
-        {
-            "agency-id": "MTA NYCT",
-            "vehicle-id": "7588"
-        },
-        {
-            "agency-id": "MTA NYCT",
-            "vehicle-id": "7561"
-        },
-    ],
-    "status": "OK"
- }
-
-==Data==
-The depot-bus assignment data is fetched hourly from a web service
