@@ -60,8 +60,8 @@ Onebusaway-NYC system uses MySQL database hosted on Amazon's Relational Database
 ## User Interfaces
 
 Onebusaway-NYC System has two major types of users: 
-* a "general" user which is a bus rider who uses the system for tracking buses in real time; and 
-* a "super"  user such as admin or operator who has administrative privileges and uses "admin" section of the system for user management, bundle building, vehicle status etc. 
+* a "general" user is a bus rider who uses the system for tracking buses in real time; and 
+* a "super"  user such as admin or operator who has administrative privileges. This user works with "admin" section of the system for user management, bundle building, vehicle status etc. 
 
 This section describes each of these user interfaces with screen shots wherever appropriate. 
 
