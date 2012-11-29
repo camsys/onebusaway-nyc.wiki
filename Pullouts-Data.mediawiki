@@ -1,4 +1,4 @@
-The data supporting this API is TCIP XML
+The underlying pullout data is TCIP XML
 
 Example underlying TCIP:
  <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
