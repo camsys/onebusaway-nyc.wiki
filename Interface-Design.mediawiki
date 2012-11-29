@@ -3,13 +3,8 @@ The public portion of the interface design is broken up into two parts:
 # Inbound interfaces
 # Outbound interfaces
 
-The adapter interfaces convert proprietary file formats (from MTA) into standard formats (TCIP)
-# [[UTS|UTS Crew Assignments]]
-# [[STIF|STIF Data]]
-# [[DSC-Adapter|DSC Spreadsheet]]
-
 The Inbound interfaces refer to inputs into the system. These include:
-# General Transit Feed Specificaiton (GTFS); GTFS is used to specify static schedule data in a consistent manner.  GTFS was created by google and is available [[here|https://developers.google.com/transit/gtfs/reference]]
+# General Transit Feed Specification (GTFS); GTFS is used to specify static schedule data in a consistent manner.  GTFS was created by google and is available [[here|https://developers.google.com/transit/gtfs/reference]]
 # Service Interface for Real-time Data (SIRI); SIRI is currently used to describe service alerts (interruptions to service both scheduled and instantaneous).  SIRI is a large and complex standard described [[here|http://www.kizoom.com/standards/siri/]]
 # Transit Communication Interface Profiles (TCIP); TCIP, like SIRI is a large and complex standard attempting to standardize data exchange across transit agencies.  Bus CIS Server uses TCIP to describe the real-time bus messages input into the system.  TCIP is described [[here|http://www.aptastandards.com/StandardsPrograms/ITStandardsProgram/TCIPProgram/tabid/113/language/en-US/Default.aspx]]
 # JavaScript Object Notation (JSON);  where there was no existing standard available, or adopting a standard proved too burdensome, interfaces standardize on simple JSON for data exchange.  An example of this is the messages output from the inference engine onto the inference queue.  JSON is described [[here|http://www.json.org/]]
