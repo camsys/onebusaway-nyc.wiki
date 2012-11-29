@@ -1,6 +1,6 @@
 h2. Overview
 
-This page describes "app" and "reporting" database tables. It also lists all the columns and explains the data each table and column holds.
+This page describes "app" and "reporting" database tables. It also lists all the columns and explains the data in each table and column.
 
 h2. App Database Tables
 
@@ -8,7 +8,7 @@ This database consists of tables that store user information, API keys and servi
 
 h4. oba_users 
 
-This table stores users of the system. Users can be either be operators of the system such as admin or operator or can be API keys required for web service calls. The table is as shown below
+This table stores users of the system. Users can either be admin users or API keys required for web service calls. The table is as shown below
 
 <pre>
   <code>
@@ -53,14 +53,14 @@ This table stores user credentials and is liked to oba_users table. The table is
 A brief description of the columns is as given below.
 
 {background:#ddd}. |_. Column |_. Description |
-| type | Type of user record. Can be user name or API key |
+| type | Type of user record. Can be a user name or API key |
 | value | The actual user name or API key value. |
 | credentials | Hash of password used to create a user |
 | user_id | User record's unique id. Foreign key to oba_users id column |
 
 h4. oba_user_roles
 
-This table stores roles of users in the system. These roles are used to grant the required privileges to the users. The table is as shown below
+This table stores roles of system users. These roles are used to grant the required privileges to the users. The table is as shown below
 
 <pre>
   <code>
@@ -72,7 +72,7 @@ This table stores roles of users in the system. These roles are used to grant th
   </code>
 </pre> 
 
-The only column 'name' is used to store the name of user role such as 'administrator', 'operator' or 'anonymous'.
+The column 'name' is used to store name of the user role such as 'administrator', 'operator' or 'anonymous'.
 
 h4. oba_user_roles_mapping
 
@@ -97,7 +97,7 @@ A brief description of the columns is as given below.
 
 h4. obanyc_servicealerts 
 
-This table stores service alerts of the system. These service alerts can either be route specific or global. The front end web application picks up service alerts from this table and renders them on the user interfaces. The table is as shown below
+This table stores service alerts sent to the system by Transit Agency. These service alerts can either be route specific or global. The public facing application picks up service alerts from this table and renders them on the user interfaces. The table is as shown below
 
 <pre>
   <code>
@@ -144,7 +144,7 @@ A brief description of the columns is as given below.
 
 h4. obanyc_servicealert_subscription 
 
-This table stores service alert subscription. The table is as shown below
+This table stores service alert subscriptions. The table is as shown below
 
 <pre>
   <code>
@@ -174,7 +174,7 @@ A brief description of the columns is as given below.
 
 h2. Reporting Database
 
-This database consists of tables that store vehicle real time as well as inference data. It also persists UTS and SPEAR data that is uploaded by MTA.
+This database consists of tables that store vehicle real time and inference data. It also persists UTS and SPEAR data uploaded by Transit Agency daily.
 
 h4. obanyc_cclocationreport
 
@@ -242,7 +242,7 @@ A brief description of the columns is as given below.
 
 h4. obanyc_inferredlocation
 
-This table stores the data processed by inference engine. Inference engine puts its results on inference queue and these results are persisted in this table. The table is as shown below
+This table stores the data processed by inference engine. Inference engine puts its results on inference queue, and they are persisted by archiver web application from this queue. The table is as shown below
 <pre>
   <code>
 +------------------------------+--------------+------+-----+---------+-------+
@@ -324,7 +324,7 @@ STALLED: The vehicle has not made any forward progress in a particular amount of
 
 h4. obanyc_last_known_vehicle
 
-This table stores vehicle's last known location. It stores essentially a combination of real time and inference data to come up with vehicle's latest location. The table is as shown below
+This table stores vehicle's last known location. Data persisted is a combination of real time and inference data to indicate vehicle's latest location. The table is as shown below
 <pre>
   <code>
 +------------------------------+--------------+------+-----+---------+-------+
@@ -370,11 +370,11 @@ This table stores vehicle's last known location. It stores essentially a combina
   </code>
 </pre> 
 
-The columns are combination of real time and inferred table columns and their purpose is same as respective columns in other two tables.
+The columns are combination of real time and inferred table columns with their data and purpose is same as respective columns in other two tables. The column descriptions are intentionally omitted here.
 
 h4. obanyc_invalidlocationreport
 
-This table stores error messages in case there are errors when persisting real time or inference records. The table is as shown below
+This table stores error messages that occur when persisting real time or inference records. The table is as shown below
 <pre>
   <code>
 +-----------------------+----------+------+-----+---------+----------------+
@@ -400,7 +400,7 @@ A brief description of the columns is as given below.
 
 h4. obanyc_crewassignment
 
-This table stores the UTS crew assignment data that transferred from MTA to Bustime servers everyday. The table is as shown below
+This table stores the UTS crew assignment data that is uploaded by Transit Agency everyday. The table is as shown below
 <pre>
   <code>
 +--------------+--------------+------+-----+---------+-------+
@@ -430,7 +430,7 @@ A brief description of the columns is as given below.
 
 h4. obanyc_vehiclepullout
 
-This table stores the UTS vehicle pullout data that transferred from MTA to Bustime servers everyday. The table is as shown below
+This table stores the UTS vehicle pullout data that is uploaded by Transit Agency everyday. The table is as shown below
 <pre>
   <code>
 +----------------+--------------+------+-----+---------+-------+
@@ -466,7 +466,7 @@ A brief description of the columns is as given below.
 
 h4. obanyc_depot
 
-This table stores the depot assignment data from SPEAR service that is transferred from MTA to Bustime servers everyday. The table is as shown below
+This table stores the depot assignment data from SPEAR service that is uploaded by Transit Agency everyday. The table is as shown below
 <pre>
   <code>
 +------------+-------------+------+-----+---------+-------+
