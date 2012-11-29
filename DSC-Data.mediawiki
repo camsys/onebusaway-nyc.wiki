@@ -1,4 +1,4 @@
-The DSC data is sent to Bus CIS Server as an excel spreadsheet, which is then saved off as a CSV and uploaded to the TDM:
+DSC Data is TCIP-XML
  <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
  <ns2:ccAnnouncementInfo noNameSpaceSchemaLocation="0" sourceport="0" sourceip="0.0.0.0" sourceapp="UTS"  schVersion="0" created="2011-06-01T04:59:00-04:00" xmlns:ns2="http://www.TCIP-Final-3-0-5-1"  xmlns:ns4="http://www.lrms-final-09-07-for-atis" xmlns:ns3="http://www.lrms-final-09-07"  xmlns:ns5="http://www.atis-partial-03-00-74">
  < !-- TCIP-required header -->
