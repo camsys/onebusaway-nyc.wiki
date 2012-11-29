@@ -113,8 +113,6 @@ The data supporting this API is uploaded to BusTime hourly from MTA's UTS softwa
       </localSCHOperatorAssignment>
 
     </assignment>
-
 	<!-- ... More <assignment> elements, one for each relevant crew assignment -->
-
   </assignments>
  </ns2:schPushOperatorAssignments>
