@@ -1,5 +1,4 @@
 The depot-bus assignment data is fetched hourly from a web service.  It is TCIP-XML:
-TCIP-XML
  < !-- Annotated Vehicle Depot Assignment XML for MTA Bus CIS-->
  < !-- Uses TCIP standard-->
  < !-- Contact dlaidig@mtahq.org or see www.aptatcip.com for more information-->
