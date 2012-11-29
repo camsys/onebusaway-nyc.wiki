@@ -9,6 +9,7 @@ The Inbound interfaces refer to inputs into the system. These include:
 # [[Depot-Data|Depot Data]]
 # [[Operator-Data|Operator Data]]
 # [[DSC-Data|Destination Sign Code Data]]
+# [[Pullouts-Data|Pullouts Data]]
 # Agency Mapping Data ...
 # Service Alert Data; Service Interface for Real-time Data (SIRI) is currently used to describe service alerts (interruptions to service both scheduled and instantaneous).  SIRI is a large and complex standard described [[here|http://www.kizoom.com/standards/siri/]]
 # Real-time Bus Data; Transit Communication Interface Profiles (TCIP), like SIRI is a large and complex standard attempting to standardize data exchange across transit agencies.  Bus CIS Server uses TCIP to describe the real-time bus messages input into the system.  TCIP is described [[here|http://www.aptastandards.com/StandardsPrograms/ITStandardsProgram/TCIPProgram/tabid/113/language/en-US/Default.aspx]]
