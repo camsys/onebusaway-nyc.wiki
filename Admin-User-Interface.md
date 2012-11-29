@@ -1,12 +1,12 @@
 ## Overview
 
-This document describes interfaces used by admin users. It also outlines the use of various tools provided such as bundle building, user management, vehicle status etc with screen shots.
+This document describes interfaces used by the admin users. It also outlines the use of various tools provided such as bundle building, user management, vehicle status etc with screen shots.
 
 Admin web application is only accessible to a few users. There are two types of admin users 
 * 'Admin' - This user has all the privileges and access to all the admin utilities
 * 'Operator' - This user has limited privileges and access to a few admin utilities
 
-Valid credentials are required to use admin interface. Once a user logs in, the welcome page is displayed as shown in the image below
+Valid credentials are required to use admin web application. Once a user logs in, the welcome page is displayed as shown in the image below
 
 ![Admin Welcome page](images/screenshots/admin/welcome.png)
 
@@ -100,7 +100,7 @@ This display shows the bundles available to push to TDM. The bundle built using 
 
 ### Vehicle Status Display
 
-This tool displays current status of vehicles that transmit data to the Bus Time server. It provides an ability to monitor vehicles in service by displaying a snapshot of most recent data on the UI. This utility can be accessed by clicking on **Vehicle Status Display Utility** link on the welcome page. The user interface looks like this 
+This tool displays current status of vehicles that transmit data to the Bus CIS server. It provides an ability to monitor vehicles in service by displaying a snapshot of most recent data on the UI. This utility can be accessed by clicking on **Vehicle Status Display Utility** link on the welcome page. The user interface looks like this 
 
 ![Vehicle Status page](images/screenshots/admin/vehicle-status.png)
 
