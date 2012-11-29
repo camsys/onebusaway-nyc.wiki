@@ -4,7 +4,6 @@ The public portion of the interface design is broken up into two parts:
 # Outbound interfaces
 
 The adapter interfaces convert proprietary file formats (from MTA) into standard formats (TCIP)
-# [[SPEAR|SPEAR depot data]]
 # [[UTS|UTS Crew Assignments]]
 # [[STIF|STIF Data]]
 # [[DSC-Adapter|DSC Spreadsheet]]
