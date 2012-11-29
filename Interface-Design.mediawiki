@@ -1,5 +1,4 @@
 The public portion of the interface design is broken up into two parts:
-# Adapter interfaces
 # Inbound interfaces
 # Outbound interfaces
 
