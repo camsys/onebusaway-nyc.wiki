@@ -1,1 +1,3 @@
-<placeholder text >
+The data debug screen contains some quick "sanity checks" for the bundle to identify common errors. Most (all?) of these have been moved to the Transit Data Manager's bundle building interface, but some remain here anyway.
+
+The only one on this page is a list of trips with NULL DSCs. After aligning the STIF/GTFS, there should be no trips in the bundle that do not have an associated DSC. If any are present, they may be unselectable by the inference engine. 
