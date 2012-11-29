@@ -4,21 +4,21 @@ This document describes the interfaces used by bus riders to track buses in real
 
 ##<a id="Desktop"></a> Desktop interface
 
-This type of user interface can be accessed using a web browser on desktop. When the application is accessed by navigating to http://bustime.mta.info/, the main page is rendered as shown below
+This type of user interface can be accessed using a web browser on desktop. When the application is accessed by navigating to the required URL, the main page is rendered as shown below
 
 ![Bustime Main Page](images/screenshots/user/bustime-main.png)
 
-As shown in the screen shot, BUS CIS opens page with a map and search box on the left. It also shows some popular routes as example searches. The map has zooming and panning controls which can be used for respective functions if required. Bus CIS system is also available on mobile and SMS. The overview of these services can be found by clicking **Mobile Web** and **SMS** links at the bottom. 
+As shown in the screen shot, the main page consists of a map and search box on the left. It also shows some popular routes as example searches. The map has zooming and panning controls which can be used for respective functions if required. Onebusaway-NYC system can also be used via mobile and SMS. The overview of these services can be found by clicking **Mobile Web** and **SMS** links at the bottom. 
 
 If a user is not sure where to start, he/she can always click **New to Bus Time?** link. Clicking on this link opens an instructions dialog next to search box on the left. This is shown in the image below
 
 ![Instructions Page](images/screenshots/user/usage-instructions.png)
 
-The dialog contains instructions required to start using the system such as typing a bus route or stop code in the search text box. This serves as a good starting point for the user. Hovering over the stop code hyper link in the instructions dialog, user can see the definition of the stop code and also instructions on where to find the stop code on bus stop. This is shown in the image below.
+The dialog contains instructions required to start using the system, such as typing a bus route or stop code in the search text box. This serves as a good starting point for the user. User can view the definition of the stop code, and instructions on where to find the stop code on bus stop by hovering over the stop code hyper link in the instructions dialog. This is shown in the image below.
 
 ![Stop code instructions Page](images/screenshots/user/stop-code-instructions.png)
 
-A user can start by typing route in the search text. Search control populates the suggestions matching user's route text as user starts typing. User can then select a route from the suggested routes. Otherwise he/she can continue typing and hit 'Enter' or click magnifying glass image on the right of search text box. Once a route is entered and search clicked, the map gets populated by buses in service on that route as shown below
+A user can start by typing route in the search text. Search control populates the suggestions matching user's route text as user starts typing. User can then select a route from the suggested routes and hit 'Enter' or click magnifying glass image on the right side of search text box. Once a route is entered and search clicked, the map gets populated by buses in service on that route as shown below
 
 ![Route selection Page](images/screenshots/user/route-selection.png)
 
@@ -26,17 +26,17 @@ As shown in the screen shot, the map is populated with buses running in both dir
 
 ![Service selection Page](images/screenshots/user/service-selection.png)
 
-Clicking on the required service expands the selection and displays a list of stops on that route. User can then click on stop of interest  from the list. Clicking on a particular stop opens a details box for that stop on the map. As shown the details box consists of the stop code, buses en route to the stop with their head sign and the distance of each bus from the stop. User can zoom into the map around the selected stop by clicking **Center & Zoom Here** link on the details box. The time when data was last updated is displayed on the right corner. This box is also updated frequently to display most recent data to the user. Clicking on head sign of the bus en route shows more details on the map as shown below
+Clicking on the required service expands the selection and displays a list of stops on that route. User can then click on stop of interest  from the list. Clicking on a particular stop opens a details box on the map. As shown, the details box consists of the stop code, buses en route to the stop with their head sign and the distance of each bus from the stop. User can zoom into the map around the selected stop by clicking **Center & Zoom Here** link on the details box. The time when data was last updated is displayed on the right corner. This box is also updated frequently to display most recent data to the user. Clicking on head sign of the bus en route shows more details on the map as shown below
 
 ![Zoom Page](images/screenshots/user/details-zoom.png)  
 
-After head sign is clicked, the system displays more details by zooming in required stop area on the map. All the stops are displayed as green dots with details box showing all the data as before. The system also shows "Other Routes" available on left pane below the service links. This information is also displayed on the details box. 
+After head sign is clicked, the system displays more details by zooming in required stop area on the map. All the stops are displayed as green dots with details box showing all the data as before. The system also shows "Other Routes" available on the left pane below service links. This information is also displayed on the details box. 
 
 The system can also be used by searching stop code, intersection or location instead of searching a route.
 
 ##<a id="Mobile"></a> Mobile Interface
 
-This section describes mobile interface in brief as information given by the system is same as the desktop interface. This type of user interface can be accessed using web browser in a smart phone or a tablet device. When the application is accessed by navigating to http://bustime.mta.info/, the request is directed to the mobile version and main page is rendered as shown below
+This section describes mobile interface in brief. Information given by the system is same as the desktop interface. This type of user interface can be accessed using web browser in a smart phone or a tablet device. When the application is accessed by navigating to the required URL, the request is directed to the mobile version and main page is rendered as shown below
 
 ![Bustime Mobile Main Page](images/screenshots/user/mobile-main.png)  
 
@@ -50,6 +50,6 @@ The results page shows service in both directions on the entered route. It also 
 
 ![Mobile stop click Page](images/screenshots/user/mobile-stop-click.png)
 
-Clicking on the stop displays bus status for that stop and distance between the approaching bus and the stop.
+Clicking on the stop displays bus status for that stop and the distance between approaching bus and the stop.
 
 The system can also be used by searching stop code, intersection or location instead of searching a route.
