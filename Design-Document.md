@@ -56,9 +56,7 @@ Admin component provides web interfaces for performing administrative tasks such
 
 ## Design
 
-This section describes detailed design of Onebusaway-NYC project. It lists external interfaces to the system, description of each software component and description of code modules and methods using JavaDoc. 
-
-Each of these sub sections are described in detail below
+This section describes detailed design of Onebusaway-NYC project. 
 
 ### External Interfaces
 
@@ -70,6 +68,10 @@ At the core of the Bus CIS server project is a commitment to open standards.  In
 However, many of the Bus CIS Server services depend on other agencies/departments to provide data, which is often not in a standardized format. Bus CIS Server instead introduces conversion adapters to convert pre-formatted data into an open format.
 
 [Interface Design Document](https://github.com/camsys/onebusaway-nyc/wiki/Interface-Design) lists all the inbound and outbound interfaces to Onebusaway-NYC system. The detailed description of the interfaces are provided in the pages liked to this document.
+
+### Software Components
+
+### Code modules
 
 
 ## Database
