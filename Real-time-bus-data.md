@@ -1,4 +1,4 @@
-The Bus CIS Service accepts real-time data from bus via TCIP-JSON which is denoted below.  Note that, as the comments indicate, the below is not actually valid JSON due to the comments.
+The Bus CIS Service accepts real-time data from buses via TCIP-JSON which is denoted below.  Note that, as the comments indicate, the example below is not actually valid JSON due to the comments.
 
 TCIP is a large and complex standard, only a portion of which is implemented below.  TCIP is described [[here|http://www.aptastandards.com/StandardsPrograms/ITStandardsProgram/TCIPProgram/tabid/113/language/en-US/Default.aspx]].  Technically TCIP is typically seen in XML format, but the next release of TCIP is making allowances for JSON as well.
 
