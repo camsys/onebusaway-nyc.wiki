@@ -7,7 +7,6 @@ The Inbound interfaces refer to inputs into the system. These include:
 # Run, Trip, and DSC information; Should the GTFS not contain the complete schedule data, other input sources can be merged into the GTFS
 # [[Crew-Assignment-Data|Crew Assignment Data]]
 # [[Depot-Data|Depot Data]]
-# [[Operator-Data|Operator Data]]
 # [[DSC-Data|Destination Sign Code Data]]
 # [[Pullouts-Data|Pullouts Data]]
 # [[Depot Id Map|Depot Id Map]]
