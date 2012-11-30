@@ -54,8 +54,8 @@ h2. Vehicle Status Record
 | distanceAlongTrip | distance along trip in meters | 2572.526096215748 |
 | inferredLatitude | Latitude in decimal degrees. Inferred coordinates are generated to match the vehicle’s last position to a position directly on the geometry of the trip (from HASTUS) that it is assumed to be servicing. It is originally intended for the UI, but can be used when post-processing data to smooth out the error involved in GPS positioning. | 40.84665918975547 |
 | inferredLongitude | Inferred longitude in decimal degrees.  | -73.82672839135192 |
-| observedLatitude | Last transmitted latitude in decimal degrees that was non-zero | 40.84664535522461 |
-| observedLongitude | Last transmitted latitude in decimal degrees that was non-zero | -73.82678985595703 |
+| observedLatitude | Latitude in decimal degress as reported by on-bus hardware | 40.84664535522461 |
+| observedLongitude | Longitude in decimal degress as reported by on-bus hardware  | -73.82678985595703 |
 | phase | Phase inferred by CIS. Phases are presented in | "IN_PROGRESS" |
 | status | Statuses are: DEFAULT: The default, normal status.
 DEVIATED: The vehicle has deviated significantly from its normal route.
@@ -67,19 +67,19 @@ STALLED: The vehicle has not made any forward progress in a particular amount of
 h2. Management Record
 
 |_. Attribute |_. Description |_. Example Value |
-| uuid | | "8d0fea50-3b27-11e2-a2f1-1231391c6b0a" |
-| inferenceIsEnabled | | true |
+| uuid | sythetic Id used to link real-time records to inference records | "8d0fea50-3b27-11e2-a2f1-1231391c6b0a" |
+| inferenceIsEnabled | true if inference is turned on | true |
 | lastUpdateTime | | 1354305180740 |
-| lastLocationUpdateTime | | 1354305180740 |
-| lastObservedLatitude | | 40.84664535522461 |
-| lastObservedLongitude | | -73.82678985595703 |
-| mostRecentObservedDestinationSignCode | | "3240" |
+| lastLocationUpdateTime |  | 1354305180740 |
+| lastObservedLatitude | Last transmitted latitude in decimal degrees that was non-zero | 40.84664535522461 |
+| lastObservedLongitude | Last transmitted longitude in decimal degrees that was non-zero | -73.82678985595703 |
+| mostRecentObservedDestinationSignCode |  | "3240" |
 | lastInferredDestinationSignCode | | "3240" |
-| inferenceEngineIsPrimary | | true |
-| activeBundleId | | "2012September_Bronx_r15_b01" |
-| inferenceIsFormal | | true |
-| depotId | | "GH" |
-| emergencyFlag | | false |
-| lastInferredOperatorId | | null |
-| inferredRunId | | "BX5-312" |
-| assignedRunId | | "BX5-312" |
+| inferenceEngineIsPrimary | if inference engine is primary or secondary (for failover purposes) | true |
+| activeBundleId | name of bundle inference occurred against | "2012September_Bronx_r15_b01" |
+| inferenceIsFormal | Boolean indicating confidence with vehicle inference. True signifies that there is a link between the run in UTS, to the pass number entered by the operator, and the behavior of the vehicle. If true, the returned record may include additional inferred trip and route information even if the vehicle is not in revenue service. | true |
+| depotId | depot bus belongs to | "GH" |
+| emergencyFlag | it onboard emergency flag was set | false |
+| lastInferredOperatorId | last pass number inferred | null |
+| inferredRunId | inferred run number | "BX5-312" |
+| assignedRunId | run number from schedule | "BX5-312" |
