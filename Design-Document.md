@@ -56,6 +56,14 @@ Admin component provides web interfaces for performing administrative tasks such
 
 ## Design
 
+This section describes detailed design of Onebusaway-NYC project. It lists external interfaces to the system, description of each software component and description of code modules and methods using JavaDoc. 
+
+Each of these sub sections are described in detail below
+
+### External Interfaces
+
+
+
 ## Database
 Onebusaway-NYC system uses MySQL database hosted on Amazon's Relational Database Service (RDS) to persist data fetched from the queues. The database consists of a master database which supports both read and write operations as well as read replica which is kept in sync with the master. The read replica does not support write operation. There are two types of databases which differ in terms of information they store. These databases along with the tables are described [here](https://github.com/camsys/onebusaway-nyc/wiki/Database-Schema).  
   
