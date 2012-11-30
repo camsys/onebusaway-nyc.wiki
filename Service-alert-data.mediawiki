@@ -2,7 +2,7 @@ A service alert is a scheduled or unplanned interruption in service, such as a d
 
 SIRI is a large and complex standard described [[here|http://www.kizoom.com/standards/siri/]]
 
-# Example
+== Example ==
 
 Service Alert Data is queried for on a scheduled interval via a webservice call.  The results of the call are expected to resemble the example below.
 
@@ -117,7 +117,7 @@ Service Alert Data is queried for on a scheduled interval via a webservice call.
         </ServiceDelivery>
     </Siri>
 
-# Notes
+== Explanation of Fields ==
 
 {| class="wikitable" style="text-align:left;"
 |+ Explanation of fields
@@ -157,4 +157,36 @@ Prefix with "MTA NYCT_" prefix.&nbsp; Strip "-LTD" suffix (this works for Staten
 | &#123;&#123;Condition&#125;&#125; || Type of service alert. &nbsp;Should be derived from the ATIS &#123;&#123;StatusType&#125;&#125; element or TIS tool status types--see tables below. 
 Permissible SIRI values are: &#123;&#123;unknown, altered, cancelled, delayed, diverted, noService, disrupted, additionalService, specialService, onTime, normalService, intermittentService, shortFormedService, fullLengthService, extendedService, splittingTrain, replacementTransport, arrivesEarly, shuttleService, replacementService, undefinedServiceInformation&#125;&#125;. 
 -If multiple types need to be supplied, the &#123;&#123;Consequence&#125;&#125; element should be repeated. || String, one of the permissible values || Optional 
+|}
+
+== ATIS Status Type Mappings ==
+This is the mapping of ATI Status Type codes to SIRI-SX Condition elements.
+
+{| class="wikitable" style="text-align:left;"
+|+
+! ATIS Type 
+! ATIS StatusType 
+! SIRI-SX condition 
+|-
+| R (Routes)  || D (Detour) || diverted 
+|-
+| R (Routes)  || S (Route Status)  || altered 
+|-
+| R (Routes)  || L (Loss of service)  || noService 
+|-
+| R (Routes)  || A (Announcement)  || altered 
+|-
+| R (Routes)  || <blank> (any of above)  || unknown 
+|-
+| S (Stops)  || V (Detour) || diverted 
+|-
+| S (Stops)  || E (Route status) || altered  
+|-
+| S (Stops)  || W (Change in service) || altered  
+|-
+| S (Stops)  || Y (Announcement) || altered  
+|-
+| S (Stops)  || Z (Elevator/Escalator) || altered  
+|-
+| S (Stops)  || <blank> (any of above) || unknown 
 |}
