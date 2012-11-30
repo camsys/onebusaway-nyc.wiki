@@ -44,23 +44,25 @@ The Inference Engine serialize several Plain Old Java Objects (POJOs) as JSON an
 h2. Vehicle Status Record
 
 |_. Attribute |_. Description |_. Example Value |
-| recordTimestamp | | 1354305180740 |
-| vehicleId | | "MTA NYCT_4064" |
-| serviceDate | | 1354251600000 |
-| scheduleDeviation | | 166 |
-| blockId | | "MTA NYCT_BX_20120902EA_E_GH_19620_BX24-401" |
-| tripId | | "MTA NYCT_20120902EA_087600_BX24_0040_BX5_312" |
-| distanceAlongBlock | | 96110.30211324863 |
-| distanceAlongTrip | | 2572.526096215748 |
-| inferredLatitude | | 40.84665918975547 |
-| inferredLongitude | | -73.82672839135192 |
-| observedLatitude | | 40.84664535522461 |
-| observedLongitude | | -73.82678985595703 |
-| phase | | "IN_PROGRESS" |
-| status | | "blockInf" |
-| runId | |  "BX5-312" |
-| routeId | |  null |
-| bearing | |  0 |
+| recordTimestamp | timestamp in milliseconds since epoch | 1354305180740 |
+| vehicleId | bus number including agency | "MTA NYCT_4064" |
+| serviceDate | Date which driver's run is assigned to. Only valid when inference-is-formal is set to FALSE and when bus is in revenue service. This field is formatted as a date and does not permit NULL or N/A values---1/1/1970 should be interpreted as NULL.  | 1354251600000 |
+| scheduleDeviation | Deviation from schedule, in seconds. Only present if inference is “formal.” Negative values indicate early, while positive values indicate delays. When Phase indicates a non-revenue move (e.g. “LAYOVER” or “DEADHEAD”) schedule deviation is the time until scheduled departure of the next revenue trip.  | 166 |
+| blockId | Block ID is created by CIS during post-processing GTFS and STIF schedule data.  | "MTA NYCT_BX_20120902EA_E_GH_19620_BX24-401" |
+| tripId | Trip ID, as presented in GTFS. For non-revenue trips or layovers, this may be the revenue following trip.  | "MTA NYCT_20120902EA_087600_BX24_0040_BX5_312" |
+| distanceAlongBlock | distance along block in meters| 96110.30211324863 |
+| distanceAlongTrip | distance along trip in meters | 2572.526096215748 |
+| inferredLatitude | Latitude in decimal degrees. Inferred coordinates are generated to match the vehicle’s last position to a position directly on the geometry of the trip (from HASTUS) that it is assumed to be servicing. It is originally intended for the UI, but can be used when post-processing data to smooth out the error involved in GPS positioning. | 40.84665918975547 |
+| inferredLongitude | Inferred longitude in decimal degrees.  | -73.82672839135192 |
+| observedLatitude | Last transmitted latitude in decimal degrees that was non-zero | 40.84664535522461 |
+| observedLongitude | Last transmitted latitude in decimal degrees that was non-zero | -73.82678985595703 |
+| phase | Phase inferred by CIS. Phases are presented in | "IN_PROGRESS" |
+| status | Statuses are: DEFAULT: The default, normal status.
+DEVIATED: The vehicle has deviated significantly from its normal route.
+STALLED: The vehicle has not made any forward progress in a particular amount of time.  | "blockInf" |
+| runId | Run number entered on bus. Numeric due to constraints imposed by farebox.  |  "BX5-312" |
+| routeId | Route number entered on bus. Numeric due to constraints imposed by farebox.  |  null |
+| bearing | not used |  0 |
 
 h2. Management Record
 
