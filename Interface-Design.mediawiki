@@ -4,11 +4,11 @@ The public portion of the interface design is broken up into two parts:
 
 The Inbound interfaces refer to inputs into the system. These include:
 # Schedule Data; General Transit Feed Specification (GTFS) is used to specify static schedule data in a consistent manner.  GTFS was created by google and is available [[here|https://developers.google.com/transit/gtfs/reference]]
-# Run, Trip, and DSC information; Should the GTFS not contain the complete schedule data, other input sources can be merged into the GTFS
-# [[Crew-Assignment-Data|Crew Assignment Data]]
-# [[Depot-Data|Depot Data]]
-# [[DSC-Data|Destination Sign Code Data]]
-# [[Pullouts-Data|Pullouts Data]]
+# Run, Trip, and DSC information; Should the GTFS not contain the complete schedule data, other input sources can be merged into the GTFS during the bundle building process
+# [[Crew-Assignment-Data|Crew Assignment Data]]; mapping operator to run
+# [[Depot-Data|Depot Data]]; mapping bus to depot
+# [[DSC-Data|Destination Sign Code Data]]; mapping headsign to code and route number
+# [[Pullouts-Data|Pullouts Data]]; linking operators to buses
 # Service Alert Data; Service Interface for Real-time Data (SIRI) is currently used to describe service alerts (interruptions to service both scheduled and instantaneous).  SIRI is a large and complex standard described [[here|http://www.kizoom.com/standards/siri/]]
 # Real-time Bus Data; Transit Communication Interface Profiles (TCIP), like SIRI is a large and complex standard attempting to standardize data exchange across transit agencies.  Bus CIS Server uses TCIP to describe the real-time bus messages input into the system.  TCIP is described [[here|http://www.aptastandards.com/StandardsPrograms/ITStandardsProgram/TCIPProgram/tabid/113/language/en-US/Default.aspx]]
 # Transit Data Service Input; JavaScript Object Notation (JSON);  where there was no existing standard available, or adopting a standard proved too burdensome, interfaces standardize on simple JSON for data exchange.  The messages input to the Transit Data Service  from the inference engine queue are Plain Old Java Objects (POJOs) serialized to JSON.  JSON is described [[here|http://www.json.org/]]
