@@ -190,3 +190,40 @@ This is the mapping of ATI Status Type codes to SIRI-SX Condition elements.
 |-
 | S (Stops)  || <blank> (any of above) || unknown 
 |}
+
+== TIS Tool Status Type mappings ==
+{| class="wikitable" style="text-align:left;"
+|+
+! TIS Status Type 
+! SIRI-SX condition 
+|-
+| Good Service || normalService 
+|-
+| Delay || delayed 
+|-
+| Planned Work || altered 
+|-
+| Service Change || altered 
+|-
+| Suspended || noService 
+|-
+| Emergency || altered 
+|}
+
+== Additional Elements Available ==
+
+The following SIRI-SX elements will be parsed by OneBusAway if in the input, so if the ATIS system can make them available, they can be used (not included above because it does not appear the ATIS system supports them). &nbsp;If any of these are to be used, we can provide new sample XML that details how they are delivered.
+
+{| class="wikitable" style="text-align:left;"
+|+
+! Element 
+! Description 
+|-
+| &#123;&#123;ValidityPeriod&#125;&#125; || Time window to which the service alert applies. 
+|-
+| &#123;&#123; &#40; Environment&#124;Equipment&#124;Personnel&#124;Miscellaneous &#41; Reason&#125;&#125;  || Additional detail about the nature of the service alert. 
+|-
+| &#123;&#123;Severity&#125;&#125; || Additional detail about the nature of the service alert.  
+|-
+| &#123;&#123;InfoLink&#125;&#125; || URL at which more information can be acquired.
+|}
