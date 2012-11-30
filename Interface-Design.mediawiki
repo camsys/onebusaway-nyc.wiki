@@ -10,7 +10,8 @@ The Inbound interfaces refer to inputs into the system. These include:
 # [[DSC-Data|Destination Sign Code Data]]; mapping headsign to code and route number
 # [[Pullouts-Data|Pullouts Data]]; linking operators to buses
 # [[Service Alert Data|Service Alert Data]]; Service Interface for Real-time Data (SIRI) is currently used to describe service alerts (interruptions to service both scheduled and instantaneous)
-# [[Real-time Bus Data|TCIP Bus Message]]; Transit Communication Interface Profiles (TCIP), used to describe the real-time bus messages input into the system.  
+# [[Real-time Bus Data|TCIP Bus Message]]; Transit Communication Interface Profiles (TCIP), used to describe the real-time bus messages input into the system. 
+# [[Inferred Bus Data|Inference Data]]; a JSON serialization of the java objects describing the inference engine results, as placed on the queue.
 
 The Output interfaces refer to RESTful-like services that allow data retrieval from the system, including both real-time and historical perspectives:
 # [[Operational-API|Operational API]] (RESTful service returns JSON) /todo move this content/
