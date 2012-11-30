@@ -62,6 +62,14 @@ Each of these sub sections are described in detail below
 
 ### External Interfaces
 
+At the core of the Bus CIS server project is a commitment to open standards.  In general, this means:
+* Transit Communications Interface Profiles (TCIP) XML or JSON,;
+* Service Interface for Real Time Informaton (SIRI) XML; or
+* well-documented JSON web services.
+
+However, many of the Bus CIS Server services depend on other agencies/departments to provide data, which is often not in a standardized format. Bus CIS Server instead introduces conversion adapters to convert pre-formatted data into an open format.
+
+[Interface Design Document](https://github.com/camsys/onebusaway-nyc/wiki/Interface-Design) lists all the inbound and outbound interfaces to Onebusaway-NYC system. The detailed description of the interfaces are provided in the pages liked to this document.
 
 
 ## Database
