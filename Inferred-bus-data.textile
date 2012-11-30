@@ -1,0 +1,42 @@
+The Inference Engine serialize several Plain Old Java Objects (POJOs) as JSON and places them on the queue as input to the Transit Data Service.  The JSON looks like this (with formatting added):
+<pre>
+<code>
+{
+    "recordTimestamp": 1354305180740,
+    "vehicleId": "MTA NYCT_4064",
+    "serviceDate": 1354251600000,
+    "scheduleDeviation": 166,
+    "blockId": "MTA NYCT_BX_20120902EA_E_GH_19620_BX24-401",
+    "tripId": "MTA NYCT_20120902EA_087600_BX24_0040_BX5_312",
+    "distanceAlongBlock": 96110.30211324863,
+    "distanceAlongTrip": 2572.526096215748,
+    "inferredLatitude": 40.84665918975547,
+    "inferredLongitude": -73.82672839135192,
+    "observedLatitude": 40.84664535522461,
+    "observedLongitude": -73.82678985595703,
+    "phase": "IN_PROGRESS",
+    "status": "blockInf",
+    "managementRecord": {
+        "uuid": "8d0fea50-3b27-11e2-a2f1-1231391c6b0a",
+        "inferenceIsEnabled": true,
+        "lastUpdateTime": 1354305180740,
+        "lastLocationUpdateTime": 1354305180740,
+        "lastObservedLatitude": 40.84664535522461,
+        "lastObservedLongitude": -73.82678985595703,
+        "mostRecentObservedDestinationSignCode": "3240",
+        "lastInferredDestinationSignCode": "3240",
+        "inferenceEngineIsPrimary": true,
+        "activeBundleId": "2012September_Bronx_r15_b01",
+        "inferenceIsFormal": true,
+        "depotId": "GH",
+        "emergencyFlag": false,
+        "lastInferredOperatorId": null,
+        "inferredRunId": "BX5-312",
+        "assignedRunId": "BX5-312"
+    },
+    "runId": "BX5-312",
+    "routeId": null,
+    "bearing": 0
+}
+</code>
+</pre>
