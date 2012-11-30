@@ -227,3 +227,48 @@ The following SIRI-SX elements will be parsed by OneBusAway if in the input, so 
 |-
 | &#123;&#123;InfoLink&#125;&#125; || URL at which more information can be acquired.
 |}
+
+{| class="wikitable" style="text-align:left;"
+|+
+! Element 
+! Description 
+|-
+! OBA consequence.effect 
+! SIRI-SX consequence.condition 
+|-
+| NO_SERVICE || CANCELLED, NO_SERVICE 
+|-
+| REDUCED_SERVICE || DISRUPTED, INTERMITTENT_SERVICE, SHORT_FORMED_SERVICE 
+|-
+| SIGNIFICANT_DELAYS || DELAYED 
+|-
+| DETOUR || DIVERTED 
+|-
+| ADDITIONAL_SERVICE || &#40;ADDITIONAL &#124; EXTENDED &#124; SHUTTLE &#124; SPECIAL &#124; REPLACEMENT&#41;_SERVICE 
+|-
+| MODIFIED_SERVICE || ALTERED,&nbsp;ARRIVES_EARLY,&nbsp;REPLACEMENT_TRANSPORT,&nbsp;SPLITTING_TRAIN 
+|-
+| OTHER_EFFECT || ON_TIME,&nbsp;FULL_LENGTH_SERVICE,&nbsp;NORMAL_SERVICE 
+|-
+| UNKNOWN_EFFECT || UNDEFINED_SERVICE_INFORMATION, UNKNOWN 
+|-
+| STOP_MOVED || 
+|}
+
+{| class="wikitable" style="text-align:left;"
+|+
+! GMS unplanned 
+! SIRI SX 
+|-
+| Good Service || 
+|-
+| Delay || DELAYED 
+|-
+| Planned Work || DIVERTED
+|-
+| Service Change || ALTERED
+|-
+| Suspended || NO_SERVICE
+|-
+| Emergency || DISRUPTED
+|}
