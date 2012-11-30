@@ -1,4 +1,4 @@
-The depot-bus assignment data is fetched hourly from a web service.  Depot data maps a bus to its assigned depot; the maintenance facility where it pulls out from at the start of its block.
+Depot data maps a bus to its assigned depot; the maintenance facility where it pulls out from at the start of its block.
 
  It is TCIP-XML:
  < !-- Annotated Vehicle Depot Assignment XML for MTA Bus CIS-->
