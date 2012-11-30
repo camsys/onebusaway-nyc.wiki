@@ -1,4 +1,6 @@
-Crew assignment data is TCIP-XML.  An example follows:
+Crew assignment data is TCIP-XML.  Its purpose it to match an operator to his or her run.
+
+An example follows:
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
  < !-- This is the root element of the data.  All of the attributes can stay as is, except "created" which should show the time at which the data extract was generated. -->
  < !-- Only other attribute that may change is xmlns:n2 may change to xmlns:ns2="http://www.TCIP-Final-3-0-4" (or 3-0-5, etc) if/when the standard evolves. -->
