@@ -1,4 +1,4 @@
-The Inference Engine serialize several Plain Old Java Objects (POJOs) as JSON and places them on the queue as input to the Transit Data Service.  The JSON looks like this (with formatting added):
+The Inference Engine serializes several Plain Old Java Objects (POJOs) as JSON and places them on the queue as input to the Transit Data Service.  The JSON looks like this (with formatting added):
 <pre>
 <code>
 {
@@ -41,10 +41,12 @@ The Inference Engine serialize several Plain Old Java Objects (POJOs) as JSON an
 </code>
 </pre>
 
-h2. Vehicle Status Record
+h2. NycQueuedInferredLocationBean
+
+The first Java Object serialized is "NycQueuedInferredLocationBean":https://github.com/camsys/onebusaway-nyc/blob/master/onebusaway-nyc-transit-data/src/main/java/org/onebusaway/nyc/transit_data/model/NycQueuedInferredLocationBean.java.  This bean serialized the outputs of the inference engine to the queue.  Its attributes are explained below.
 
 |_. Attribute |_. Description |_. Example Value |
-| recordTimestamp | timestamp in milliseconds since epoch | 1354305180740 |
+| recordTimestamp | timestamp in milliseconds since epoch. We favor the device timestamp except in instances where the device timestamp is wildly divergent from the received timestamp, indicating a possible device error. In those situations we trust our own internal timestamp more. | 1354305180740 |
 | vehicleId | bus number including agency | "MTA NYCT_4064" |
 | serviceDate | Date which driver's run is assigned to. Only valid when inference-is-formal is set to FALSE and when bus is in revenue service. This field is formatted as a date and does not permit NULL or N/A values---1/1/1970 should be interpreted as NULL.  | 1354251600000 |
 | scheduleDeviation | Deviation from schedule, in seconds. Only present if inference is “formal.” Negative values indicate early, while positive values indicate delays. When Phase indicates a non-revenue move (e.g. “LAYOVER” or “DEADHEAD”) schedule deviation is the time until scheduled departure of the next revenue trip.  | 166 |
@@ -56,15 +58,18 @@ h2. Vehicle Status Record
 | inferredLongitude | Inferred longitude in decimal degrees.  | -73.82672839135192 |
 | observedLatitude | Latitude in decimal degress as reported by on-bus hardware | 40.84664535522461 |
 | observedLongitude | Longitude in decimal degress as reported by on-bus hardware  | -73.82678985595703 |
-| phase | Phase inferred by CIS. Phases are presented in | "IN_PROGRESS" |
+| phase | Phase inferred by CIS. Phases are presented in &#40;TODO&#41; "Operational Phases":https://wiki.camsys.com/display/obanyc/Inference+Engine#InferenceEngine-1.5.Operationalphases. | "IN_PROGRESS" |
 | status | Statuses are: DEFAULT: The default, normal status.
 DEVIATED: The vehicle has deviated significantly from its normal route.
 STALLED: The vehicle has not made any forward progress in a particular amount of time.  | "blockInf" |
 | runId | Run number entered on bus. Numeric due to constraints imposed by farebox.  |  "BX5-312" |
 | routeId | Route number entered on bus. Numeric due to constraints imposed by farebox.  |  null |
 | bearing | not used |  0 |
+| managementRecord | see below | &#123;...&#125; |
 
 h2. Management Record
+
+The NycQueuedInferredLocationBean composes one other bean, that of the "NycVehicleManagmentStatusBean":https://github.com/camsys/onebusaway-nyc/blob/master/onebusaway-nyc-transit-data/src/main/java/org/onebusaway/nyc/transit_data/model/NycVehicleManagementStatusBean.java.  Its attributes are explained below.
 
 |_. Attribute |_. Description |_. Example Value |
 | uuid | sythetic Id used to link real-time records to inference records | "8d0fea50-3b27-11e2-a2f1-1231391c6b0a" |
