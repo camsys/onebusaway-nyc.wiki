@@ -71,7 +71,7 @@ However, many of the Bus CIS Server services depend on other agencies/department
 
 ### Code Documentation
 
-JavaDoc for Onebusaway-NYC project can be found [here](http://developer.onebusaway.org/javadoc/modules/). Architecture section above gives high level overview of the various components of the system. The key classes if each of these components are described below.
+JavaDoc for Onebusaway-NYC project can be found [here](http://developer.onebusaway.org/javadoc/modules/). Architecture section above gives high level overview of the various components of the system. The key services that comprise each component are described below.
 
 #### Front end CIS
 
