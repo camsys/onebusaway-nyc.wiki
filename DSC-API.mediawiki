@@ -1,4 +1,4 @@
-BusTime provides an API to access destination sign code (DSC) information for running buses.
+Bus CIS Server provides an API to access destination sign code (DSC) information for running buses.
 ===Call===
 <code>(tdm component)/api/dsc/list</code>
 ===Options===
