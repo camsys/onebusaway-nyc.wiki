@@ -102,7 +102,19 @@ JavaDoc for Onebusaway-NYC project can be found [here](http://developer.onebusaw
 * **ParametersService** - Saves configuration parameters on TDM server. Retrieves configuration parameters to display on Configuration Parameters application. Used by Configuration Parameters utility.
 * **BarcodeService** - Gets QR Code images from the remote server. Used by QR Code generation utility.
 * **UserManagementService** - Performs read, write and update operations on users of the system. Used by User Management utility.
-* **VehicleStatusService** - Builds vehicle status data by retrieving vehicle pullout data from TDM and last known location data from archiver. Used Vehicle Status Display utility.
+* **VehicleStatusService** - Builds vehicle status data by retrieving vehicle pullout data from TDM and last known location data from archiver. Used by Vehicle Status Display utility.
+* **BarcodeResource** - Server resource used by QR code generation UI to generate QR codes.
+* **ConfigResource** - Server resource used by configuration parameters UI to persist and retrieve configuration parameters.
+* **UserResource** - Server resource used by user management UI to create, edit and delete users.
+* **BundleBuildingService** - Provides methods to download and build bundles from Amazon S3.
+* **BundleValidationService** - Provides methods to verify bundle before it is built.
+* **BuildResource** - Server resource used by bundle building UI to request bundle building.
+* **BundleResource** - Server resource used by bundle building UI to request bundle deployment on the TDM.
+* **ValidateResource** - Server resource used by bundle building UI to request bundle validation before building.
+* **BuildRemoteResource** - Server resource used by bundle building UI to request bundle building. This is a remote resource which is instantiated when remote AWS instance is fired up. Local bundle resource makes a build request to this remote resource for cost savings. 
+* **PingRemoteResource** - Ping endpoint on remote server.  Confirms a host is available.
+* **ValidateRemoteResource** - Server resource used by bundle building UI to request bundle validation. This is a remote resource which is instantiated when remote AWS instance is fired up. Local bundle resource makes a validate request to this remote resource for cost savings. 
+
 
 ### Configurable Values
 
