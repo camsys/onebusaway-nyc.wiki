@@ -75,6 +75,8 @@ However, many of the Bus CIS Server services depend on other agencies/department
 
 ### Configurable Values
 
+Onebusaway-NYC system provides is configurable using various configuration points. These configuration points exist in external configuration files, application contexts as well as in Java code. This [page](https://github.com/camsys/onebusaway-nyc/wiki/Configurable Values) provides a list of configuration values along with a brief description about them.
+
 
 ## Database
 Onebusaway-NYC system uses MySQL database hosted on Amazon's Relational Database Service (RDS) to persist data fetched from the queues. The database consists of a master database which supports both read and write operations as well as read replica which is kept in sync with the master. The read replica does not support write operation. There are two types of databases which differ in terms of information they store. These databases along with the tables are described [here](https://github.com/camsys/onebusaway-nyc/wiki/Database-Schema).  
