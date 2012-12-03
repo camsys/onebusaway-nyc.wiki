@@ -43,7 +43,7 @@ The Inference Engine serializes several Plain Old Java Objects (POJOs) as JSON a
 
 h2. NycQueuedInferredLocationBean
 
-The first Java Object serialized is "NycQueuedInferredLocationBean":https://github.com/camsys/onebusaway-nyc/blob/master/onebusaway-nyc-transit-data/src/main/java/org/onebusaway/nyc/transit_data/model/NycQueuedInferredLocationBean.java.  This bean serialized the outputs of the inference engine to the queue.  Its attributes are explained below.
+The first Java Object serialized is "NycQueuedInferredLocationBean":https://github.com/camsys/onebusaway-nyc/blob/master/onebusaway-nyc-transit-data/src/main/java/org/onebusaway/nyc/transit_data/model/NycQueuedInferredLocationBean.java.  This bean serializes the outputs of the inference engine to the queue.  Its attributes are explained below.
 
 |_. Attribute |_. Description |_. Example Value |
 | recordTimestamp | timestamp in milliseconds since epoch. We favor the device timestamp except in instances where the device timestamp is wildly divergent from the received timestamp, indicating a possible device error. In those situations we trust our own internal timestamp more. | 1354305180740 |
