@@ -1,0 +1,150 @@
+h2. Overview
+
+This page outlines various configuration points, their location and a brief description of their usage in the system. All configuration points are listed by modules.
+
+h2. Admin
+
+|_. Location |_. Key |_. Description |
+| config service | admin.senderEmailAddress | Send email address of bundle build results |
+| config service | admin.instanceId | | AWS instanceId of m1.xlarge admin server |
+| application context | admin.chefRole | Chef role identifier for admin module |
+| application context | bucketName | Amazon S3 bucket name for bundle building files |
+| application context | gtfsPath | GTFS files location under S3 bucket |
+| application context | stifPath | STIF files location under S3 bucket |
+| application context | configPath | Configuration directory under S3 bucket |
+| application context | buildPath | The directory under S3 bucket in which bundle is store after being built |
+| code | WAIT_SECONDS | When proxying a request to m1.xlarge admin server, time to wait for a response |
+| code | MAX_PING_COUNT | Number of 5 second pings to wait for m1.xlarge admin server to boot |
+| code | MAX_ERRORS | Number of consecutive pings that fail to consider server dead |
+| code | DEFAULT_TDM_URL | Default TDM url to use if url is not injected or configured |
+| code | BUNDLE_RESOURCE | Application context creating 'OneBusAway' services required for bundle building |
+| code | DEFAULT_STIF_CLEANUP_URL | Script location to clean up STIF data |
+| code | DEFAULT_AGENCY | Default agency to use for bundle building |
+| code | DATA_DIR | Directory in S3 bucket that stores bundles |
+| code | OUTPUT_DIR | Directory in S3 bucket that holds built bundles |
+| code | INPUTS_DIR | Directory in S3 bucket that provides GTFS and STIF files to bundle build process |
+| code | DEFAULT_TRIP_TO_DSC_FILE | File providing trip to DSC mappings |
+| code | BUILD_DIR | Directory under output directory in S3 that holds built bundles |
+| code | CHUNK_SIZE | Buffer size used when writing files to output stream |
+| code | TRANSIT_FEED | Version of google transit data to download |
+| code | MAX_COUNT | Number of seconds in 5 second increment to poll for bundle build timeout |
+| code | DEFAULT_OPERATIONAL_API_HOST | Default host name to use for operational API if host name is not configured in configuration service on TDM |
+| code | PING_API | API url for remote m1.xlarge instance for bundle building |
+| code | LOCAL_HOST | instance id for running admin server locally |
+| code | DEPOT_ID_PATH | Directory in S3 bucket that stores depot files |
+| code | DSC_PATH | Directory in S3 bucket that stores DSC files |
+
+
+h2. Transit Data Manager (TDM)
+
+|| Location || Key || Default Value || Description ||
+| config service | tdm.crewAssignmentRefreshInterval | 20 | Time in minutes after which crew assignments are refreshed |
+| config service | tdm.vehicleAssignmentRefreshInterval | 30 | Time in minutes after which vehicle assignments are refreshed |
+| application context | tdm.chefRole | TDM | Chef role identifier for TDM module |
+| data sources | cronExpression | 0 10 4 * * ? | Cron expression for persisting UTS and SPEAR data everyday. Currently it runs at 4:10 am everyday |
+| code | ROUTE | 0 | Column index for route column in DSC CSV File |
+| code | DSC | 1 | Column index for dsc column in DSC CSV File |
+| code | MESSAGE | 2 | Column index for message column in DSC CSV File |
+| code | DIRECTION | 3 | Column index for direction column in DSC CSV File |
+| code | DEPOT | 4 | Column index for depot column in DSC CSV File |
+| code | TEST_ROUTE_ID | test route id | Test route id for service alerts test support |
+| code | ALL_OPERATORS | __ALL_OPERATORS__ | Constant to add all operators to service alerts list |
+| code | ENVIRONMENT_UNKNOWN | unknown | Constant for unknown environment if environment is not configured in /var/lib/obanyc/config.json |
+| code | DEFAULT_BUNDLE_STAGING_DIRECTORY | activebundles | Default bundle staging directory to use if it is not configured in configuration file |
+| code | DEFAULT_CONFIG_DIRECTORY | | Default configuration directory to use if not configured in configuration service when deploying bundles to TDM |
+| code | DEPOT_PATH | depot_id_map | Directory of depot id maps on S3. This directory contains depot files |
+| code | DSC_PATH | destination_sign_codes | Directory of destination sign code CSV files on S3 |
+| code | STATUS_STARTED | in_progress | Constant to indicate bundle deploy start status |
+| code | STATUS_COMPLETE | complete | Constant to indicate bundle deploy complete status |
+| code | STATUS_ERROR | error | Constant to indicate bundle deploy error status |
+| code | STATUS_STAGING_COMPLETE | staging_complete | Constant to indicate bundle staging complete status |
+| code | DEFAULT_DSC_DIRECTORY | destination_sign_codes | Default DSC directory to use if not configured in configuration file |
+| code | DEFAULT_DEPOT_ID_DIRECTORY | depot_id_map | Default depot directory to use if not configured in configuration file |
+
+
+h2. Reporting Archiver
+
+|| Location || Key || Default Value || Description ||
+| config service | operational-api.host | archive.<env>.obanyc.com | Server name that hosts operational API |
+| config service | operational-api.historicalRecordLimit | 3000 | Maximum number of records returned by operational API |
+| code | MAX_RECORD_LIMIT | 3000 | Default number of records returned by operational API if not configured in configuration service |
+| code | LOAD_FACTOR | 0.75f | Percentage of maximum capacity after which cache holding real time records expands its size |
+| code | DELAY_THRESHOLD | 10000 | Maximum delay in milliseconds after which inference queue is considered behind when listening messages |
+
+h2. Front End
+
+|| Location || Key || Default Value || Description ||
+| config service | display.hideTimeout | 300 | Number of seconds after which a bus is hidden from users because of not sending messages |
+| config service | display.previousTripFilterDistance | 5 | The distance beyond which a bus will be filtered out of SIRI SM calls, when on the previous trip, that the monitored call is on |
+| config service | display.googleAnalyticsSiteId | | The google analytics site ID used for tracking visits to all interfaces |
+| config service | display.googleMapsClientId | gme-cambridgesystematics | The google maps site ID used when using the google maps enterprise geocoder and styled maps |
+| config service | display.staleTimeout | 120 | Number of seconds after which data is considered "stale" because the bus is not sending messages |
+| config service | display.googleMapsSecretKey | | The google maps secret key used when using the google maps enterprise geocoder and styled maps |
+| config service | display.stalledTimeout | 300 | Number of minutes after which a bus, if it does not move, is considered to not be making progress |
+| config service | display.mapCenterLat | | The center latitude for the map when the page first loads. Must also provide display.mapCenterLon and display.mapZoom |
+| config service | display.mapCenterLon | | The center longitude for the map when the page first loads. Must also provide display.mapCenterLat and display.mapZoom |
+| config service | display.mapZoom | | The zoom level for the map when the page first loads. Must also provide display.mapCenterLon and display.mapCenterLat |
+
+
+h2. Inference Engine (IE)
+
+|| Location || Key || Default Value || Description ||
+| config service | inference-engine.outputQueuePort | 5566 | Port number on which, inference engine connects with output queue for putting processed messages |
+| config service | inference-engine.inputQueuePort | 5564 | Port number on which, inference engine connects to input queue for processing inbound messages |
+| config service | inference-engine.inputQueueName | bhs_queue | Name of the queue from which, inference engine reads inbound messages |
+| config service | inference-engine.outputQueueHost | queue.<env>.obanyc.com | Server that hosts output queue for inference engine |
+| config service | inference-engine.inputQueueHost | queue.<env>.obanyc.com | Server that hosts input queue for inference engine |
+| config service | inference-engine.outputQueueName | inference_queue | Name of the queue on which, inference engine puts processed messages |
+
+
+h2. Transit Data Service (TDS)
+
+|| Location || Key || Default Value || Description ||
+| config service | tds.inputQueueName | inference_queue | Name of the queue, from which transit data service reads inbound messages |
+| config service | tds.inputQueuePort | 5567 | Port number on which, transit data service connects to input queue for processing messages |
+| config service | tds.inputQueueHost | queue.<env>.obanyc.com | Server that hosts input queue for transit data service |
+| code | BUFFER_SIZE | 4096 | Buffer size when reading records from STIF file |
+| code | INFERENCE_PROCESSING_THREAD_WAIT_TIMEOUT_IN_SECONDS | 60 | Time in seconds to wait for inference threads to exit |
+| code | \_fileDownloadRetries | 2 | Number of retries for downloading a file from TDM |
+| code | SCHEDULE_WINDOW_BEFORE | 15 * 60 * 1000 | Lower bound of schedule window for schedule service |
+| code | SCHEDULE_WINDOW_AFTER | 60 * 60 * 1000 | Upper bound of schedule window for schedule service |
+| code | DESTINATION_SIGN_CODE_DATA | \__dsc_data | Constant for refreshing dsc data when changing bundle on TDM |
+| code | TERMINAL_DATA | \__terminal_data | Constant for refreshing terminal data when changing bundle on TDM |
+| code | RUN_DATA | \__run_data | Constant for refreshing dsc data when changing bundle on TDM |
+
+
+h2. SMS
+
+|| Location || Key || Default Value || Description ||
+| code | MAX_SMS_CHARACTER_COUNT | 160 | Maximum number of characters allowed in a SMS |
+| code | HTMLIZE_NEWLINES | false | Indicates whether service alert message descriptions should have html line breaks |
+| code | SESSION_RESET_WINDOW_IN_SECONDS | 60*20 | Time in seconds after which session is reset |
+
+
+h2. API
+
+|| Location || Key || Default Value || Description ||
+| code | V1 | 1 | Version no. 1 of NYC API |
+| code | V2 | 2 | Version no. 2 of NYC API |
+| code | NO_VERSION | \-999 | Constant to indicate no version is specified for API |
+| code | DEFAULT_SEARCH_RADIUS_WITH_QUERY | 10 * 1000 | Default search radius if radius is not present in the client request |
+| code | DEFAULT_SEARCH_RADIUS_WITHOUT_QUERY | 500 | Default search radius when radius and query fields are not present in client request |
+| code | MAX_BOUNDS_RADIUS | 20000.0 | Maximum search radius when searching trips for location |
+| code | MISSING_REQUIRED_FIELD | missingRequiredField | Message given by Struts validator if a required field is missing |
+| code | INVALID_FIELD_VALUE | invalidFieldValue | Error message given by Struts validator if a field has invalid value |
+| code | RESPONSE_OK | 200 | Response code if request is executed successfully by the server |
+| code | RESPONSE_INVALID_ARGUMENT | 400 | Response code if there are validation errors when processing the request |
+| code | RESPONSE_UNAUTHORIZED | 401 | Response code if the user is not authorized to use API |
+| code | RESPONSE_RESOURCE_NOT_FOUND | 404 | Response code when resource is not found on the server |
+| code | RESPONSE_OUT_OF_SERVICE_AREA | 440 | Response code for out of service area |
+| code | RESPONSE_SERVICE_EXCEPTION | 500 | Response code if there is an internal server error when processing the request |
+
+
+h2. Queue Manager
+
+|| Location || Key || Default Value || Description ||
+| code | PUBLISHER_KEY | bhs_publisher | Publisher key of bhs queue |
+| code | DEFAULT_BHS_QUEUE | bhs_queue | Default queue topic if none configured |
+| code | DEFAULT_PROTOCOL | tcp | Default queue protocol if none configured |
+| code | DEFAULT_HOST | | Default queue host if none configured |
+| code | DEFAULT_PORT | 5563 | Default queue port if none configured |
