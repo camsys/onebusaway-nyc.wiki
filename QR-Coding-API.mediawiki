@@ -1,6 +1,6 @@
 ==QR Code API==
 
-QR Codes are used within BusTime to identify stops and direct smartphones to the mobile-site information for that stop.  This API returns BMP images encoding URLs of <code>HTTP://BT.MTA.INFO/S/(Stop_ID)</code>.
+QR Codes are used within the Bus CIS server to identify stops and direct smartphones to the mobile-site information for that stop.  This API returns BMP images encoding URLs of <code>HTTP://BT.MTA.INFO/S/(Stop_ID)</code>.
 ===Call===
 (tdm component)/api/barcode/getByStopId/(stop_id)
 
