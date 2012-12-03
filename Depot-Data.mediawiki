@@ -1,6 +1,6 @@
 Depot data maps a bus to its assigned depot; the maintenance facility where it pulls out from at the start of its block.
 
- It is TCIP-XML:
+It is TCIP-XML:
  < !-- Annotated Vehicle Depot Assignment XML for MTA Bus CIS-->
  < !-- Uses TCIP standard-->
  < !-- Contact dlaidig@mtahq.org or see www.aptatcip.com for more information-->
