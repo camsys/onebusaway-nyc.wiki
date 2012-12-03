@@ -79,6 +79,7 @@ JavaDoc for Onebusaway-NYC project can be found [here](http://developer.onebusaw
 
 * **CcLocationReportRecord** - Model entity that stores vehicle real time data. Maps to obanyc_cclocationreport table. 
 * **ArchivedInferredLocationRecord** - Model entity that stores vehicle inference data. Maps to obanyc_inferredlocation table.
+* **CcAndInferredLocationRecord** - Model entity that stores vehicle's last known location. It is a combination of real time and inferred data. Maps to obanyc_last_known_vehicle table.
  
 #### Transit Data Manager
 
