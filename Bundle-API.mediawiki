@@ -1,7 +1,7 @@
 This API returns bundle information in JSON form.
 
 ===Call===
-(tdm component)/api/bundle/(option)
+<code>(tdm component)/api/bundle/(option)</code>
 
 ===Option===
 {|
