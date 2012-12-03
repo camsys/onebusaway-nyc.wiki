@@ -15,7 +15,7 @@ The Inbound interfaces refer to inputs into the system. These include:
 
 The Output interfaces refer to RESTful-like services that allow data retrieval from the system, including both real-time and historical perspectives:
 # [[Operational-API|Operational API]] (RESTful service returns JSON)
-# [[Historical-API|Historical API]] (RESTful service returns JSON) /todo move this content/
+# [[Historical-API|Historical API]] (RESTful service returns JSON)
 # App Services
 ## [[SIRI-API#SM|SIRI SM]] (RESTful service returns JSON or XML)
 ## [[SIRI-API#VM|SIRI VM]] (RESTful service returns JSON or XML)
