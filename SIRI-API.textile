@@ -67,4 +67,79 @@ This is indicated by:
     The @FramedJourneyRef@ (which has the GTFS trip_id) being different for a given bus than in in the @VehicleMonitoring@ result for that bus.
 
 h2. VM
-Holder Text
+
+The SIRI VehicleMonitoring ("SIRI VM") call allows the developer to request information about one, some, or all vehicles monitored by the MTA Bus Time system.  As much as possible, the values used both in the VM request and the VM response correspond to the values in the GTFS data.
+
+h2. Call
+
+<code>{front-end URL}/api/siri/vehicle-monitoring.xml</code>
+<code>{front-end URL}/api/siri/vehicle-monitoring.json</code>
+
+h3. Options
+
+|._ URL Parameter |._Example |._Description |
+| key | xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx | Bus CIS Server developer API key |
+| OperatorRef | MTA NYCT| the GTFS agency ID to be monitored (optional).  Currently @MTA NYCT@ or @MTABC@ |
+| VehicleRef | 7560 | the ID of the vehicle to be monitored (optional).  This is the 4-digit number painted on the side of the bus, for example @7560@.  Response will include all buses if not included |
+| LineRef | B63 | filter by GTFS route ID |
+| DirectionRef | 0 | filter by GTFS direction ID (optional).  Either 0 or 1 |
+| VehicleMonitoringDetailLevel | normal | Determines whether or not the response will include the stops ("calls" in SIRI-speak) each vehicle is going to make after it serves the selected stop (optional).  To get calls data, use value calls, otherwise use value normal (default is normal). |
+| MaximumNumberOfCallsOnwards | 1 | Limits the number of OnwardCall elements returned in the query. |
+
+h3. Responses
+
+The XML below illustrates the SIRI VehicleMonitoring response.   The comments in the XML below document the meaning of each of the XML elements that are unique to the SIRI VehicleMonitoring call.  Much of the interesting data is contained inside the MonitoredVehicleJourney element, which has its own documentation.
+
+<pre>
+
+<!-- SIRI container elements -->
+<Siri version="1.3" xmlns="http://www.siri.org.uk/siri">
+  <ServiceDelivery>
+
+
+    <!-- The timestamp on the MTA Bus Time server at the time the request was fulfilled -->
+    <ResponseTimestamp>2011-01-28T14:22:48-05:00</ResponseTimestamp>
+
+
+    <!-- SIRI container for VehicleMonitoring response data -->
+    <VehicleMonitoringDelivery version="1.3">
+
+
+      <!-- Same as above.  Required by the SIRI spec. -->
+      <ResponseTimestamp>2011-01-28T14:22:48-05:00</ResponseTimestamp>
+      <!-- The time until which the response data is valid until. -->
+      <ValidUntil>2011-01-28T14:23:48-05:00</ValidUntil>
+
+
+      <!-- SIRI container for data about a particular vehicle -->
+      <VehicleActivity>
+
+
+        <!-- The timestamp of the last real-time update from the particular vehicle -->
+        <RecordedAtTime>2011-01-28T14:22:30-05:00</RecordedAtTime>
+
+
+        <!-- A MonitoredVehicleJourney element for a vehicle in revenue service. Please See the MonitoredVehicleJourney page for a thorough discription -->
+        <MonitoredVehicleJourney>
+          ...
+        </MonitoredVehicleJourney>
+      </VehicleActivity>
+
+
+      <!-- The next vehicle. -->
+      <VehicleActivity>
+        <RecordedAtTime>2011-01-28T14:22:43-05:00</RecordedAtTime>
+
+
+        <!-- A complete MonitoredVehicleJourney element. See the MonitoredVehicleJourney page for more information-->
+        <MonitoredVehicleJourney>...</MonitoredVehicleJourney>
+      </VehicleActivity>
+
+
+      ... More VehicleActivity elements
+
+
+    </VehicleMonitoringDelivery>
+  </ServiceDelivery>
+</Siri>
+</pre>
