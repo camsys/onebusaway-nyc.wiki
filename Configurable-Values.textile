@@ -88,29 +88,29 @@ h2. Front End
 
 h2. Inference Engine (IE)
 
-|| Location || Key || Default Value || Description ||
-| config service | inference-engine.outputQueuePort | 5566 | Port number on which, inference engine connects with output queue for putting processed messages |
-| config service | inference-engine.inputQueuePort | 5564 | Port number on which, inference engine connects to input queue for processing inbound messages |
-| config service | inference-engine.inputQueueName | bhs_queue | Name of the queue from which, inference engine reads inbound messages |
-| config service | inference-engine.outputQueueHost | queue.<env>.obanyc.com | Server that hosts output queue for inference engine |
-| config service | inference-engine.inputQueueHost | queue.<env>.obanyc.com | Server that hosts input queue for inference engine |
-| config service | inference-engine.outputQueueName | inference_queue | Name of the queue on which, inference engine puts processed messages |
+{background:#ddd}. |_. Location |_. Key |_. Description |
+| config service | inference-engine.outputQueuePort | Port number on which, inference engine connects with output queue for putting processed messages |
+| config service | inference-engine.inputQueuePort | Port number on which, inference engine connects to input queue for processing inbound messages |
+| config service | inference-engine.inputQueueName | Name of the queue from which, inference engine reads inbound messages |
+| config service | inference-engine.outputQueueHost | Server that hosts output queue for inference engine |
+| config service | inference-engine.inputQueueHost | Server that hosts input queue for inference engine |
+| config service | inference-engine.outputQueueName | Name of the queue on which, inference engine puts processed messages |
 
 
 h2. Transit Data Service (TDS)
 
-|| Location || Key || Default Value || Description ||
-| config service | tds.inputQueueName | inference_queue | Name of the queue, from which transit data service reads inbound messages |
-| config service | tds.inputQueuePort | 5567 | Port number on which, transit data service connects to input queue for processing messages |
-| config service | tds.inputQueueHost | queue.<env>.obanyc.com | Server that hosts input queue for transit data service |
-| code | BUFFER_SIZE | 4096 | Buffer size when reading records from STIF file |
-| code | INFERENCE_PROCESSING_THREAD_WAIT_TIMEOUT_IN_SECONDS | 60 | Time in seconds to wait for inference threads to exit |
-| code | \_fileDownloadRetries | 2 | Number of retries for downloading a file from TDM |
-| code | SCHEDULE_WINDOW_BEFORE | 15 * 60 * 1000 | Lower bound of schedule window for schedule service |
-| code | SCHEDULE_WINDOW_AFTER | 60 * 60 * 1000 | Upper bound of schedule window for schedule service |
-| code | DESTINATION_SIGN_CODE_DATA | \__dsc_data | Constant for refreshing dsc data when changing bundle on TDM |
-| code | TERMINAL_DATA | \__terminal_data | Constant for refreshing terminal data when changing bundle on TDM |
-| code | RUN_DATA | \__run_data | Constant for refreshing dsc data when changing bundle on TDM |
+{background:#ddd}. |_. Location |_. Key |_. Description |
+| config service | tds.inputQueueName | Name of the queue, from which transit data service reads inbound messages |
+| config service | tds.inputQueuePort | Port number on which, transit data service connects to input queue for processing messages |
+| config service | tds.inputQueueHost | Server that hosts input queue for transit data service |
+| code | BUFFER_SIZE | Buffer size when reading records from STIF file |
+| code | INFERENCE_PROCESSING_THREAD_WAIT_TIMEOUT_IN_SECONDS | Time in seconds to wait for inference threads to exit |
+| code | _fileDownloadRetries | Number of retries for downloading a file from TDM |
+| code | SCHEDULE_WINDOW_BEFORE | Lower bound in milliseconds of schedule window for schedule service |
+| code | SCHEDULE_WINDOW_AFTER | Upper bound in milliseconds of schedule window for schedule service |
+| code | DESTINATION_SIGN_CODE_DATA | Constant for refreshing dsc data when changing bundle on TDM |
+| code | TERMINAL_DATA | Constant for refreshing terminal data when changing bundle on TDM |
+| code | RUN_DATA | Constant for refreshing dsc data when changing bundle on TDM |
 
 
 h2. SMS
