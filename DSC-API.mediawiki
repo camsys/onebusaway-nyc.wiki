@@ -6,9 +6,9 @@ Bus CIS Server provides an API to access destination sign code (DSC) information
 !URL Option
 !Outcome
 |-
-|/api/dsc/list||Return all DSC data
+|/api/dsc/list ||Return all DSC data
 |-
-|/api/dsc/(code)/sign||Return all data for a single sign code
+|/api/dsc/(code)/sign ||Return all data for a single sign code
 |-
 |}
 ===Responses===
