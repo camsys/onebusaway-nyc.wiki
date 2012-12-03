@@ -80,7 +80,15 @@ JavaDoc for Onebusaway-NYC project can be found [here](http://developer.onebusaw
 * **CcLocationReportRecord** - Model entity that stores vehicle real time data. Maps to obanyc_cclocationreport table. 
 * **ArchivedInferredLocationRecord** - Model entity that stores vehicle inference data. Maps to obanyc_inferredlocation table.
 * **CcAndInferredLocationRecord** - Model entity that stores vehicle's last known location. It is a combination of real time and inferred data. Maps to obanyc_last_known_vehicle table.
- 
+* **ArchivingInputQueueListenerTask** - Queue listener that picks up real time data from the queue and processes it.
+* **ArchivingInferenceQueueListenerTask** - Queue listener that picks up inference data from the queue and processes it.
+* **HistoricalRecordsDao** - Retrieves historical records from the database. This service is used by historical operational API to fetch historical records.
+* **NycQueuedInferredLocationDao** - Saves inference records and retrieves vehicle last known location records. This service is used by Operational API to report vehicle last known location.
+* **EmergencyStatusNotificationService** - Processes incoming bus records from the real time queue and sends notification to amazon sns service if a bus is reporting emergency.
+* **ArchiveBundleManagementServiceImpl** - Archive specific version of BundleManagementService; needs to be timezone aware.  
+* **HistoricalRecordsResource** - Web service resource for historical operational API. Provides methods that serve requests for fetching historical records.
+* **LastKnownLocationResource** - Web service resource for operational API. Provides methods that serve requests for fetching vehicle last known location records.
+
 #### Transit Data Manager
 
 #### Queue Manager
