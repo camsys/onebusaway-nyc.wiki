@@ -4,62 +4,62 @@ This page outlines various configuration points, their location and a brief desc
 
 h2. Admin
 
-{background:#ddd}.|_. Location |_. Key |_. Description |
+{background:#ddd}. |_. Location |_. Key |_. Description |
 | config service | admin.senderEmailAddress | Send email address of bundle build results |
-| config service | admin.instanceId | AWS instanceId of m1.xlarge admin server |
+| config service | admin.instanceId | Instance id (for eg AWS instance id) of the server instance running admin server |
 | application context | admin.chefRole | Chef role identifier for admin module |
-| application context | bucketName | Amazon S3 bucket name for bundle building files |
-| application context | gtfsPath | GTFS files location under S3 bucket |
-| application context | stifPath | STIF files location under S3 bucket |
-| application context | configPath | Configuration directory under S3 bucket |
-| application context | buildPath | The directory under S3 bucket in which bundle is store after being built |
-| code | WAIT_SECONDS | When proxying a request to m1.xlarge admin server, time to wait for a response |
-| code | MAX_PING_COUNT | Number of 5 second pings to wait for m1.xlarge admin server to boot |
+| application context | bucketName | Directory name having bundle building files |
+| application context | gtfsPath | GTFS files location |
+| application context | stifPath | STIF files location |
+| application context | configPath | Configuration directory |
+| application context | buildPath | The directory where a built bundle is stored |
+| code | WAIT_SECONDS | Time to wait for a response when proxying a request to admin server |
+| code | MAX_PING_COUNT | Number of 5 second pings to wait for admin server to boot |
 | code | MAX_ERRORS | Number of consecutive pings that fail to consider server dead |
 | code | DEFAULT_TDM_URL | Default TDM url to use if url is not injected or configured |
 | code | BUNDLE_RESOURCE | Application context creating 'OneBusAway' services required for bundle building |
 | code | DEFAULT_STIF_CLEANUP_URL | Script location to clean up STIF data |
 | code | DEFAULT_AGENCY | Default agency to use for bundle building |
-| code | DATA_DIR | Directory in S3 bucket that stores bundles |
-| code | OUTPUT_DIR | Directory in S3 bucket that holds built bundles |
-| code | INPUTS_DIR | Directory in S3 bucket that provides GTFS and STIF files to bundle build process |
+| code | DATA_DIR | Directory that stores bundles to be built |
+| code | OUTPUT_DIR | Directory that holds built bundles |
+| code | INPUTS_DIR | Directory that provides GTFS and STIF files to bundle build process |
 | code | DEFAULT_TRIP_TO_DSC_FILE | File providing trip to DSC mappings |
-| code | BUILD_DIR | Directory under output directory in S3 that holds built bundles |
+| code | BUILD_DIR | Directory under output directory that holds built bundles |
 | code | CHUNK_SIZE | Buffer size used when writing files to output stream |
 | code | TRANSIT_FEED | Version of google transit data to download |
 | code | MAX_COUNT | Number of seconds in 5 second increment to poll for bundle build timeout |
 | code | DEFAULT_OPERATIONAL_API_HOST | Default host name to use for operational API if host name is not configured in configuration service on TDM |
-| code | PING_API | API url for remote m1.xlarge instance for bundle building |
+| code | PING_API | API url for remote instance for bundle building |
 | code | LOCAL_HOST | instance id for running admin server locally |
-| code | DEPOT_ID_PATH | Directory in S3 bucket that stores depot files |
-| code | DSC_PATH | Directory in S3 bucket that stores DSC files |
+| code | DEPOT_ID_PATH | Directory that stores depot files |
+| code | DSC_PATH | Directory that stores DSC files |
 
 
 h2. Transit Data Manager (TDM)
 
-|| Location || Key || Default Value || Description ||
-| config service | tdm.crewAssignmentRefreshInterval | 20 | Time in minutes after which crew assignments are refreshed |
-| config service | tdm.vehicleAssignmentRefreshInterval | 30 | Time in minutes after which vehicle assignments are refreshed |
-| application context | tdm.chefRole | TDM | Chef role identifier for TDM module |
-| data sources | cronExpression | 0 10 4 * * ? | Cron expression for persisting UTS and SPEAR data everyday. Currently it runs at 4:10 am everyday |
-| code | ROUTE | 0 | Column index for route column in DSC CSV File |
-| code | DSC | 1 | Column index for dsc column in DSC CSV File |
-| code | MESSAGE | 2 | Column index for message column in DSC CSV File |
-| code | DIRECTION | 3 | Column index for direction column in DSC CSV File |
-| code | DEPOT | 4 | Column index for depot column in DSC CSV File |
-| code | TEST_ROUTE_ID | test route id | Test route id for service alerts test support |
-| code | ALL_OPERATORS | __ALL_OPERATORS__ | Constant to add all operators to service alerts list |
-| code | ENVIRONMENT_UNKNOWN | unknown | Constant for unknown environment if environment is not configured in /var/lib/obanyc/config.json |
-| code | DEFAULT_BUNDLE_STAGING_DIRECTORY | activebundles | Default bundle staging directory to use if it is not configured in configuration file |
-| code | DEFAULT_CONFIG_DIRECTORY | | Default configuration directory to use if not configured in configuration service when deploying bundles to TDM |
-| code | DEPOT_PATH | depot_id_map | Directory of depot id maps on S3. This directory contains depot files |
-| code | DSC_PATH | destination_sign_codes | Directory of destination sign code CSV files on S3 |
-| code | STATUS_STARTED | in_progress | Constant to indicate bundle deploy start status |
-| code | STATUS_COMPLETE | complete | Constant to indicate bundle deploy complete status |
-| code | STATUS_ERROR | error | Constant to indicate bundle deploy error status |
-| code | STATUS_STAGING_COMPLETE | staging_complete | Constant to indicate bundle staging complete status |
-| code | DEFAULT_DSC_DIRECTORY | destination_sign_codes | Default DSC directory to use if not configured in configuration file |
-| code | DEFAULT_DEPOT_ID_DIRECTORY | depot_id_map | Default depot directory to use if not configured in configuration file |
+{background:#ddd}. |_. Location |_. Key |_. Description |
+| config service | tdm.crewAssignmentRefreshInterval | Time in minutes after which crew assignments are refreshed |
+| config service | tdm.vehicleAssignmentRefreshInterval | Time in minutes after which vehicle assignments are refreshed |
+| application context | tdm.chefRole | Chef role identifier for TDM module |
+| data sources | cronExpression | Cron expression for persisting UTS and SPEAR data everyday |
+| code | ROUTE | Column index for route column in DSC CSV File |
+| code | DSC | Column index for dsc column in DSC CSV File |
+| code | MESSAGE | Column index for message column in DSC CSV File |
+| code | DIRECTION | Column index for direction column in DSC CSV File |
+| code | DEPOT | Column index for depot column in DSC CSV File |
+| code | TEST_ROUTE_ID | Test route id for service alerts test support |
+| code | ALL_OPERATORS | Constant to add all operators to service alerts list |
+| code | ENVIRONMENT_UNKNOWN | Constant for unknown environment if environment is not configured |
+| code | DEFAULT_BUNDLE_STAGING_DIRECTORY | Default bundle staging directory to use if it is not configured in configuration file |
+| code | DEFAULT_CONFIG_DIRECTORY | Default configuration directory to use if not configured in configuration service when deploying bundles to TDM |
+| code | DEPOT_PATH | Directory of depot id maps on S3. This directory contains depot files |
+| code | DSC_PATH | Directory of destination sign code CSV files on S3 |
+| code | STATUS_STARTED | Constant to indicate bundle deploy start status |
+| code | STATUS_COMPLETE | Constant to indicate bundle deploy complete status |
+| code | STATUS_ERROR | Constant to indicate bundle deploy error status |
+| code | STATUS_STAGING_COMPLETE | Constant to indicate bundle staging complete status |
+| code | DEFAULT_DSC_DIRECTORY | Default DSC directory to use if not configured in configuration file |
+| code | DEFAULT_DEPOT_ID_DIRECTORY | Default depot directory to use if not configured in configuration file |
 
 
 h2. Reporting Archiver
