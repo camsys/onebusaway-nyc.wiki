@@ -69,11 +69,21 @@ However, many of the Bus CIS Server services depend on other agencies/department
 
 [Interface Design Document](https://github.com/camsys/onebusaway-nyc/wiki/Interface-Design) lists all the inbound and outbound interfaces to Onebusaway-NYC system. The detailed description of the interfaces are provided in the pages liked to this document.
 
-### Software Components
-
 ### Code Documentation
 
-JavaDoc for Onebusaway-NYC project can be found [here](http://developer.onebusaway.org/javadoc/modules/).
+JavaDoc for Onebusaway-NYC project can be found [here](http://developer.onebusaway.org/javadoc/modules/). Architecture section above gives high level overview of the various components of the system. The key classes if each of these components are described below.
+
+#### Front end CIS
+
+#### Reporting Archive
+
+#### Transit Data Manager
+
+#### Queue Manager
+
+#### Inference Engine
+
+#### Admin
 
 ### Configurable Values
 
