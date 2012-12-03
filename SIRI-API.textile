@@ -1,4 +1,4 @@
-OneBusAway has a built-in API to process incoming SIRI-SX XML.  BusTime uses this for Stop Monitoring (the upcoming buses for a stop) and Vehicle Monitoring (The upcoming stops for a bus).
+OneBusAway has a built-in API to process incoming SIRI-SX XML.  The Bus CIS Server uses this for Stop Monitoring (the upcoming buses for a stop) and Vehicle Monitoring (The upcoming stops for a bus).
 
 h2. SM
 
@@ -24,7 +24,7 @@ h3. Options
 
 h3. Response
 
-The XML below illustrates the SIRI StopMonitoring response.  The comments in the XML below document the meaning of each of the XML elements that are unique to the SIRI StopMonitoring call.  Much of the interesting data is contained inside the @MonitoredVehicleJourney@ element, which has its own documentation.
+The XML below illustrates the SIRI StopMonitoring response.  The comments in the XML below document the meaning of each of the XML elements that are unique to the SIRI StopMonitoring call.  Much of the interesting data is contained inside the @MonitoredVehicleJourney@ element, which has its own [[SIRI-API#MonitoredVehicleJournery|documentation]]..
 
 Note that the MonitoredVehicleJourney of a SIRI SM call will always have a @MonitoredCall@ element.  The first @OnwardCall@ element (if requested) will always be the next stop the bus will make, which in most cases is a stop before the @MonitoredCall@.
 
@@ -107,7 +107,7 @@ h3. Options
 
 h3. Responses
 
-The XML below illustrates the SIRI VehicleMonitoring response.   The comments in the XML below document the meaning of each of the XML elements that are unique to the SIRI VehicleMonitoring call.  Much of the interesting data is contained inside the MonitoredVehicleJourney element, which has its own documentation.
+The XML below illustrates the SIRI VehicleMonitoring response.   The comments in the XML below document the meaning of each of the XML elements that are unique to the SIRI VehicleMonitoring call.  Much of the interesting data is contained inside the MonitoredVehicleJourney element, which has its own [[SIRI-API#MonitoredVehicleJournery|documentation]].
 
 <pre>
 
@@ -162,3 +162,236 @@ The XML below illustrates the SIRI VehicleMonitoring response.   The comments in
   </ServiceDelivery>
 </Siri>
 </pre>
+
+h2. MonitoredVehicleJourney
+
+The SIRI @MonitoredVehicleJourney@ element contains most of the relevant real-time information about particular vehicles in the MTA Bus Time system.  It is used by the responses to both the [[SIRI-API#VM|VehicleMonitoring]] and [[SIRI-API#SM|StopMonitoring]]. calls.  As much as possible, the values in a @MonitoredVehicleJourney@ element correspond to the values in the MTA's GTFS data.
+
+The XML below illustrates the SIRI MonitoredVehicleJourney element.  Other notes on the contents of a @MonitoredVehicleJourney@ follow the example.
+
+<pre>
+
+<MonitoredVehicleJourney>
+
+
+  <!-- The GTFS route ID for the trip the vehicle is serving. Not intended to be customer-facing. -->
+  <LineRef>B63</LineRef>
+
+
+  <!-- The GTFS direction for the trip the vehicle is serving -->
+  <DirectionRef>1</DirectionRef>
+
+
+  <!-- A compound element uniquely identifying the trip the vehicle is serving -->
+  <FramedVehicleJourneyRef>
+
+
+    <!-- The GTFS service date for the trip the vehicle is serving -->
+    <DataFrameRef>2011-01-28</DataFrameRef>
+
+
+    <!-- The GTFS trip ID for trip the vehicle is serving, preceeded by the GTFS agency ID -->
+    <DatedVehicleJourneyRef>MTA NYCT_20110102EA_087800_B63_0002_B63_19</DatedVehicleJourneyRef>
+  </FramedVehicleJourneyRef>
+
+
+  <!-- The GTFS Shape_ID, prefixed by GTFS Agency ID -->
+  <JourneyPatternRef>MTA NYCT_B630152</JourneyPatternRef>
+
+
+  <!-- The GTFS route_short_name -->
+  <PublishedLineName>B63</PublishedLineName>
+
+
+  <!-- GTFS Agency_ID -->
+  <OperatorRef>MTA NYCT</OperatorRef>
+
+
+  <!-- The GTFS stop ID for the first stop on the trip the vehicle is serving, prefixed by Agency ID  -->
+  <OriginRef>MTA_801131</OriginRef>
+
+
+  <!-- The GTFS stop ID for the last stop on the trip the vehicle is serving, prefixed by Agency ID -->
+  <DestinationRef>MTA_801042</DestinationRef>
+
+
+  <!-- The GTFS Route for the trip the vehicle is serving -->
+  <DestinationName>BAY RIDGE SHORE RD via 5 AV</DestinationName>
+
+
+  <!-- OriginAimedDepartureTime indicates the scheduled departure time of that bus from that terminal in ISO8601 format -->
+  <OriginAimedDepartureTime>2011-01-28T14:45:00.000-04:00 </OriginAimedDepartureTime>
+
+
+  <!-- SituationRef, present only if there is an active service alert covering this call -->
+  <SituationRef>
+    <SituationSimpleRef>MTA NYCT_8d065d76-2813-46ee-b024-20f956232831</SituationSimpleRef>
+  </SituationRef>
+
+
+  <!-- Always true -->
+  <Monitored>true</Monitored>
+
+
+  <!-- The most recently recorded or inferred coordinates of this vehicle -->
+  <VehicleLocation>
+    <Longitude>-73.97857</Longitude>
+    <Latitude>40.68448</Latitude>
+  </VehicleLocation>
+
+
+  <!-- Vehicle bearing: 0 is East, increments counter-clockwise -->
+  <Bearing>345.7</Bearing>
+
+
+  <!-- Indicator of whether the bus is making progress (i.e. moving, generally) or not. -->
+  <ProgressRate>normalProgress</ProgressRate>
+
+
+  <!-- Indicator of vehicle progress status.  Set to "layover" when the bus is in a layover at a terminal, otherwise not present, and/or "prevTrip" when the bus is currently serving the previous trip. -->
+  <ProgressStatus>layover</ProgressStatus>
+
+
+  <!-- The vehicle ID, preceded by the GTFS agency ID -->
+  <VehicleRef>MTA NYCT_7582</VehicleRef>
+
+
+  <!-- Depending on the system's level of confidence, the GTFS block_id the bus is serving -->
+  <BlockRef>MTA NYCT_20120902CE_JG_24900_B35-26-JG_1503</BlockRef>
+
+
+  <!-- Call data about a particular stop -->
+  <!-- In StopMonitoring, it is the stop of interest; in VehicleMonitoring it is the next stop the bus will make. -->
+
+
+  <MonitoredCall>
+
+
+    <!-- The GTFS stop ID of the stop prefixed by agency_id -->
+    <StopPointRef>MTA_308214</StopPointRef>
+
+
+    <!-- The ordinal value of the visit of this vehicle to this stop, always 1 in this implementation -->
+    <VisitNumber>1</VisitNumber>
+
+
+    <!-- SIRI container for extensions to the standard -->
+    <Extensions>
+
+
+      <!-- The MTA Bus Time extensions to show distance of the vehicle from the stop -->
+      <Distances>
+
+
+        <!-- The distance of the stop from the beginning of the trip/route  -->
+        <CallDistanceAlongRoute>3038.9</CallDistanceAlongRoute>
+
+
+        <!-- The distance from the vehicle to the stop along the route, in meters -->
+        <DistanceFromCall>1101.7</DistanceFromCall>
+
+
+        <!-- The distance displayed in the UI, see below for an additional note -->
+        <PresentableDistance>5 stops away</PresentableDistance>
+
+
+        <!-- The number of stops on the vehicle's current trip until the stop in question, starting from 0 -->
+        <StopsFromCall>5</StopsFromCall>
+      </Distances>
+    </Extensions>
+
+
+  </MonitoredCall>
+
+
+  <!-- The collection of calls that a vehicle is going to make.  -->
+  <OnwardCalls>
+
+
+    <!-- A stop that the vehicle is going to make  -->
+    <OnwardCall>
+
+
+      <!-- The GTFS stop ID of the stop -->
+      <StopPointRef>MTA_308215</StopPointRef>
+
+
+      <!-- The ordinal value of the visit of this vehicle to this stop, always 1 in this implementation -->
+      <VisitNumber>1</VisitNumber>
+
+
+      <!-- The GTFS stop name of the stop -->
+      <StopPointName>5 AV - GARFIELD PL</StopPointName>
+
+
+      <!-- SIRI container for extensions to the standard -->
+      <Extensions>
+
+
+        <!-- The MTA Bus Time extensions to show distance of the vehicle from the stop -->
+        <Distances>
+
+
+          <!-- The distance of the stop from the beginning of the trip/route  -->
+          <CallDistanceAlongRoute>3267.1</CallDistanceAlongRoute>
+
+
+          <!-- The distance from the vehicle to the stop along the route, in meters -->
+          <DistanceFromCall>1329.9</DistanceFromCall>
+
+
+          <!-- The distance displayed in the UI -->
+          <PresentableDistance>6 stops away</PresentableDistance>
+
+
+          <!-- The number of stops on the vehicle's current trip until the stop in question, starting from 0 -->
+          <StopsFromCall>6</StopsFromCall>
+        </Distances>
+      </Extensions>
+
+
+    </OnwardCall>
+
+
+    ... more OnwardCalls
+
+
+  </OnwardCalls>
+</MonitoredVehicleJourney>
+
+</pre>
+
+h3. The PresentableDistance field:
+The logic that determines whether stops or miles are shown in the PresentableDistance field is below:
+
+show distance in miles if and only if:
+
+   @(distance in miles to _immediate next stop_ is > D) OR (distance in stops to current stop is > N AND distance in miles to current stop > E)@
+
+in other words, show distance in stops if and only if (the below is just the inverse of the above, according to DeMorgan's law):
+
+   @(distance in miles to _immediate next stop_ is <= D) AND (distance in stops to current stop <= N OR distance in miles to current stop <= E)@
+
+Show "approaching" if and only if:
+
+  @distance_in_miles to immediate next stop < P@
+
+show "at stop" if and only if:
+
+  @distance_in_miles to immediate next stop < T@
+
+Current Parameter Values:
+|_. Parameter |_. Value |
+| D | .5 miles |
+| N | 3 stops |
+| E | .5 miles |
+| P | 500 feet |
+| T | 100 feet |
+
+h3. Transparency of Block vs. Trip-Level Assignment
+
+The Bus CIS Server tries to assign buses to blocks- a sequence of trips that start and end at a depot.  This allows the system to make a statement about what a bus will do after it reaches the end of its current trip.  
+
+However, there is not always enough affirmative and corresponding evidence to make such a strong statement.  In this case, the Bus CIS Server falls back to a trip-level assignment, where it just picks a trip from the schedule that is representative of the route and stopping pattern that the bus is likely to pursue.
+
+The SIRI API now reflects this distinction as described here and in other items below.  If the assignment is block-level, the new BlockRef field of the @MonitoredVehicleJourney@ is present, and populated with the assigned block id.
