@@ -45,7 +45,8 @@ The bundle serving service uses a master bundle folder which contains an array o
 
 *'''BundleMetadata.json''' - text file containing metadata of bundle (see below) in json format. The {{id}} value in {{BundleMetadata.json}} must match the name of the directory it lives in.
 *'''data'''\ - data directory containing data files of the bundle. relative paths in BundleMetadata.json are relative to this directory.
-*'''inputs_outputs'''\ - This directory exists to contain inputs and outputs to the bundle building process. 
+*'''inputs'''\ - This directory exists to contain inputs to the bundle building process. 
+*'''outputs'''\ - This directory exists to contain outputs to the bundle building process. 
 
 ====BundleMetadata.json====
  {
