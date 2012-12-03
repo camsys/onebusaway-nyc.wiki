@@ -73,7 +73,7 @@ However, many of the Bus CIS Server services depend on other agencies/department
 
 ### Code Documentation
 
-JavaDoc for Onebusaway-NYC project can be found [here](http://developer.onebusaway.org/javadoc/modules/). The documentation for each module can be found by navigating to <module-name>/<module-version> on this URL.
+JavaDoc for Onebusaway-NYC project can be found [here](http://developer.onebusaway.org/javadoc/modules/).
 
 ### Configurable Values
 
