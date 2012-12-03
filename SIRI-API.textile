@@ -24,7 +24,7 @@ h3. Options
 
 h3. Response
 
-The XML below illustrates the SIRI StopMonitoring response.  The comments in the XML below document the meaning of each of the XML elements that are unique to the SIRI StopMonitoring call.  Much of the interesting data is contained inside the @MonitoredVehicleJourney@ element, which has its own [[SIRI-API#MonitoredVehicleJournery|documentation]]..
+The XML below illustrates the SIRI StopMonitoring response.  The comments in the XML below document the meaning of each of the XML elements that are unique to the SIRI StopMonitoring call.  Much of the interesting data is contained inside the @MonitoredVehicleJourney@ element, which has its own "documentation":https://github.com/camsys/onebusaway-nyc/wiki/SIRI-API#MonitoredVehicleJournery.
 
 Note that the MonitoredVehicleJourney of a SIRI SM call will always have a @MonitoredCall@ element.  The first @OnwardCall@ element (if requested) will always be the next stop the bus will make, which in most cases is a stop before the @MonitoredCall@.
 
@@ -107,7 +107,7 @@ h3. Options
 
 h3. Responses
 
-The XML below illustrates the SIRI VehicleMonitoring response.   The comments in the XML below document the meaning of each of the XML elements that are unique to the SIRI VehicleMonitoring call.  Much of the interesting data is contained inside the MonitoredVehicleJourney element, which has its own [[SIRI-API#MonitoredVehicleJournery|documentation]].
+The XML below illustrates the SIRI VehicleMonitoring response.   The comments in the XML below document the meaning of each of the XML elements that are unique to the SIRI VehicleMonitoring call.  Much of the interesting data is contained inside the MonitoredVehicleJourney element, which has its own "documentation":https://github.com/camsys/onebusaway-nyc/wiki/SIRI-API#MonitoredVehicleJournery.
 
 <pre>
 
@@ -165,7 +165,7 @@ The XML below illustrates the SIRI VehicleMonitoring response.   The comments in
 
 h2. MonitoredVehicleJourney
 
-The SIRI @MonitoredVehicleJourney@ element contains most of the relevant real-time information about particular vehicles in the MTA Bus Time system.  It is used by the responses to both the [[SIRI-API#VM|VehicleMonitoring]] and [[SIRI-API#SM|StopMonitoring]]. calls.  As much as possible, the values in a @MonitoredVehicleJourney@ element correspond to the values in the MTA's GTFS data.
+The SIRI @MonitoredVehicleJourney@ element contains most of the relevant real-time information about particular vehicles in the MTA Bus Time system.  It is used by the responses to both the "VehicleMonitoring":https://github.com/camsys/onebusaway-nyc/wiki/SIRI-API#VM. and "StopMonitoring":https://github.com/camsys/onebusaway-nyc/wiki/SIRI-API#SM. calls.  As much as possible, the values in a @MonitoredVehicleJourney@ element correspond to the values in the MTA's GTFS data.
 
 The XML below illustrates the SIRI MonitoredVehicleJourney element.  Other notes on the contents of a @MonitoredVehicleJourney@ follow the example.
 
