@@ -1,4 +1,4 @@
-The logging service logs user actions/ system events in the application. It is a general purpose service intended to be used by all the web applications in the system.
+The logging service logs user actions / system events in the application. It is a general purpose service intended to be used by all the web applications in the system.
 
 ===Call===
 <code>/api/log</code>
