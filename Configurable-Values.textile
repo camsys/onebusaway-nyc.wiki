@@ -5,8 +5,8 @@ This page outlines various configuration points, their location and a brief desc
 h2. Admin
 
 {background:#ddd}. |_. Location |_. Key |_. Description |
-| config service | admin.senderEmailAddress | Send email address of bundle build results |
-| config service | admin.instanceId | Instance id (for eg AWS instance id) of the server instance running admin server |
+| configuration file | admin.senderEmailAddress | Send email address of bundle build results |
+| configuration file | admin.instanceId | Instance id (for eg AWS instance id) of the server instance running admin server |
 | application context | admin.chefRole | Chef role identifier for admin module |
 | application context | bucketName | Directory name having bundle building files |
 | application context | gtfsPath | GTFS files location |
@@ -38,8 +38,8 @@ h2. Admin
 h2. Transit Data Manager (TDM)
 
 {background:#ddd}. |_. Location |_. Key |_. Description |
-| config service | tdm.crewAssignmentRefreshInterval | Time in minutes after which crew assignments are refreshed |
-| config service | tdm.vehicleAssignmentRefreshInterval | Time in minutes after which vehicle assignments are refreshed |
+| configuration file | tdm.crewAssignmentRefreshInterval | Time in minutes after which crew assignments are refreshed |
+| configuration file | tdm.vehicleAssignmentRefreshInterval | Time in minutes after which vehicle assignments are refreshed |
 | application context | tdm.chefRole | Chef role identifier for TDM module |
 | data sources | cronExpression | Cron expression for persisting UTS and SPEAR data everyday |
 | code | ROUTE | Column index for route column in DSC CSV File |
@@ -65,8 +65,8 @@ h2. Transit Data Manager (TDM)
 h2. Reporting Archiver
 
 {background:#ddd}. |_. Location |_. Key |_. Description |
-| config service | operational-api.host | Server name that hosts operational API |
-| config service | operational-api.historicalRecordLimit | Maximum number of records returned by operational API |
+| configuration file | operational-api.host | Server name that hosts operational API |
+| configuration file | operational-api.historicalRecordLimit | Maximum number of records returned by operational API |
 | code | MAX_RECORD_LIMIT | Default number of records returned by operational API if not configured in configuration service |
 | code | LOAD_FACTOR | Percentage of maximum capacity after which cache holding real time records expands its size |
 | code | DELAY_THRESHOLD | Maximum delay in milliseconds after which inference queue is considered behind when listening messages |
@@ -74,35 +74,35 @@ h2. Reporting Archiver
 h2. Front End
 
 {background:#ddd}. |_. Location |_. Key |_. Description |
-| config service | display.hideTimeout | Number of seconds after which a bus is hidden from users because of not sending messages |
-| config service | display.previousTripFilterDistance | The distance beyond which a bus will be filtered out of SIRI SM calls, when on the previous trip, that the monitored call is on |
-| config service | display.googleAnalyticsSiteId | The google analytics site ID used for tracking visits to all interfaces |
-| config service | display.googleMapsClientId | The google maps site ID used when using the google maps enterprise geocoder and styled maps |
-| config service | display.staleTimeout | Number of seconds after which data is considered "stale" because the bus is not sending messages |
-| config service | display.googleMapsSecretKey | The google maps secret key used when using the google maps enterprise geocoder and styled maps |
-| config service | display.stalledTimeout | Number of minutes after which a bus, if it does not move, is considered to not be making progress |
+| configuration file | display.hideTimeout | Number of seconds after which a bus is hidden from users because of not sending messages |
+| configuration file | display.previousTripFilterDistance | The distance beyond which a bus will be filtered out of SIRI SM calls, when on the previous trip, that the monitored call is on |
+| configuration file | display.googleAnalyticsSiteId | The google analytics site ID used for tracking visits to all interfaces |
+| configuration file | display.googleMapsClientId | The google maps site ID used when using the google maps enterprise geocoder and styled maps |
+| configuration file | display.staleTimeout | Number of seconds after which data is considered "stale" because the bus is not sending messages |
+| configuration file | display.googleMapsSecretKey | The google maps secret key used when using the google maps enterprise geocoder and styled maps |
+| configuration file | display.stalledTimeout | Number of minutes after which a bus, if it does not move, is considered to not be making progress |
 | config service | display.mapCenterLat | The center latitude for the map when the page first loads. Must also provide display.mapCenterLon and display.mapZoom |
-| config service | display.mapCenterLon | The center longitude for the map when the page first loads. Must also provide display.mapCenterLat and display.mapZoom |
-| config service | display.mapZoom | The zoom level for the map when the page first loads. Must also provide display.mapCenterLon and display.mapCenterLat |
+| configuration file | display.mapCenterLon | The center longitude for the map when the page first loads. Must also provide display.mapCenterLat and display.mapZoom |
+| configuration file | display.mapZoom | The zoom level for the map when the page first loads. Must also provide display.mapCenterLon and display.mapCenterLat |
 
 
 h2. Inference Engine (IE)
 
 {background:#ddd}. |_. Location |_. Key |_. Description |
-| config service | inference-engine.outputQueuePort | Port number on which, inference engine connects with output queue for putting processed messages |
-| config service | inference-engine.inputQueuePort | Port number on which, inference engine connects to input queue for processing inbound messages |
-| config service | inference-engine.inputQueueName | Name of the queue from which, inference engine reads inbound messages |
-| config service | inference-engine.outputQueueHost | Server that hosts output queue for inference engine |
-| config service | inference-engine.inputQueueHost | Server that hosts input queue for inference engine |
-| config service | inference-engine.outputQueueName | Name of the queue on which, inference engine puts processed messages |
+| configuration file | inference-engine.outputQueuePort | Port number on which, inference engine connects with output queue for putting processed messages |
+| configuration file | inference-engine.inputQueuePort | Port number on which, inference engine connects to input queue for processing inbound messages |
+| configuration file | inference-engine.inputQueueName | Name of the queue from which, inference engine reads inbound messages |
+| configuration file | inference-engine.outputQueueHost | Server that hosts output queue for inference engine |
+| configuration file | inference-engine.inputQueueHost | Server that hosts input queue for inference engine |
+| configuration file | inference-engine.outputQueueName | Name of the queue on which, inference engine puts processed messages |
 
 
 h2. Transit Data Service (TDS)
 
 {background:#ddd}. |_. Location |_. Key |_. Description |
-| config service | tds.inputQueueName | Name of the queue, from which transit data service reads inbound messages |
-| config service | tds.inputQueuePort | Port number on which, transit data service connects to input queue for processing messages |
-| config service | tds.inputQueueHost | Server that hosts input queue for transit data service |
+| configuration file | tds.inputQueueName | Name of the queue, from which transit data service reads inbound messages |
+| configuration file | tds.inputQueuePort | Port number on which, transit data service connects to input queue for processing messages |
+| configuration file | tds.inputQueueHost | Server that hosts input queue for transit data service |
 | code | BUFFER_SIZE | Buffer size when reading records from STIF file |
 | code | INFERENCE_PROCESSING_THREAD_WAIT_TIMEOUT_IN_SECONDS | Time in seconds to wait for inference threads to exit |
 | code | _fileDownloadRetries | Number of retries for downloading a file from TDM |
@@ -115,36 +115,36 @@ h2. Transit Data Service (TDS)
 
 h2. SMS
 
-|| Location || Key || Default Value || Description ||
-| code | MAX_SMS_CHARACTER_COUNT | 160 | Maximum number of characters allowed in a SMS |
-| code | HTMLIZE_NEWLINES | false | Indicates whether service alert message descriptions should have html line breaks |
-| code | SESSION_RESET_WINDOW_IN_SECONDS | 60*20 | Time in seconds after which session is reset |
+{background:#ddd}. |_. Location |_. Key |_. Description |
+| code | MAX_SMS_CHARACTER_COUNT | Maximum number of characters allowed in a SMS |
+| code | HTMLIZE_NEWLINES | Indicates whether service alert message descriptions should have html line breaks |
+| code | SESSION_RESET_WINDOW_IN_SECONDS | Time in seconds after which session is reset |
 
 
 h2. API
 
-|| Location || Key || Default Value || Description ||
-| code | V1 | 1 | Version no. 1 of NYC API |
-| code | V2 | 2 | Version no. 2 of NYC API |
-| code | NO_VERSION | \-999 | Constant to indicate no version is specified for API |
-| code | DEFAULT_SEARCH_RADIUS_WITH_QUERY | 10 * 1000 | Default search radius if radius is not present in the client request |
-| code | DEFAULT_SEARCH_RADIUS_WITHOUT_QUERY | 500 | Default search radius when radius and query fields are not present in client request |
-| code | MAX_BOUNDS_RADIUS | 20000.0 | Maximum search radius when searching trips for location |
-| code | MISSING_REQUIRED_FIELD | missingRequiredField | Message given by Struts validator if a required field is missing |
-| code | INVALID_FIELD_VALUE | invalidFieldValue | Error message given by Struts validator if a field has invalid value |
-| code | RESPONSE_OK | 200 | Response code if request is executed successfully by the server |
-| code | RESPONSE_INVALID_ARGUMENT | 400 | Response code if there are validation errors when processing the request |
-| code | RESPONSE_UNAUTHORIZED | 401 | Response code if the user is not authorized to use API |
-| code | RESPONSE_RESOURCE_NOT_FOUND | 404 | Response code when resource is not found on the server |
-| code | RESPONSE_OUT_OF_SERVICE_AREA | 440 | Response code for out of service area |
-| code | RESPONSE_SERVICE_EXCEPTION | 500 | Response code if there is an internal server error when processing the request |
+{background:#ddd}. |_. Location |_. Key |_. Description |
+| code | V1 | Version no. 1 of NYC API |
+| code | V2 | Version no. 2 of NYC API |
+| code | NO_VERSION | Constant to indicate no version is specified for API |
+| code | DEFAULT_SEARCH_RADIUS_WITH_QUERY | Default search radius if radius is not present in the client request |
+| code | DEFAULT_SEARCH_RADIUS_WITHOUT_QUERY | Default search radius when radius and query fields are not present in the client request |
+| code | MAX_BOUNDS_RADIUS | Maximum search radius when searching trips for location |
+| code | MISSING_REQUIRED_FIELD | Message given by Struts validator if a required field is missing |
+| code | INVALID_FIELD_VALUE | Error message given by Struts validator if a field has invalid value |
+| code | RESPONSE_OK | Response code if request is executed successfully by the server |
+| code | RESPONSE_INVALID_ARGUMENT | Response code if there are validation errors when processing the request |
+| code | RESPONSE_UNAUTHORIZED | Response code if the user is not authorized to use the API |
+| code | RESPONSE_RESOURCE_NOT_FOUND | Response code when resource is not found on the server |
+| code | RESPONSE_OUT_OF_SERVICE_AREA | Response code for out of service area |
+| code | RESPONSE_SERVICE_EXCEPTION | Response code if there is an internal server error when processing the request |
 
 
 h2. Queue Manager
 
-|| Location || Key || Default Value || Description ||
-| code | PUBLISHER_KEY | bhs_publisher | Publisher key of bhs queue |
-| code | DEFAULT_BHS_QUEUE | bhs_queue | Default queue topic if none configured |
-| code | DEFAULT_PROTOCOL | tcp | Default queue protocol if none configured |
-| code | DEFAULT_HOST | | Default queue host if none configured |
-| code | DEFAULT_PORT | 5563 | Default queue port if none configured |
+{background:#ddd}. |_. Location |_. Key |_. Description |
+| code | PUBLISHER_KEY | Publisher key of bhs queue |
+| code | DEFAULT_BHS_QUEUE | Default queue topic if none configured |
+| code | DEFAULT_PROTOCOL | Default queue protocol if none configured |
+| code | DEFAULT_HOST | Default queue host if none configured |
+| code | DEFAULT_PORT | Default queue port if none configured |
