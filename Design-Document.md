@@ -77,6 +77,9 @@ JavaDoc for Onebusaway-NYC project can be found [here](http://developer.onebusaw
 
 #### Reporting Archive
 
+* **CcLocationReportRecord** - Model entity that stores vehicle real time data. Maps to obanyc_cclocationreport table. 
+* **ArchivedInferredLocationRecord** - Model entity that stores vehicle inference data. Maps to obanyc_inferredlocation table.
+ 
 #### Transit Data Manager
 
 #### Queue Manager
