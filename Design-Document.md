@@ -96,6 +96,13 @@ JavaDoc for Onebusaway-NYC project can be found [here](http://developer.onebusaw
 #### Inference Engine
 
 #### Admin
+* **BarcodeService** - Gets QR Code images from the remote server. Used by QR Code generation utility.
+* **BundleRequestService** - Provides methods related to bundle building such as validating a bundle, building a bundle etc. Makes request to a remote web resource to validate and build a bundle. Used by bundle building utility.
+* **EmailService** - Sends email to configured email address after bundle building process is complete. Used by bundle building utility.
+* **ParametersService** - Saves configuration parameters on TDM server. Retrieves configuration parameters to display on Configuration Parameters application. Used by Configuration Parameters utility.
+* **BarcodeService** - Gets QR Code images from the remote server. Used by QR Code generation utility.
+* **UserManagementService** - Performs read, write and update operations on users of the system. Used by User Management utility.
+* **VehicleStatusService** - Builds vehicle status data by retrieving vehicle pullout data from TDM and last known location data from archiver. Used Vehicle Status Display utility.
 
 ### Configurable Values
 
