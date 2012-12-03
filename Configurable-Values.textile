@@ -4,9 +4,9 @@ This page outlines various configuration points, their location and a brief desc
 
 h2. Admin
 
-|_. Location |_. Key |_. Description |
+{background:#ddd}.|_. Location |_. Key |_. Description |
 | config service | admin.senderEmailAddress | Send email address of bundle build results |
-| config service | admin.instanceId | | AWS instanceId of m1.xlarge admin server |
+| config service | admin.instanceId | AWS instanceId of m1.xlarge admin server |
 | application context | admin.chefRole | Chef role identifier for admin module |
 | application context | bucketName | Amazon S3 bucket name for bundle building files |
 | application context | gtfsPath | GTFS files location under S3 bucket |
