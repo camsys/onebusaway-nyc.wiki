@@ -77,7 +77,7 @@ JavaDoc for Onebusaway-NYC project can be found [here](http://developer.onebusaw
 
 ### Configurable Values
 
-Onebusaway-NYC system provides is configurable using various configuration points. These configuration points exist in external configuration files, application contexts as well as in Java code. This [page](https://github.com/camsys/onebusaway-nyc/wiki/Configurable Values) provides a list of configuration values along with a brief description about them.
+Onebusaway-NYC system provides various configuration points that can be set with custom values. These configuration points exist in external configuration files, application contexts as well as Java code. This [page](https://github.com/camsys/onebusaway-nyc/wiki/Configurable Values) provides a list of configuration values along with a brief description about them.
 
 
 ## Database
