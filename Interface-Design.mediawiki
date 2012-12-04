@@ -13,7 +13,7 @@ The Inbound interfaces refer to inputs into the system. These include:
 # [[Real-time Bus Data|TCIP Bus Message]]; Transit Communication Interface Profiles (TCIP), used to describe the real-time bus messages input into the system and placed on the real-time queue. 
 # [[Inferred Bus Data|Inference Data]]; a JSON serialization of the java objects describing the inference engine results, as placed on the inference queue.
 
-The Output interfaces refer to RESTful-like services that allow data retrieval from the system, including both real-time and historical perspectives:
+The Outbound interfaces refer to RESTful-like services that allow data retrieval from the system, including both real-time and historical perspectives:
 # App Services
 ## [[SIRI-API#SM|SIRI SM]] (RESTful service returns JSON or XML)
 ## [[SIRI-API#VM|SIRI VM]] (RESTful service returns JSON or XML)
@@ -29,6 +29,7 @@ The Output interfaces refer to RESTful-like services that allow data retrieval f
 ## [[Logging-API|Logging API]] (RESTful service returns JSON)
 ## [[API-Key-API|API Key API]] (RESTful service returns JSON)
 ## [[Bundle-API|Bundle API]] (RESTful service returns JSON)
+# [[tripsForRun|Trips-For-Run API]]
 # [[Historical-API|Historical API]] (RESTful service returns JSON)
 
 
