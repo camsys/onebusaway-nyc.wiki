@@ -105,7 +105,9 @@ Transit Data Manager component consists for four modules
 
 First two modules are explained in brief detail.
 ##### onebusaway-nyc-tdm-webapp
-This module contains classes that serve requests made to TDM web application. It offers web services for providing transit data such as vehicle pullout information, bundle data, crew assignments etc. Inference engine uses data provided by this module to come up with vehicle inference information. The key classes/services are described below
+This module contains classes that serve requests made to TDM web application. It offers web services for providing transit data such as vehicle pullout information, bundle data, crew assignments etc. Inference engine uses data provided by this module to come up with vehicle inference information. 
+
+The key classes/services are described below.
 
 * *CrewResource* - Web service resource that provides crew assignment data. The data is returned as JSON. 
 * *DepotResource* - Web service resource that provides list of depots and vehicle assignments for a depot. The data is returned as JSON.
@@ -127,6 +129,19 @@ This module contains classes that serve requests made to TDM web application. It
 * *SpearDataPersistenceService* - Persists depot data retrieved by SPEAR web service. This service is used by a cron job to persist this data every day.
 * *UTSDataPersistenceService* - Persists UTS data such as vehicle pullout data and crew assignment data uploaded by transit agency. This service is used by a cron job to persist this data every day.
 * *ServiceAlertsResource* - Web service resource that lists service alerts of the system.
+
+##### onebusaway-nyc-tdm-adapters
+This module contains services required by TDM web application to return data in the required format. It mostly contains classes that perform data conversion. The data is uploaded as Comma Seperated Value (CSV) files by the transit agency which is converted into TCIP format. The data in TCIP format is then converted into the required output format. It also contains utility classes used by TDM web application.
+
+The key classes/services are described below.
+
+* *CrewAssignsInputConverter* - Parses crew assignment CSV input files uploaded by the transit agency into  custom objects that can be used for TCIP conversion.
+* *BusDepotAssignsInputConverter* - Parses depot assignment XML input files uploaded by the transit agency into custom objects that can be used for TCIP conversion.
+* *VehicleAssignsInputConverter* - Parses vehicle pullout CSV input files uploaded by the transit agency into  custom objects that can be used for TCIP conversion.
+* *MtaDepotMapToTcipAssignmentConverter* - Converts depot data provided by transit agency to TCIP format. The TCIP classes are generated in onebusaway-nyc-tcip-api module.
+* *MtaUtsToTcipAssignmentConverter* - Converts UTS crew data provided by transit agency to TCIP format. The TCIP classes are generated in onebusaway-nyc-tcip-api module.
+* *MtaUtsToTcipVehicleAssignmentConverter* - Converts UTS vehicle pullout data provided by transit agency to TCIP format. The TCIP classes are generated in onebusaway-nyc-tcip-api module.
+
 
 #### Queue Infrastructure
 Four modules make up the core queue infrastructure for the Bus CIS Server, each providing a utility on top of ZeroMQ's Java bindings found [here](https://github.com/zeromq/jzmq)
