@@ -74,6 +74,7 @@ h2. Reporting Archiver
 h2. Front End
 
 {background:#ddd}. |_. Location |_. Key |_. Description |
+| configuration file??? | front-end.version | Used for JS and CSS cache breaking |
 | configuration file | display.hideTimeout | Number of seconds after which a bus is hidden from users because of not sending messages |
 | configuration file | display.previousTripFilterDistance | The distance beyond which a bus will be filtered out of SIRI SM calls, when on the previous trip, that the monitored call is on |
 | configuration file | display.googleAnalyticsSiteId | The google analytics site ID used for tracking visits to all interfaces |
