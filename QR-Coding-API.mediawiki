@@ -32,4 +32,4 @@ The batch generation service allows the same optional parameters as for the sing
 '''NOTE''': If the same stop id is listed more than once, just one instance will be returned.
 
 ===Response===
-Returns a file of (filetype) from the url or a zipfile of multiple files of (filetype)
+Returns a file of (filetype) from the url or a zipfile of multiple files of (filetype).  There is additionally a file Additionally, a data file designed for the HASTUS software is included in the output.  This file allows HASTUS to import the QR codes.
