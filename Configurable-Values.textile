@@ -77,6 +77,7 @@ h2. Front End
 | configuration file | display.hideTimeout | Number of seconds after which a bus is hidden from users because of not sending messages |
 | configuration file | display.previousTripFilterDistance | The distance beyond which a bus will be filtered out of SIRI SM calls, when on the previous trip, that the monitored call is on |
 | configuration file | display.googleAnalyticsSiteId | The google analytics site ID used for tracking visits to all interfaces |
+| configuration file | display.googleAdsClientId | The google ads site ID used for ads on the we page |
 | configuration file | display.googleMapsClientId | The google maps site ID used when using the google maps enterprise geocoder and styled maps |
 | configuration file | display.staleTimeout | Number of seconds after which data is considered "stale" because the bus is not sending messages |
 | configuration file | display.googleMapsSecretKey | The google maps secret key used when using the google maps enterprise geocoder and styled maps |
