@@ -159,57 +159,6 @@ Permissible SIRI values are: &#123;&#123;unknown, altered, cancelled, delayed, d
 -If multiple types need to be supplied, the &#123;&#123;Consequence&#125;&#125; element should be repeated. || String, one of the permissible values || Optional 
 |}
 
-== ATIS Status Type Mappings ==
-This is the mapping of ATI Status Type codes to SIRI-SX Condition elements.
-
-{| class="wikitable" style="text-align:left;"
-|+
-! ATIS Type 
-! ATIS StatusType 
-! SIRI-SX condition 
-|-
-| R (Routes)  || D (Detour) || diverted 
-|-
-| R (Routes)  || S (Route Status)  || altered 
-|-
-| R (Routes)  || L (Loss of service)  || noService 
-|-
-| R (Routes)  || A (Announcement)  || altered 
-|-
-| R (Routes)  || <blank> (any of above)  || unknown 
-|-
-| S (Stops)  || V (Detour) || diverted 
-|-
-| S (Stops)  || E (Route status) || altered  
-|-
-| S (Stops)  || W (Change in service) || altered  
-|-
-| S (Stops)  || Y (Announcement) || altered  
-|-
-| S (Stops)  || Z (Elevator/Escalator) || altered  
-|-
-| S (Stops)  || <blank> (any of above) || unknown 
-|}
-
-== TIS Tool Status Type mappings ==
-{| class="wikitable" style="text-align:left;"
-|+
-! TIS Status Type 
-! SIRI-SX condition 
-|-
-| Good Service || normalService 
-|-
-| Delay || delayed 
-|-
-| Planned Work || altered 
-|-
-| Service Change || altered 
-|-
-| Suspended || noService 
-|-
-| Emergency || altered 
-|}
-
 == Additional Elements Available ==
 
 The following SIRI-SX elements will be parsed by OneBusAway if in the input, so if the ATIS system can make them available, they can be used (not included above because it does not appear the ATIS system supports them). &nbsp;If any of these are to be used, we can provide new sample XML that details how they are delivered.
