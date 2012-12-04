@@ -98,7 +98,7 @@ Below are some of the key classes of the onebusaway-nyc-report-archive module:
 
 #### Transit Data Manager
 Transit Data Manager component consists for four modules 
-* onebusaway-nyc-tdm-webapp - Web application providing transit data such as vehicle schedules, crew assignments, depot assignments etc.
+* onebusaway-nyc-tdm-webapp - Web application serving as a single point for system configuration, transit bundle deployment etc.
 * onebusaway-nyc-tdm-adapters - Contains utility and other classes used by TDM web application.
 * onebusaway-nyc-tdm-tcip - 
 * onebusaway-nyc-tdm-util - 
@@ -121,6 +121,12 @@ This module contains classes that serve requests made to TDM web application. It
 * *DepotDataProviderService* - Service used by DepotResource to return depot data. It reads and parses data from the input files uploaded by transit agency.
 * *VehiclePullInOutDataProviderService* - Service used by VehiclePipoResource to return vehicle pullout data. It reads and parses data from the input files uploaded by transit agency.
 * *VehiclePullInOutService* - Provides a list of active vehicle pullouts to VehiclePipoResource.
+* *GoogleChartBarcodeGenerator* - Generates QR Codes using the Google Charts Infographics service.
+* *BundleDeployer* - Deploys bundles to TDM. Relies on the convention that that s3://{bucketName}/activebundles/{environment} contain bundle.tar.gz.
+* *SystemLogResource* - Web service resource to provide logging messages to other components of the system. It writes the log messages to obanyc_systemlog table.
+* *SpearDataPersistenceService* - Persists depot data retrieved by SPEAR web service. This service is used by a cron job to persist this data every day.
+* *UTSDataPersistenceService* - Persists UTS data such as vehicle pullout data and crew assignment data uploaded by transit agency. This service is used by a cron job to persist this data every day.
+* *ServiceAlertsResource* - Web service resource that lists service alerts of the system.
 
 #### Queue Infrastructure
 Four modules make up the core queue infrastructure for the Bus CIS Server, each providing a utility on top of ZeroMQ's Java bindings found [here](https://github.com/zeromq/jzmq)
