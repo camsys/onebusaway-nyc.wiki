@@ -36,7 +36,7 @@ Service Alert Data is queried for on a scheduled interval via a webservice call.
                         <!-- Flag indicating whether the work is planned or not.  true or false. -->
                         <Planned>true</Planned>
     
-                        <!-- For items coming from the MTA GMS (i.e. not ATIS), the textual reason. -->
+                        <!-- For items coming from the MTA GMS, the textual reason. -->
                         <ReasonName>Service Change</ReasonName>
     
                         <!-- Required by SIRI spec, hardcode for now. -->
@@ -131,7 +131,7 @@ Service Alert Data is queried for on a scheduled interval via a webservice call.
 |-
 | &#123;&#123;Status&#125;&#125; || Indication of the success of the data generation process.&nbsp; &#123;&#123;true&#125;&#125; means success, &#123;&#123;false&#125;&#125; means failure. || String || Required  
 |-
-| &#123;&#123;CreationTime&#125;&#125; || Original creation time of the alert (e.g. in ATIS or TIS Tool), if available. || String, full ISO-8601 format  || Optional 
+| &#123;&#123;CreationTime&#125;&#125; || Original creation time of the alert, if available. || String, full ISO-8601 format  || Optional 
 |-
 | &#123;&#123;SituationNumber&#125;&#125; || Unique ID for a service alert. &nbsp;OneBusAway will use this to determine whether a service alert is new, updated, or should be deleted (e.g. when no longer delivered). || <agency>_<id>, e.g. "MTA NYCT_567" || Required 
 |-
@@ -139,9 +139,9 @@ Service Alert Data is queried for on a scheduled interval via a webservice call.
 |-
 | &#123;&#123;PublicationWindow.EndTime&#125;&#125; || End time for the service alert. &nbsp;Full ISO-8601-formatted string. &nbsp;Note in the second &#123;&#123;PtSituationElement&#125;&#125; above, there is no &#123;&#123;PublicationWindow.EndTime&#125;&#125;, meaning the service alert is open-ended. &nbsp;A service alert can be open-ended at either end (e.g. not start or no end) or at both ends (e.g. has no defined start or end). &nbsp;Note if the there is neither &#123;&#123;StartTime&#125;&#125; nor &#123;&#123;EndTime&#125;&#125;, &#123;&#123;PublicationWindow&#125;&#125; should be omitted as well. || See XML sample above. || Optional 
 |-
-| &#123;&#123;Summary&#125;&#125; || Summary of service alert. &nbsp;Should come from ATIS &#123;&#123;Title&#125;&#125; element. || String || Optional 
+| &#123;&#123;Summary&#125;&#125; || Summary of service alert. &#123;&#123;Title&#125;&#125; element. || String || Optional 
 |-
-| &#123;&#123;Description&#125;&#125; || Full description of service alert. &nbsp;Should come from ATIS &#123;&#123;Texts&#125;&#125;/&#123;&#123;Text&#125;&#125; element (for ATIS data).&nbsp; Text only, strip of all HTML. || String || Optional 
+| &#123;&#123;Description&#125;&#125; || Full description of service alert. &nbsp;Text only, strip of all HTML. || String || Optional 
 |-
 | &#123;&#123;Planned&#125;&#125; || &#123;&#123;true&#125;&#125;=planned service alert, &#123;&#123;false&#125;&#125;=unplanned || String || Optional 
 |-
@@ -154,14 +154,13 @@ Prefix with "MTA NYCT_" prefix.&nbsp; Strip "-LTD" suffix (this works for Staten
 |-
 | &#123;&#123;Direction,DirectionRef&#125;&#125; || Direction associated with the alert/situation.&nbsp; Should be one of: 0,1.&nbsp; S and W map to 1, N and E map to 0.&nbsp; When there is no value, treat this as being associated with both directions.  || String, one of 0 or 1  || Optional  
 |-
-| &#123;&#123;Condition&#125;&#125; || Type of service alert. &nbsp;Should be derived from the ATIS &#123;&#123;StatusType&#125;&#125; element or TIS tool status types--see tables below. 
-Permissible SIRI values are: &#123;&#123;unknown, altered, cancelled, delayed, diverted, noService, disrupted, additionalService, specialService, onTime, normalService, intermittentService, shortFormedService, fullLengthService, extendedService, splittingTrain, replacementTransport, arrivesEarly, shuttleService, replacementService, undefinedServiceInformation&#125;&#125;. 
+| &#123;&#123;Condition&#125;&#125; || Type of service alert. Permissible SIRI values are: &#123;&#123;unknown, altered, cancelled, delayed, diverted, noService, disrupted, additionalService, specialService, onTime, normalService, intermittentService, shortFormedService, fullLengthService, extendedService, splittingTrain, replacementTransport, arrivesEarly, shuttleService, replacementService, undefinedServiceInformation&#125;&#125;. 
 -If multiple types need to be supplied, the &#123;&#123;Consequence&#125;&#125; element should be repeated. || String, one of the permissible values || Optional 
 |}
 
 == Additional Elements Available ==
 
-The following SIRI-SX elements will be parsed by OneBusAway if in the input, so if the ATIS system can make them available, they can be used (not included above because it does not appear the ATIS system supports them). &nbsp;If any of these are to be used, we can provide new sample XML that details how they are delivered.
+The following SIRI-SX elements will be parsed by OneBusAway if in the input, so if they can be made available, they can be used (not included above because they are not currently available). &nbsp;If any of these are to be used, we can provide new sample XML that details how they are delivered.
 
 {| class="wikitable" style="text-align:left;"
 |+
