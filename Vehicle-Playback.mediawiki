@@ -1,5 +1,7 @@
 Given csv-formatted output from an inference engine, the Vehicle Playback simulator will rerun the data and display the output.  This is useful in cases where the system parameters are adjusted to improve behavior- a bus which was inferred poorly with the previous parameters can be tested with the new parameters to see if it will behave better.
 
+*NOTE*: Because the data actually gets run through the inference engine selected, the data will be compared to the currently deployed bundle.  If a different bundle was deployed when the data was collected, there is unlikely to be any formal inference (because schedules have changed).
+
 {|
 !Input !! Purpose
 |-
@@ -8,9 +10,9 @@ Given csv-formatted output from an inference engine, the Vehicle Playback simula
 | Run in real-time || *If unchecked (default), the simulator will run trace records as quickly as possible.  
 *If checked, they will be run in real time.
 |-
-| Pause on start || Add a delay before beginning the trace(?)
+| Pause on start || Allows user to load the trace and then step instantly to a record other than the first one.
 |-
-| Shift start time to now || (?)
+| Shift start time to now || changes the dates in the trace to the current time, so you can run the trace against a bundle other than the one it was originally created for, or see the service on the map without changing any of the timestamps to reflect the traces actual dates.
 |-
 | Minimum record interval || Records coming less than N seconds after the previous record will be pruned.
 |-
