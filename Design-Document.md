@@ -125,6 +125,17 @@ This module provides a proxy that takes the body of an HTTP POST and converts it
 * *BHSListenerServlet - the proxy itself, implemented as a Java Servlet
 
 #### Inference Engine
+The inference engine is comprised of several modules:
+* onebusaway-nyc-vehicle-tracking-webapp - provides the configuration, controllers, and views to deploy to a JEE web container as a Web Archive File (WAR).
+* onebusaway-nyc-vehicle-tracking - the core inference engine, containing
+** queue listening logic
+** inference record modles
+** inference logic and services
+** simulation services for playback
+** queue output logic
+* onebusaway-nyc-transit-data-federation - aka the Transit Data Service (TDS) is embedded in the inference engine for faster querying of bundle data
+
+Each bullet will be explained in brief detail:
 
 #### Admin
 * **BarcodeService** - Gets QR Code images from the remote server. Used by QR Code generation utility.
