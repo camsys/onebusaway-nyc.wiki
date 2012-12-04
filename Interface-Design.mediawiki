@@ -8,18 +8,17 @@ The Inbound interfaces refer to inputs into the system. These include:
 # [[Crew-Assignment-Data|Crew Assignment Data]]; mapping operator to run
 # [[Depot-Data|Depot Data]]; mapping bus to depot
 # [[DSC-Data|Destination Sign Code Data]]; mapping headsign to code and route number
-# [[Pullouts-Data|Pullouts Data]]; linking operators to buses
+# [[Pullouts-Data|Pullouts Data]]; Linking buses to runs, blocks, and operators
 # [[Service Alert Data|Service Alert Data]]; Service Interface for Real-time Data (SIRI) is currently used to describe service alerts (interruptions to service both scheduled and instantaneous)
 # [[Real-time Bus Data|TCIP Bus Message]]; Transit Communication Interface Profiles (TCIP), used to describe the real-time bus messages input into the system and placed on the real-time queue. 
 # [[Inferred Bus Data|Inference Data]]; a JSON serialization of the java objects describing the inference engine results, as placed on the inference queue.
 
 The Output interfaces refer to RESTful-like services that allow data retrieval from the system, including both real-time and historical perspectives:
-# [[Operational-API|Operational API]] (RESTful service returns JSON)
-# [[Historical-API|Historical API]] (RESTful service returns JSON)
 # App Services
 ## [[SIRI-API#SM|SIRI SM]] (RESTful service returns JSON or XML)
 ## [[SIRI-API#VM|SIRI VM]] (RESTful service returns JSON or XML)
 ## SMS Interface (HTTP backing SMS messages returned directly to users)
+# [[Operational-API|Operational API]] (RESTful service returns JSON)
 # TDM services:  [TDM Services |https://wiki.camsys.com/display/obanyc/TDM+Services]
 ## [[Crew-Assignment-API|Crew Assignment API]] (RESTful service returns JSON)
 ## [[DSC-API|DSC API]] (RESTful service returns JSON)
@@ -30,11 +29,11 @@ The Output interfaces refer to RESTful-like services that allow data retrieval f
 ## [[Logging-API|Logging API]] (RESTful service returns JSON)
 ## [[API-Key-API|API Key API]] (RESTful service returns JSON)
 ## [[Bundle-API|Bundle API]] (RESTful service returns JSON)
-
+# [[Historical-API|Historical API]] (RESTful service returns JSON)
 
 
 ==Inference Engine Debugging Services==
-These are less a formal API and more UI pages that facilitate status and debugging informai
+These are less a formal API and more UI pages that facilitate status and debugging information
 ## Vehicle Tracking Webapp portal (HTML page which offers additional services)
 ### [[Current-Vehicle-Particles|Current Vehicle Particles/Status]] (HTML page showing the most likely particle for each bus.&nbsp; Can additionally access all particles for a vehicle from this page)
 ### [[Bundle-Status|Bundle Status]] (HTML page showing the currently deployed bundle on the IE.&nbsp; Can additionally change to any IE stored on the TDM)
