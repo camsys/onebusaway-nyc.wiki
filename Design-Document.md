@@ -76,7 +76,14 @@ JavaDoc for Onebusaway-NYC project can be found [here](http://developer.onebusaw
 #### Front end CIS
 
 #### Reporting Archive
+The reporting and archive component exists in a single module onebusaway-nyc-report-archive.  It contains classes for:
+* listening to the real-time and inference queues
+* archiving real-time and inference data
+* exposing the operational API
+* exposing the historical API
+* monitoring the emergency bus flag status and making notification on a change in status
 
+Below are some of the key classes of the onebusaway-nyc-report-archive module:
 * **CcLocationReportRecord** - Model entity that stores vehicle real time data. Maps to obanyc_cclocationreport table. 
 * **ArchivedInferredLocationRecord** - Model entity that stores vehicle inference data. Maps to obanyc_inferredlocation table.
 * **CcAndInferredLocationRecord** - Model entity that stores vehicle's last known location. It is a combination of real time and inferred data. Maps to obanyc_last_known_vehicle table.
