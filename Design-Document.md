@@ -131,7 +131,6 @@ The inference engine is comprised of several modules:
 Below are some of the core classes of the onebusaway-nyc-vehilce-tracking module:
 
 #### Admin
-
 The admin component exists in a single module onebusaway-nyc-admin-webapp.  It contains classes and services for various admin utilities such as User Management, Vehicle Status Monitoring, Bundle Building etc.
 
 Below are some of the key classes of the onebusaway-nyc-admin-webapp module:
@@ -157,7 +156,6 @@ Below are some of the key classes of the onebusaway-nyc-admin-webapp module:
 
 
 ### Configurable Values
-
 Onebusaway-NYC system provides various configuration points that can be set with custom values. These configuration points exist in external configuration files, application contexts as well as Java code. This [page](https://github.com/camsys/onebusaway-nyc/wiki/Configurable Values) provides a list of configuration values along with a brief description about them.
 
 
