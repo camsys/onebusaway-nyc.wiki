@@ -114,6 +114,13 @@ This module contains classes that serve requests made to TDM web application. It
 * *VehiclePipoResource* - Web service resource that provides vehicle pull out data. The data is returned as JSON.
 * *QrCodeGeneratorResource* - Web service resource to generate QR code for a given stop or a list of stops. 
 * *BundleServiceResource* - Web service resource that provides bundle data such as list of bundles that can be potentially deployed, bundle files for a particular bundle etc.
+* *ConfigResource* - Web service resource to persist and retrieve configuration values on TDM. The configuration values are stored in a XML file on TDM.  
+* *DeployResource* - Web service resource to deploy configuration files staged in S3 to appropriate places on the TDM server
+* *KeysResource* - Web service resource for API key operations such as create, update and delete API keys in the system
+* *CrewAssignmentDataProviderService* - Service used by CrewResource to return crew data. It reads and parses data from the input files uploaded by transit agency.
+* *DepotDataProviderService* - Service used by DepotResource to return depot data. It reads and parses data from the input files uploaded by transit agency.
+* *VehiclePullInOutDataProviderService* - Service used by VehiclePipoResource to return vehicle pullout data. It reads and parses data from the input files uploaded by transit agency.
+* *VehiclePullInOutService* - Provides a list of active vehicle pullouts to VehiclePipoResource.
 
 #### Queue Infrastructure
 Four modules make up the core queue infrastructure for the Bus CIS Server, each providing a utility on top of ZeroMQ's Java bindings found [here](https://github.com/zeromq/jzmq)
