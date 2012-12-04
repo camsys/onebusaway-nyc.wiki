@@ -97,6 +97,23 @@ Below are some of the key classes of the onebusaway-nyc-report-archive module:
 * *LastKnownLocationResource* - Web service resource for operational API. Provides methods that serve requests for fetching vehicle last known location records.
 
 #### Transit Data Manager
+Transit Data Manager component consists for four modules 
+* onebusaway-nyc-tdm-webapp - Web application providing transit data such as vehicle schedules, crew assignments, depot assignments etc.
+* onebusaway-nyc-tdm-adapters - Contains utility and other classes used by TDM web application.
+* onebusaway-nyc-tdm-tcip - 
+* onebusaway-nyc-tdm-util - 
+
+Each module will be explained in brief detail.
+##### onebusaway-nyc-tdm-webapp
+This module contains classes that serve requests made to TDM web application. It offers web services for providing transit data such as vehicle pullout information, bundle data, crew assignments etc. Inference engine uses data provided by this module to come up with vehicle inference information. The key classes/services are described below
+
+* *CrewResource* - Web service resource that provides crew assignment data. The data is returned as JSON. 
+* *DepotResource* - Web service resource that provides list of depots and vehicle assignments for a depot. The data is returned as JSON.
+* *DscResource* - Web service resource that provides destination sign code data. The data is returned as JSON.
+* *RouteResource* - Web service resource for querying routes, specifically route to destination sign code. The data is returned as JSON.
+* *VehiclePipoResource* - Web service resource that provides vehicle pull out data. The data is returned as JSON.
+* *QrCodeGeneratorResource* - Web service resource to generate QR code for a given stop or a list of stops. 
+* *BundleServiceResource* - Web service resource that provides bundle data such as list of bundles that can be potentially deployed, bundle files for a particular bundle etc.
 
 #### Queue Infrastructure
 Four modules make up the core queue infrastructure for the Bus CIS Server, each providing a utility on top of ZeroMQ's Java bindings found [here](https://github.com/zeromq/jzmq)
