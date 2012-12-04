@@ -100,10 +100,10 @@ Below are some of the key classes of the onebusaway-nyc-report-archive module:
 Transit Data Manager component consists for four modules 
 * onebusaway-nyc-tdm-webapp - Web application serving as a single point for system configuration, transit bundle deployment etc.
 * onebusaway-nyc-tdm-adapters - Contains utility and other classes used by TDM web application.
-* onebusaway-nyc-tdm-tcip - 
-* onebusaway-nyc-tdm-util - 
+* onebusaway-nyc-tdm-tcip - Contains JAXB models created from TCIP XML standard.
+* onebusaway-nyc-tdm-util - A debug utility to help out with service alerts testing.
 
-Each module will be explained in brief detail.
+First two modules are explained in brief detail.
 ##### onebusaway-nyc-tdm-webapp
 This module contains classes that serve requests made to TDM web application. It offers web services for providing transit data such as vehicle pullout information, bundle data, crew assignments etc. Inference engine uses data provided by this module to come up with vehicle inference information. The key classes/services are described below
 
