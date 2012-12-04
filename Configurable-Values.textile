@@ -112,7 +112,6 @@ h2. Transit Data Service (TDS)
 | code | TERMINAL_DATA | Constant for refreshing terminal data when changing bundle on TDM |
 | code | RUN_DATA | Constant for refreshing dsc data when changing bundle on TDM |
 
-
 h2. SMS
 
 {background:#ddd}. |_. Location |_. Key |_. Description |
