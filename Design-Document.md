@@ -91,7 +91,27 @@ JavaDoc for Onebusaway-NYC project can be found [here](http://developer.onebusaw
 
 #### Transit Data Manager
 
-#### Queue Manager
+#### Queue Infrastructure
+Four modules make up the core queue infrastructure for the Bus CIS Server, each providing a utility on top of ZeroMQ's Java bindings found [here](https://github.com/zeromq/jzmq)
+* onebusaway-nyc-queue-subscriber - classes that aid in publishing and subscribing to the queue
+* onebusaway-nyc-queue-realtime - model classes shared by other modules
+* onebusaway-nyc-queue-broker - simple queue broker
+* onebusaway-nyc-queue-http-proxy - converts HTTP POSTs to queue messages
+
+Each module will be explained in brief detail.
+##### onebusaway-nyc-queue-subscriber
+The module presents some classes that make working with a publisher-subscriber queue easier, they are core classes to the http-proxy and other components that publish and subscribe to as the vehicle-tracking-webapp
+
+##### onebusaway-nyc-queue-realtime
+This module exists to solve a circular dependency betwee the queue-http-proxy and the queue-subscriber.  Its only class is the RealtimeEnvelope class, which is the JSON envelope the real-time TCIP-JSON bus data is placed inside.
+* *RealtimeEnvelope* - A wrapper around the CcLocationReport TCIP-JSON real-time message.  This wrapper provides storage for:
+** a synthetic Id (UUID) that allows this message to be tracked throughout the system
+** a timestamp (timeReceived) as to when the realtime message was received and hence when this wrapper was created
+** the realtime message itself (ccLocationReport)
+
+##### onebusaway-nyc-queue-http-proxy
+This module provides a proxy that takes the body of an HTTP POST and converts it to a queue message.  It assumes the message payload is JSON, which it alters slightly to wrap with a synthetic id and a timestamp.
+* *BHSListenerServlet - the proxy itself, implemented as a Java Servlet
 
 #### Inference Engine
 
