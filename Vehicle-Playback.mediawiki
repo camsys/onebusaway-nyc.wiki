@@ -12,7 +12,7 @@ Given csv-formatted output from an inference engine, the Vehicle Playback simula
 |-
 | Pause on start || Allows user to load the trace and then step instantly to a record other than the first one.
 |-
-| Shift start time to now || changes the dates in the trace to the current time, so you can run the trace against a bundle other than the one it was originally created for, or see the service on the map without changing any of the timestamps to reflect the traces actual dates.
+| Shift start time to now || Changes the dates in the trace to the current time, so you can run the trace against a bundle other than the one it was originally created for, or see the service on the map without changing any of the timestamps to reflect the traces actual dates.
 |-
 | Minimum record interval || Records coming less than N seconds after the previous record will be pruned.
 |-
