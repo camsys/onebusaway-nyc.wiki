@@ -3,7 +3,7 @@
 This interface returns the list of trips assigned to a particular run.
 
 ===Call===
-(inference engine component)/onebusaway-nyc-vehicle-tracking-webapp/vehicle-location-simulation!tripsForRun.do
+<code>(inference engine component)/onebusaway-nyc-vehicle-tracking-webapp/vehicle-location-simulation!tripsForRun.do</code>
 
 ===Input===
 Unknown/archive?
