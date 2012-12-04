@@ -109,6 +109,10 @@ This module exists to solve a circular dependency betwee the queue-http-proxy an
 ** a timestamp (timeReceived) as to when the realtime message was received and hence when this wrapper was created
 ** the realtime message itself (ccLocationReport)
 
+##### onebusaway-nyc-queue-broker
+This module provides an enterprise queue broker, that acts as a data sink (subscriber) for multiple publishers, and a data pump (publisher) for multiple subscribers.  It solves the problem of having N publishers know about M subscribers.
+* *SimpleBroker* - A thin wrapper around ZeroMQ's Forwarder (Broker) appliance.  The wrapper provides for parameters to configure this per environment, with sane defaults.
+
 ##### onebusaway-nyc-queue-http-proxy
 This module provides a proxy that takes the body of an HTTP POST and converts it to a queue message.  It assumes the message payload is JSON, which it alters slightly to wrap with a synthetic id and a timestamp.
 * *BHSListenerServlet - the proxy itself, implemented as a Java Servlet
