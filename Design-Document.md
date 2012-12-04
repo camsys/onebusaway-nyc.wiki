@@ -111,10 +111,8 @@ The module presents some classes that make working with a publisher-subscriber q
 
 ##### onebusaway-nyc-queue-realtime
 This module exists to solve a circular dependency betwee the queue-http-proxy and the queue-subscriber.  Its only class is the RealtimeEnvelope class, which is the JSON envelope the real-time TCIP-JSON bus data is placed inside.
-* *RealtimeEnvelope* - A wrapper around the CcLocationReport TCIP-JSON real-time message.  This wrapper provides storage for:
-** a synthetic Id (UUID) that allows this message to be tracked throughout the system
-** a timestamp (timeReceived) as to when the realtime message was received and hence when this wrapper was created
-** the realtime message itself (ccLocationReport)
+* *RealtimeEnvelope* - A wrapper around the CcLocationReport TCIP-JSON real-time message.  This wrapper provides storage for (1) a synthetic Id (UUID) that allows this message to be tracked throughout the system
+,(2) a timestamp (timeReceived) as to when the realtime message was received and hence when this wrapper was created, and (3) the realtime message itself (ccLocationReport)
 
 ##### onebusaway-nyc-queue-broker
 This module provides an enterprise queue broker, that acts as a data sink (subscriber) for multiple publishers, and a data pump (publisher) for multiple subscribers.  It solves the problem of having N publishers know about M subscribers.
@@ -127,15 +125,10 @@ This module provides a proxy that takes the body of an HTTP POST and converts it
 #### Inference Engine
 The inference engine is comprised of several modules:
 * onebusaway-nyc-vehicle-tracking-webapp - provides the configuration, controllers, and views to deploy to a JEE web container as a Web Archive File (WAR).
-* onebusaway-nyc-vehicle-tracking - the core inference engine, containing
-** queue listening logic
-** inference record modles
-** inference logic and services
-** simulation services for playback
-** queue output logic
+* onebusaway-nyc-vehicle-tracking - the core inference engine, containing queue listening logic, inference record modules, inference logic and services, simulation services for playback, and queue output logic.
 * onebusaway-nyc-transit-data-federation - aka the Transit Data Service (TDS) is embedded in the inference engine for faster querying of bundle data
 
-Each bullet will be explained in brief detail:
+Below are some of the core classes of the onebusaway-nyc-vehilce-tracking module:
 
 #### Admin
 * **BarcodeService** - Gets QR Code images from the remote server. Used by QR Code generation utility.
