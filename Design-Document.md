@@ -84,17 +84,17 @@ The reporting and archive component exists in a single module onebusaway-nyc-rep
 * monitoring the emergency bus flag status and making notification on a change in status
 
 Below are some of the key classes of the onebusaway-nyc-report-archive module:
-* **CcLocationReportRecord** - Model entity that stores vehicle real time data. Maps to obanyc_cclocationreport table. 
-* **ArchivedInferredLocationRecord** - Model entity that stores vehicle inference data. Maps to obanyc_inferredlocation table.
-* **CcAndInferredLocationRecord** - Model entity that stores vehicle's last known location. It is a combination of real time and inferred data. Maps to obanyc_last_known_vehicle table.
-* **ArchivingInputQueueListenerTask** - Queue listener that picks up real time data from the queue and processes it.
-* **ArchivingInferenceQueueListenerTask** - Queue listener that picks up inference data from the queue and processes it.
-* **HistoricalRecordsDao** - Retrieves historical records from the database. This service is used by historical operational API to fetch historical records.
-* **NycQueuedInferredLocationDao** - Saves inference records and retrieves vehicle last known location records. This service is used by Operational API to report vehicle last known location.
-* **EmergencyStatusNotificationService** - Processes incoming bus records from the real time queue and sends notification to amazon sns service if a bus is reporting emergency.
-* **ArchiveBundleManagementServiceImpl** - Archive specific version of BundleManagementService; needs to be timezone aware.  
-* **HistoricalRecordsResource** - Web service resource for historical operational API. Provides methods that serve requests for fetching historical records.
-* **LastKnownLocationResource** - Web service resource for operational API. Provides methods that serve requests for fetching vehicle last known location records.
+* *CcLocationReportRecord* - Model entity that stores vehicle real time data. Maps to obanyc_cclocationreport table. 
+* *ArchivedInferredLocationRecord* - Model entity that stores vehicle inference data. Maps to obanyc_inferredlocation table.
+* *CcAndInferredLocationRecord* - Model entity that stores vehicle's last known location. It is a combination of real time and inferred data. Maps to obanyc_last_known_vehicle table.
+* *ArchivingInputQueueListenerTask* - Queue listener that picks up real time data from the queue and processes it.
+* *ArchivingInferenceQueueListenerTask* - Queue listener that picks up inference data from the queue and processes it.
+* *HistoricalRecordsDao* - Retrieves historical records from the database. This service is used by historical operational API to fetch historical records.
+* *NycQueuedInferredLocationDao* - Saves inference records and retrieves vehicle last known location records. This service is used by Operational API to report vehicle last known location.
+* *EmergencyStatusNotificationService* - Processes incoming bus records from the real time queue and sends notification to amazon sns service if a bus is reporting emergency.
+* *ArchiveBundleManagementServiceImpl* - Archive specific version of BundleManagementService; needs to be timezone aware.  
+* *HistoricalRecordsResource* - Web service resource for historical operational API. Provides methods that serve requests for fetching historical records.
+* *LastKnownLocationResource* - Web service resource for operational API. Provides methods that serve requests for fetching vehicle last known location records.
 
 #### Transit Data Manager
 
@@ -120,7 +120,7 @@ This module provides an enterprise queue broker, that acts as a data sink (subsc
 
 ##### onebusaway-nyc-queue-http-proxy
 This module provides a proxy that takes the body of an HTTP POST and converts it to a queue message.  It assumes the message payload is JSON, which it alters slightly to wrap with a synthetic id and a timestamp.
-* *BHSListenerServlet - the proxy itself, implemented as a Java Servlet
+* *BHSListenerServlet* - the proxy itself, implemented as a Java Servlet
 
 #### Inference Engine
 The inference engine is comprised of several modules:
@@ -131,24 +131,29 @@ The inference engine is comprised of several modules:
 Below are some of the core classes of the onebusaway-nyc-vehilce-tracking module:
 
 #### Admin
-* **BarcodeService** - Gets QR Code images from the remote server. Used by QR Code generation utility.
-* **BundleRequestService** - Provides methods related to bundle building such as validating a bundle, building a bundle etc. Makes request to a remote web resource to validate and build a bundle. Used by bundle building utility.
-* **EmailService** - Sends email to configured email address after bundle building process is complete. Used by bundle building utility.
-* **ParametersService** - Saves configuration parameters on TDM server. Retrieves configuration parameters to display on Configuration Parameters application. Used by Configuration Parameters utility.
-* **BarcodeService** - Gets QR Code images from the remote server. Used by QR Code generation utility.
-* **UserManagementService** - Performs read, write and update operations on users of the system. Used by User Management utility.
-* **VehicleStatusService** - Builds vehicle status data by retrieving vehicle pullout data from TDM and last known location data from archiver. Used by Vehicle Status Display utility.
-* **BarcodeResource** - Server resource used by QR code generation UI to generate QR codes.
-* **ConfigResource** - Server resource used by configuration parameters UI to persist and retrieve configuration parameters.
-* **UserResource** - Server resource used by user management UI to get user details.
-* **BundleBuildingService** - Provides methods to download and build bundles from Amazon S3.
-* **BundleValidationService** - Provides methods to verify bundle before it is built.
-* **BuildResource** - Server resource used by bundle building UI to request bundle building.
-* **BundleResource** - Server resource used by bundle building UI to request bundle deployment on the TDM.
-* **ValidateResource** - Server resource used by bundle building UI to request bundle validation before building.
-* **BuildRemoteResource** - Server resource used by bundle building UI to request bundle building. This is a remote resource which is instantiated when remote AWS instance is fired up. Local bundle resource makes a build request to this remote resource for cost savings. 
-* **PingRemoteResource** - Ping endpoint on remote server.  Confirms a host is available.
-* **ValidateRemoteResource** - Server resource used by bundle building UI to request bundle validation. This is a remote resource which is instantiated when remote AWS instance is fired up. Local bundle resource makes a validate request to this remote resource for cost savings. 
+
+The admin component exists in a single module onebusaway-nyc-admin-webapp.  It contains classes and services for various admin utilities such as User Management, Vehicle Status Monitoring, Bundle Building etc.
+
+Below are some of the key classes of the onebusaway-nyc-admin-webapp module:
+
+* *BarcodeService* - Gets QR Code images from the remote server. Used by QR Code generation utility.
+* *BundleRequestService* - Provides methods related to bundle building such as validating a bundle, building a bundle etc. Makes request to a remote web resource to validate and build a bundle. Used by bundle building utility.
+* *EmailService* - Sends email to configured email address after bundle building process is complete. Used by bundle building utility.
+* *ParametersService* - Saves configuration parameters on TDM server. Retrieves configuration parameters to display on Configuration Parameters application. Used by Configuration Parameters utility.
+* *BarcodeService* - Gets QR Code images from the remote server. Used by QR Code generation utility.
+* *UserManagementService* - Performs read, write and update operations on users of the system. Used by User Management utility.
+* *VehicleStatusService* - Builds vehicle status data by retrieving vehicle pullout data from TDM and last known location data from archiver. Used by Vehicle Status Display utility.
+* *BarcodeResource* - Server resource used by QR code generation UI to generate QR codes.
+* *ConfigResource* - Server resource used by configuration parameters UI to persist and retrieve configuration parameters.
+* *UserResource* - Server resource used by user management UI to get user details.
+* *BundleBuildingService* - Provides methods to download and build bundles from Amazon S3.
+* *BundleValidationService* - Provides methods to verify bundle before it is built.
+* *BuildResource* - Server resource used by bundle building UI to request bundle building.
+* *BundleResource* - Server resource used by bundle building UI to request bundle deployment on the TDM.
+* *ValidateResource* - Server resource used by bundle building UI to request bundle validation before building.
+* *BuildRemoteResource* - Server resource used by bundle building UI to request bundle building. This is a remote resource which is instantiated when remote AWS instance is fired up. Local bundle resource makes a build request to this remote resource for cost savings. 
+* *PingRemoteResource* - Ping endpoint on remote server.  Confirms a host is available.
+* *ValidateRemoteResource* - Server resource used by bundle building UI to request bundle validation. This is a remote resource which is instantiated when remote AWS instance is fired up. Local bundle resource makes a validate request to this remote resource for cost savings. 
 
 
 ### Configurable Values
