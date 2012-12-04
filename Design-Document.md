@@ -179,6 +179,12 @@ The inference engine is comprised of several modules:
 
 Below are some of the core classes of the onebusaway-nyc-vehilce-tracking module:
 
+#### Public Facing Interfaces
+Public users interact with onebusaway-nyc using the desktop web page, mobile web page, SMS, and SIRI API. These services are encapsulated by three modules:
+* onebusaway-nyc-webapp
+* onebusaway-nyc-sms-webapp
+* onebusaway-nyc-presentation
+
 #### Admin
 The admin component exists in a single module onebusaway-nyc-admin-webapp.  It contains classes and services for various admin utilities such as User Management, Vehicle Status Monitoring, Bundle Building etc.
 
