@@ -99,11 +99,11 @@ h2. Inference Engine (IE)
 | configuration file | inference-engine.outputQueueName | Name of the queue on which, inference engine puts processed messages |
 | code | VehicleStateLibrary._layoverStopDistance | How close a bus needs to be to the layover location to be eligible for layover status. (Subject to other layover constraints--e.g. last stop of assigned trip) |
 | code | VehicleStateLibrary._offBlockDistance | How close a bus needs to be to the block to be considered serving that block. |
-| code | VehicleStateLibrary._terminalSearchRadius | Distance from first/last stop to be considered at a terminal. Checks all trips' first/last stops. | 
+| code | VehicleStateLibrary._terminalSearchRadius | Distance from first/last stop to be considered at a terminal. Checks all trips first/last stops. |
 | code | VehicleInferenceInstance._automaticResetWindow | When updates between records exceed this time, the inference process is reset automatically. |
 | code | ParticleFactoryImpl._initialNumberOfParticles | The number of particles that should be proposed initially. |
 | code | MotionModelImpl._motionThreshold | Meters the bus needs to move to be considered in motion. |
-| code | MotionModelImpl._essNoRunInfoTransitionThreshold | The effective sample size below which resampling will occur when no run info is available. | 
+| code | MotionModelImpl._essNoRunInfoTransitionThreshold | The effective sample size below which resampling will occur when no run info is available. |
 | code | MotionModelImpl._essRunInfoTransitionThreshold | The effective sample size below which resampling will occur when run information is available. |
 | code | JourneyStateTransitionModel._remainingTripDistanceDetourCutoff | The minimum-required distance left on the trip to be eligible for detour state. |
 | code | JourneyStateTransitionModel.LAYOVER_WAIT_TIME | The number of seconds which a vehicle cannot move to be eligible for layover status. |
