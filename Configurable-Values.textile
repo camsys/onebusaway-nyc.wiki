@@ -117,6 +117,8 @@ h2. Inference Engine (IE)
 | code | BlockStateService._requireRunMatchesForNullDSC | Set this field to true if you want to only allow snapping to best fuzzy or operator assigned runs, when no valid DSC is available. |
 | code | BlockStateSamplingStrategyImpl._nearbyTripSigma | Scoring of trips given distance away (meters). |
 | code | BlockStateSamplingStrategyImpl._scheduleDeviationSigma | Scoring of trips based on schedule deviation (seconds) | 
+| code | BlocksFromObservationServiceImpl._tripSearchTimeBeforeFirstStop | Search window for active trips: slop before the start of the trip (ms). |
+| code | BlocksFromObservationServiceImpl._tripSearchTimeAfterLastStop | Search window for active trips: slop after the end of the trip (ms). |
 
 h2. Transit Data Service (TDS)
 
