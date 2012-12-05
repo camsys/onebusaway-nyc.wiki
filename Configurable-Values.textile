@@ -86,7 +86,7 @@ h2. Front End
 | config service | display.mapCenterLat | The center latitude for the map when the page first loads. Must also provide display.mapCenterLon and display.mapZoom |
 | configuration file | display.mapCenterLon | The center longitude for the map when the page first loads. Must also provide display.mapCenterLat and display.mapZoom |
 | configuration file | display.mapZoom | The zoom level for the map when the page first loads. Must also provide display.mapCenterLon and display.mapCenterLat |
-
+| ??? | createAPIKey | A boolean indicating whether or not to create an 'OBANYC' API key on context initialization |
 
 h2. Inference Engine (IE)
 
