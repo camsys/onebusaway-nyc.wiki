@@ -97,7 +97,26 @@ h2. Inference Engine (IE)
 | configuration file | inference-engine.outputQueueHost | Server that hosts output queue for inference engine |
 | configuration file | inference-engine.inputQueueHost | Server that hosts input queue for inference engine |
 | configuration file | inference-engine.outputQueueName | Name of the queue on which, inference engine puts processed messages |
-
+| code | VehicleStateLibrary._layoverStopDistance | How close a bus needs to be to the layover location to be eligible for layover status. (Subject to other layover constraints--e.g. last stop of assigned trip) |
+| code | VehicleStateLibrary._offBlockDistance | How close a bus needs to be to the block to be considered serving that block. |
+| code | VehicleStateLibrary._terminalSearchRadius | Distance from first/last stop to be considered at a terminal. Checks all trips' first/last stops. | 
+| code | VehicleInferenceInstance._automaticResetWindow | When updates between records exceed this time, the inference process is reset automatically. |
+| code | ParticleFactoryImpl._initialNumberOfParticles | The number of particles that should be proposed initially. |
+| code | MotionModelImpl._motionThreshold | Meters the bus needs to move to be considered in motion. |
+| code | MotionModelImpl._essNoRunInfoTransitionThreshold | The effective sample size below which resampling will occur when no run info is available. | 
+| code | MotionModelImpl._essRunInfoTransitionThreshold | The effective sample size below which resampling will occur when run information is available. |
+| code | JourneyStateTransitionModel._remainingTripDistanceDetourCutoff | The minimum-required distance left on the trip to be eligible for detour state. |
+| code | JourneyStateTransitionModel.LAYOVER_WAIT_TIME | The number of seconds which a vehicle cannot move to be eligible for layover status. |
+| code | BlockStateTransitionModel._blockDistanceTravelScale | Given a potential distance to travel in physical / street-network space, a fudge factor that determines how far ahead we will look along the block of trips in distance to travel. |
+| code | BlockStateTransitionModel.distanceToTravel | The minimum distance to look ahead along the blocks when generating block state proposals. |
+| code | BlockStateService._tripSearchRadius | Distance in meters to search around the current lat/long for blocks. |
+| code | BlockStateService._tripSearchTimeAfterLastStop | Time in ms to search after the last stop time on the trip, compared against the search time, to determine whether the trip is active. |
+| code | BlockStateService._tripSearchTimeBeforeFirstStop | Time in ms to search before the first stop time on the trip, compared against the search time, to determine whether the trip is active. |
+| code | BlockStateService._oppositeDirMoveCutoff | If the distance moved backwards exceeds this number, the bus is not considered to have moved backwards (i.e. no check is made against orientation to verify). |
+| code | BlockStateService._requireDSCImpliedRoutes | Set this field to true if you want to require snapped states match the DSC implied Route. |
+| code | BlockStateService._requireRunMatchesForNullDSC | Set this field to true if you want to only allow snapping to best fuzzy or operator assigned runs, when no valid DSC is available. |
+| code | BlockStateSamplingStrategyImpl._nearbyTripSigma | Scoring of trips given distance away (meters). |
+| code | BlockStateSamplingStrategyImpl._scheduleDeviationSigma | Scoring of trips based on schedule deviation (seconds) | 
 
 h2. Transit Data Service (TDS)
 
