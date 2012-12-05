@@ -185,10 +185,17 @@ Below are some of the core classes of the onebusaway-nyc-vehicle-tracking module
 * *NycTestInferredLocationRecord* - represents the data inferred; the result of the process
 
 #### Front end CIS
-Public users interact with onebusaway-nyc using the desktop web page, mobile web page, SMS, and SIRI API. These services are encapsulated by three modules:
-* onebusaway-nyc-webapp
-* onebusaway-nyc-sms-webapp
-* onebusaway-nyc-presentation
+Public users interact with onebusaway-nyc using the desktop web page, mobile web page, SMS, and SIRI API. These services are encapsulated by three modules. Classes with significance are briefly explained:
+* onebusaway-nyc-webapp - provides the web application that includes the desktop web page, mobile web page, and SIRI API.
+    * *org.onebusaway.nyc.webapp.actions* - classes for the main entry point for the desktop web application
+        * *OneBusAwayNYCActionSupport* - Provides general functionality needed by other actions, notably user and cache breaker information
+    * *org.onebusaway.nyc.webapp.actions.api* - classes that provide data for various mobile and desktop page calls, mostly related to searching, stop data, and configuration values
+    * *org.onebusaway.nyc.webapp.actions.api.model* - model classes for above API results
+    * *org.onebusaway.nyc.webapp.actions.api.siri* - action classes that expose the SIRI API, supporting XML or JSON results based on HTTP Accept header
+        * *StopMonitoringAction* - SIRI stop monitoring interface
+        * *VehicleMonitoringAction* - SIRI vehicle monitoring interface
+* onebusaway-nyc-sms-webapp - provides the SMS web application.
+* onebusaway-nyc-presentation - shared resources used in both onebusaway-nyc-webapp and onebusaway-nyc-sms-webapp, possibly more.
 
 #### Admin
 The admin component exists in a single module onebusaway-nyc-admin-webapp.  It contains classes and services for various admin utilities such as User Management, Vehicle Status Monitoring, Bundle Building etc.
