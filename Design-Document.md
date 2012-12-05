@@ -177,7 +177,14 @@ The inference engine is comprised of several modules:
 * onebusaway-nyc-vehicle-tracking - the core inference engine, containing queue listening logic, inference record modules, inference logic and services, simulation services for playback, and queue output logic.
 * onebusaway-nyc-transit-data-federation - aka the Transit Data Service (TDS) is embedded in the inference engine for faster querying of bundle data
 
-Below are some of the core classes of the onebusaway-nyc-vehilce-tracking module:
+Below are some of the core classes of the onebusaway-nyc-vehicle-tracking module:
+* *VehicleLocationSimulationServiceImpl* - Provides the service which allows for playback (traces) of past inference runs
+* *VehicleInferenceInstance* - provides methods to determine current state of particles
+* *VehicleLocationInferenceServiceImpl* - updates inference state based on new real-time results, and enqueues results to the OutputQueueSenderServiceImpl
+* *PartitionedInputQueueListenerTask* - subscribes to the real-time queue, looks up the depot of the vehicle recieved, and updates the vehicleLocationService if appropriate
+* OutputQueueSenderServiceImpl* - if operating in primary mode, serializes and publishes the inference results to the inference queue
+* *NycRawLocationRecord* - represents data needed from real-time bus message
+* *NycTestInferredLocationRecord* - represents the data inferred; the result of the process
 
 #### Public Facing Interfaces
 Public users interact with onebusaway-nyc using the desktop web page, mobile web page, SMS, and SIRI API. These services are encapsulated by three modules:
