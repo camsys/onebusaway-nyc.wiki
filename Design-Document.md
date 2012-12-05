@@ -73,8 +73,6 @@ However, many of the Bus CIS Server services depend on other agencies/department
 
 JavaDoc for Onebusaway-NYC project can be found [here](http://developer.onebusaway.org/javadoc/modules/). Architecture section above gives high level overview of the various components of the system. The key services that comprise each component are described below.
 
-#### Front end CIS
-
 #### Reporting Archive
 The reporting and archive component exists in a single module onebusaway-nyc-report-archive.  It contains classes for:
 * listening to the real-time and inference queues
@@ -186,7 +184,7 @@ Below are some of the core classes of the onebusaway-nyc-vehicle-tracking module
 * *NycRawLocationRecord* - represents data needed from real-time bus message
 * *NycTestInferredLocationRecord* - represents the data inferred; the result of the process
 
-#### Public Facing Interfaces
+#### Front end CIS
 Public users interact with onebusaway-nyc using the desktop web page, mobile web page, SMS, and SIRI API. These services are encapsulated by three modules:
 * onebusaway-nyc-webapp
 * onebusaway-nyc-sms-webapp
