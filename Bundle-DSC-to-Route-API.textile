@@ -1,0 +1,33 @@
+Bus CIS Server provides an API to find details about a Destination Sign Code (DSC), including looking it up based on its route.
+
+h3. Call
+
+<code>(tdm component)/api/route/dsc/(dsc)</code>
+
+h3. Options
+
+|_.URL Option | _.Outcome |
+|/api/route/dsc/(dsc) | Return details of single DSC |
+|/api/route/dsc/(dsc1,dsc2,...dscN) | Return details on multple DSCs |
+
+h3. Example
+<pre>
+<code>
+{
+    "routes": [
+        {
+            "dsc": "4630",
+            "agency-id": "MTA NYCT",
+            "route-id": "B63",
+            "description": "via 5th Av / Atlantic Av",
+            "short-name": "B63",
+            "long-name": "Bay Ridge - Cobble Hill"
+        },
+        {
+            "dsc": "463"
+        }
+    ],
+    "status": "OK"
+}
+</code>
+</pre>
