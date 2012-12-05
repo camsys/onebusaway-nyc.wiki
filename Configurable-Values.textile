@@ -121,7 +121,7 @@ h2. Inference Engine (IE)
 | code | BlocksFromObservationServiceImpl._tripSearchTimeAfterLastStop | Search window for active trips: slop after the end of the trip (ms). |
 | code | ParticleFilter._resampleThreshold | Effective sample size, below which resampling will occur. |
 | code | ParticleFilter._debugEnabled | Keeps debugging information in memory. |
-| code | ParticleFilter._maxLikelihoodParticle | Flag for option to use the maximum likelihood particle as reported result. (as opposed to the most likely particle within the most likely phase/trip pair)
+| code | ParticleFilter._maxLikelihoodParticle | Flag for option to use the maximum likelihood particle as reported result. (as opposed to the most likely particle within the most likely phase/trip pair) |
 
 h2. Transit Data Service (TDS)
 
