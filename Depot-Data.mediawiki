@@ -35,7 +35,7 @@ It is TCIP-XML:
                 <group-member>
                     < !-- Veh ID == BUS_NUMBER -->
                     <vehicle-id>6004</vehicle-id>
-                    < !-- Agency ID from AGENCY field: 1 = NYCT -> 2008, 2 = MTABC -> 2118 -->
+                    < !-- Agency ID from AGENCY field: 1 = NYCT -> 2008, 2 = MTABC -> 2188 -->
                     <agency-id>2008</agency-id>
                     < !-- Vehicle Model, if Available, as a concatenation of BUS_YEAR and UNIT_DESC, separated by a space -->
                     <name>1999 ORN V</name>
