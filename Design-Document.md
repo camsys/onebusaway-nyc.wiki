@@ -210,7 +210,8 @@ This module provides the web application that includes the desktop web page, mob
     * *ColorStylesheetAction* - dynamically provides css to the mobile page for styling the left side of the stop list
     * *SearchResultFactoryImpl* - responsible for creating results from mobile model classes only for actions in this package
 * *org.onebusaway.nyc.webapp.actions.m.model* - model classes for mobile search results
-* *org.onebusaway.nyc.webapp.actions.m.wiki.IndexAction* - action class for providing mobile-specific xwiki content in the mobile web page
+* *org.onebusaway.nyc.webapp.actions.m.wiki*
+    * *IndexAction* - action class for providing mobile-specific xwiki content in the mobile web page
 * *org.onebusaway.nyc.webapp.actions.sign*
     * *SignAction* - action class providing the DIY sign
 * *org.onebusaway.nyc.webapp.actions.wiki*
