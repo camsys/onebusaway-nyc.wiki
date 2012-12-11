@@ -211,7 +211,8 @@ This module provides the web application that includes the desktop web page, mob
     * *SearchResultFactoryImpl* - responsible for creating results from mobile model classes only for actions in this package
 * *org.onebusaway.nyc.webapp.actions.m.model* - model classes for mobile search results
 * *org.onebusaway.nyc.webapp.actions.m.wiki.IndexAction* - action class for providing mobile-specific xwiki content in the mobile web page
-* *org.onebusaway.nyc.webapp.actions.sign.SignAction* - action class providing the DIY sign
+* *org.onebusaway.nyc.webapp.actions.sign*
+    * *SignAction* - action class providing the DIY sign
 * *org.onebusaway.nyc.webapp.actions.wiki*
     * *IndexAction* - action class for providing xwiki content in the desktop web page
 * *org.onebusaway.nyc.webapp.actions.wiki.model*
