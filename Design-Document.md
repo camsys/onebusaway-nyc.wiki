@@ -221,7 +221,15 @@ This module provides the web application that includes the desktop web page, mob
     * *CreateAPIKeyOnInitAction* - creates 'OBANYC' API key on context initialization if key creation is enabled by Maven profile (createAPIKey = true)
 
 ###### Configuration files
-config files here.
+* *application-context-webapp.xml* - General Spring context for this module.
+* *data-sources.xml* - Spring data source configuration including Transit Data Service, Config Service, database, geocoded and more.
+    * *wktFilterPolygon* - On the geocoder, the area used to filter out results returned from the geocoder, providing more precise control over results displayed to the user
+    * *resultBiasingBounds* - On the geocoder, the bounding box sent to geocoders supporting it (Google, for example) as a suggestion of where to search geographically for results.
+    * *defaultBounds* - Default value for the bounding box of all service areas.
+* *git.properties* - Provides values displayed by ReleaseAction related to the version number and other Git attributes.
+* *log4j-stdout.xml, log4j.xml* - Log4j configuration files
+* *struts.xml* - Struts configuration file
+
 
 ##### onebusaway-nyc-sms-webapp
 provides the SMS web application.
