@@ -185,14 +185,23 @@ Below are some of the core classes of the onebusaway-nyc-vehicle-tracking module
 * *NycTestInferredLocationRecord* - represents the data inferred; the result of the process
 
 #### Front end CIS
-Public users interact with onebusaway-nyc using the desktop web page, mobile web page, SMS, SIRI API and DIY sign. These services are encapsulated by three modules: onebusaway-nyc-webapp, onebusaway-nyc-sms-webapp, and onebusaway-nyc-presentation.
+Public users interact with onebusaway-nyc using the desktop web page, mobile web page, SMS, SIRI API and DIY sign. These services are encapsulated by three modules: onebusaway-nyc-webapp, onebusaway-nyc-sms-webapp, and onebusaway-nyc-presentation. Significant packages, classes and configuration files are described below.
+
 ##### onebusaway-nyc-webapp
 This module provides the web application that includes the desktop web page, mobile web page, and SIRI API.
+
 ###### Code
 * *org.onebusaway.nyc.webapp.actions* - classes for the main entry point for the desktop web application
     * *OneBusAwayNYCActionSupport* - Provides general functionality needed by other actions, notably user and cache breaker information
 * *org.onebusaway.nyc.webapp.actions.api* - classes that provide data for various mobile and desktop page calls, mostly related to searching, stop data, and configuration values
+    * *AutocompleteAction* - Provides suggestions to the autocomplete UI for searching on the desktop and mobile web pages.
+    * *ConfigAction* - Exposes configuration service values to the desktop and mobile web applications.
+    * *ReleaseAction* - Provides information about the currently running version of this module.
+    * *SearchAction* - Receives search queries from the desktop web page, sends the query to the search service and provides search results.
     * *SearchResultFactoryImpl* - responsible for creating results from api model classes only for actions in this package
+    * *StopForIdAction* - Provides information about the requested stop including arrival information.
+    * *StopsOnRouteForDirectionAction* - Provides a list of stops for a route and direction displayed on the desktop web page.
+    * *StopsWithinBoundsAction* - Provides a list of stops to display on the desktop web page map
 * *org.onebusaway.nyc.webapp.actions.api.model* - model classes for above API results
 * *org.onebusaway.nyc.webapp.actions.api.siri* - action classes that expose the SIRI API, supporting XML or JSON results based on HTTP Accept header
     * *StopMonitoringAction* - SIRI stop monitoring interface
@@ -203,16 +212,20 @@ This module provides the web application that includes the desktop web page, mob
 * *org.onebusaway.nyc.webapp.actions.m.model* - model classes for mobile search results
 * *org.onebusaway.nyc.webapp.actions.m.wiki.IndexAction* - action class for providing mobile-specific xwiki content in the mobile web page
 * *org.onebusaway.nyc.webapp.actions.sign.SignAction* - action class providing the DIY sign
-* *org.onebusaway.nyc.webapp.actions.wiki.IndexAction* - action class for providing xwiki content in the desktop web page
-* *org.onebusaway.nyc.webapp.actions.wiki.model.NycWikiPageWrapper* - a model class to represent an xwiki page in Java, used by both the mobile and desktop ...wiki.IndexAction classes
+* *org.onebusaway.nyc.webapp.actions.wiki*
+    * *IndexAction* - action class for providing xwiki content in the desktop web page
+* *org.onebusaway.nyc.webapp.actions.wiki.model*
+    * *NycWikiPageWrapper* - a model class to represent an xwiki page in Java, used by both the mobile and desktop pages
 * *org.onebusaway.nyc.webapp.api* - classes supporting the use of SIRI API keys
     * *ApiKeyInterceptor* - a Struts interceptor that validates the API key and enforces rate limits in calls to the SIRI API.
     * *CreateAPIKeyOnInitAction* - creates 'OBANYC' API key on context initialization if key creation is enabled by Maven profile (createAPIKey = true)
 
 ###### Configuration files
 config files here.
+
 ##### onebusaway-nyc-sms-webapp
 provides the SMS web application.
+
 ##### onebusaway-nyc-presentation
 shared resources used in both onebusaway-nyc-webapp and onebusaway-nyc-sms-webapp, possibly more.
 
