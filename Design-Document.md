@@ -99,13 +99,15 @@ This module provides a proxy that takes the body of an HTTP POST and converts it
 
 #### Inference Engine
 The inference engine is comprised of several modules:
-* onebusaway-nyc-vehicle-tracking-webapp - provides the configuration, controllers, and views to deploy to a JEE web container as a Web Archive File (WAR).
+* onebusaway-nyc-vehicle-tracking-webapp - provides the configuration, controllers, and views to deploy to a JEE web container as a Web Archive File (WAR).  **TODO** provide more detail here, describe simulation UI, webservices, etc.
 * onebusaway-nyc-vehicle-tracking - the core inference engine, containing queue listening logic, inference record modules, inference logic and services, simulation services for playback, and queue output logic.
 * onebusaway-nyc-transit-data-federation - aka the Transit Data Service (TDS) is embedded in the inference engine for faster querying of bundle data
 
+**TODO** (from feedback) explain difference between core (the math portion) and the shell (the input/outputs/scaffolding) and relate to respective packages/classes.
+
 Below are some of the core classes of the onebusaway-nyc-vehicle-tracking module:
 * *VehicleLocationSimulationServiceImpl* - Provides the service which allows for playback (traces) of past inference runs
-* *VehicleInferenceInstance* - provides methods to determine current state of particles
+* *VehicleInferenceInstance* - provides methods to determine current state of particles **TODO** provide detail of code/structure for the actual inference alogrithm 
 * *VehicleLocationInferenceServiceImpl* - updates inference state based on new real-time results, and enqueues results to the OutputQueueSenderServiceImpl
 * *PartitionedInputQueueListenerTask* - subscribes to the real-time queue, looks up the depot of the vehicle recieved, and updates the vehicleLocationService if appropriate
 * OutputQueueSenderServiceImpl* - if operating in primary mode, serializes and publishes the inference results to the inference queue
@@ -149,7 +151,6 @@ This module provides the web application that includes the desktop web page, mob
     * *NycWikiPageWrapper* - a model class to represent an xwiki page in Java, used by both the mobile and desktop pages
 * *org.onebusaway.nyc.webapp.api* - classes supporting the use of SIRI API keys
     * *ApiKeyInterceptor* - a Struts interceptor that validates the API key and enforces rate limits in calls to the SIRI API.
-    * *CreateAPIKeyOnInitAction* - creates 'OBANYC' API key on context initialization if key creation is enabled by Maven profile (createAPIKey = true)
 
 ###### Configuration files
 * *application-context-webapp.xml* - General Spring context for this module.
@@ -168,6 +169,11 @@ provides the SMS web application.
 ##### onebusaway-nyc-presentation
 shared resources used in both onebusaway-nyc-webapp and onebusaway-nyc-sms-webapp, possibly more.
 
+##### onebusaway-nyc-api-webapp
+**TODO** forked version of OBA API
+
+##### onebusaway-nyc-transit-data-federation-webapp
+**TODO** provide detail
 
 #### Transit Data Manager
 Transit Data Manager component consists for four modules 
@@ -197,10 +203,10 @@ The key classes/services are described below.
 * *VehiclePullInOutDataProviderService* - Service used by VehiclePipoResource to return vehicle pullout data. It reads and parses data from the input files uploaded by transit agency.
 * *VehiclePullInOutService* - Provides a list of active vehicle pullouts to VehiclePipoResource.
 * *GoogleChartBarcodeGenerator* - Generates QR Codes using the Google Charts Infographics service.
-* *BundleDeployer* - Deploys bundles to TDM. Relies on the convention that that s3://{bucketName}/activebundles/{environment} contain bundle.tar.gz.
+* *BundleDeployer* - Deploys bundles to TDM. 
 * *SystemLogResource* - Web service resource to provide logging messages to other components of the system. It writes the log messages to obanyc_systemlog table.
-* *SpearDataPersistenceService* - Persists depot data retrieved by SPEAR web service. This service is used by a cron job to persist this data every day.
-* *UTSDataPersistenceService* - Persists UTS data such as vehicle pullout data and crew assignment data uploaded by transit agency. This service is used by a cron job to persist this data every day.
+* *SpearDataPersistenceService* - Persists depot data service that links buses to depots.. This service is used by a cron job to persist this data every day.
+* *UTSDataPersistenceService* - Persists data such as vehicle pullout data and crew assignment data uploaded by transit agency. This service is used by a cron job to persist this data every day.
 * *ServiceAlertsResource* - Web service resource that lists service alerts of the system.
 
 ##### onebusaway-nyc-tdm-adapters
@@ -269,11 +275,11 @@ Below are some of the key classes of the onebusaway-nyc-admin-webapp module:
 
 
 ### Configurable Values
-Onebusaway-NYC system provides various configuration points that can be set with custom values. These configuration points exist in external configuration files, application contexts as well as Java code. This [page](https://github.com/camsys/onebusaway-nyc/wiki/Configurable Values) provides a list of configuration values along with a brief description about them.
+Onebusaway-NYC system provides various configuration points that can be set with custom values. These configuration points exist in external configuration files, application contexts as well as Java code. The [Configurable Values](https://github.com/camsys/onebusaway-nyc/wiki/Configurable Values) provides a list of configuration values along with a brief description about them.
 
 
 ## Database
-Onebusaway-NYC system uses MySQL database hosted on Amazon's Relational Database Service (RDS) to persist data fetched from the queues. The database consists of a master database which supports both read and write operations as well as read replica which is kept in sync with the master. The read replica does not support write operation. There are two types of databases which differ in terms of information they store. These databases along with the tables are described [here](https://github.com/camsys/onebusaway-nyc/wiki/Database-Schema).  
+Onebusaway-NYC system uses MySQL database hosted on Amazon's Relational Database Service (RDS) to persist data fetched from the queues. The database consists of a master database which supports both read and write operations as well as read replica which is kept in sync with the master. The read replica does not support write operation. There are two types of databases which differ in terms of information they store. These databases along with the tables are described in the [Database Schema](https://github.com/camsys/onebusaway-nyc/wiki/Database-Schema) page.  
   
 ## User Interfaces
 
@@ -285,8 +291,8 @@ This section describes each of these user interfaces with screen shots wherever 
 
 ### General user interfaces
 
-The general user interfaces used by bus riders are described in detail [here](https://github.com/camsys/onebusaway-nyc/wiki/General-User-Interface).   
+The general user interfaces used by bus riders are described in detail in the [General User Interface] https://github.com/camsys/onebusaway-nyc/wiki/General-User-Interface) page.   
 
 ### Admin user interfaces  
 
-The admin user interfaces used by admin users such as "admin" and "operator" are described in detail [here](https://github.com/camsys/onebusaway-nyc/wiki/Admin-User-Interface).
+The admin user interfaces used by admin users such as "admin" and "operator" are described in detail in the [Admin User Interface](https://github.com/camsys/onebusaway-nyc/wiki/Admin-User-Interface) page.
