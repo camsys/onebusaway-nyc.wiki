@@ -8,7 +8,7 @@ This section describes architecture of the system.
 
 ![System Architecture](images/architecture-diagram-800.png)  
 
-The components outlined by the diagram above are described briefly here
+The components outlined by the diagram above are described briefly below.
 
 ### Queue server
 
@@ -71,10 +71,10 @@ However, many of the Bus CIS Server services depend on other agencies/department
 
 ### Code Documentation
 
-JavaDoc for Onebusaway-NYC project can be found [here](http://developer.onebusaway.org/javadoc/modules/). Architecture section above gives high level overview of the various components of the system. The key services that comprise each component are described below.
+JavaDoc for Onebusaway-NYC project can be found on [http://developer.onebusaway.org/javadoc/modules/](http://developer.onebusaway.org/javadoc/modules/). Architecture section above gives high level overview of the various components of the system. The key services that comprise each component are described below.
 
 #### Queue Infrastructure
-Four modules make up the core queue infrastructure for the Bus CIS Server, each providing a utility on top of ZeroMQ's Java bindings found [here](https://github.com/zeromq/jzmq)
+Four modules make up the core queue infrastructure for the Bus CIS Server, each providing a utility on top of ZeroMQ's Java bindings found on [github.com](https://github.com/zeromq/jzmq)
 * onebusaway-nyc-queue-subscriber - classes that aid in publishing and subscribing to the queue
 * onebusaway-nyc-queue-realtime - model classes shared by other modules
 * onebusaway-nyc-queue-broker - simple queue broker
