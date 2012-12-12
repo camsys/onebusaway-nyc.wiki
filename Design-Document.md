@@ -73,78 +73,6 @@ However, many of the Bus CIS Server services depend on other agencies/department
 
 JavaDoc for Onebusaway-NYC project can be found [here](http://developer.onebusaway.org/javadoc/modules/). Architecture section above gives high level overview of the various components of the system. The key services that comprise each component are described below.
 
-#### Reporting Archive
-The reporting and archive component exists in a single module onebusaway-nyc-report-archive.  It contains classes for:
-* listening to the real-time and inference queues
-* archiving real-time and inference data
-* exposing the operational API
-* exposing the historical API
-* monitoring the emergency bus flag status and making notification on a change in status
-
-Below are some of the key classes of the onebusaway-nyc-report-archive module:
-* *CcLocationReportRecord* - Model entity that stores vehicle real time data. Maps to obanyc_cclocationreport table. 
-* *ArchivedInferredLocationRecord* - Model entity that stores vehicle inference data. Maps to obanyc_inferredlocation table.
-* *CcAndInferredLocationRecord* - Model entity that stores vehicle's last known location. It is a combination of real time and inferred data. Maps to obanyc_last_known_vehicle table.
-* *ArchivingInputQueueListenerTask* - Queue listener that picks up real time data from the queue and processes it.
-* *ArchivingInferenceQueueListenerTask* - Queue listener that picks up inference data from the queue and processes it.
-* *HistoricalRecordsDao* - Retrieves historical records from the database. This service is used by historical operational API to fetch historical records.
-* *NycQueuedInferredLocationDao* - Saves inference records and retrieves vehicle last known location records. This service is used by Operational API to report vehicle last known location.
-* *EmergencyStatusNotificationService* - Processes incoming bus records from the real time queue and sends notification to amazon sns service if a bus is reporting emergency.
-* *ArchiveBundleManagementServiceImpl* - Archive specific version of BundleManagementService; needs to be timezone aware.  
-* *HistoricalRecordsResource* - Web service resource for historical operational API. Provides methods that serve requests for fetching historical records.
-* *LastKnownLocationResource* - Web service resource for operational API. Provides methods that serve requests for fetching vehicle last known location records.
-
-#### Transit Data Manager
-Transit Data Manager component consists for four modules 
-* onebusaway-nyc-tdm-webapp - Web application serving as a single point for system configuration, transit bundle deployment etc.
-* onebusaway-nyc-tdm-adapters - Contains utility and other classes used by TDM web application.
-* onebusaway-nyc-tdm-tcip - Contains JAXB models created from TCIP XML standard.
-* onebusaway-nyc-tdm-util - A debug utility to help out with service alerts testing.
-
-First two modules are explained in brief detail.
-##### onebusaway-nyc-tdm-webapp
-This module contains classes that serve requests made to TDM web application. It offers web services for providing transit data such as vehicle pullout information, bundle data, crew assignments etc. Inference engine uses data provided by this module to come up with vehicle inference information. 
-
-The key classes/services are described below.
-
-* *CrewResource* - Web service resource that provides crew assignment data. The data is returned as JSON. 
-* *DepotResource* - Web service resource that provides list of depots and vehicle assignments for a depot. The data is returned as JSON.
-* *DscResource* - Web service resource that provides destination sign code data. The data is returned as JSON.
-* *RouteResource* - Web service resource for querying routes, specifically route to destination sign code. The data is returned as JSON.
-* *VehiclePipoResource* - Web service resource that provides vehicle pull out data. The data is returned as JSON.
-* *QrCodeGeneratorResource* - Web service resource to generate QR code for a given stop or a list of stops. 
-* *BundleServiceResource* - Web service resource that provides bundle data such as list of bundles that can be potentially deployed, bundle files for a particular bundle etc.
-* *ConfigResource* - Web service resource to persist and retrieve configuration values on TDM. The configuration values are stored in a XML file on TDM.  
-* *DeployResource* - Web service resource to deploy configuration files staged in S3 to appropriate places on the TDM server
-* *KeysResource* - Web service resource for API key operations such as create, update and delete API keys in the system
-* *CrewAssignmentDataProviderService* - Service used by CrewResource to return crew data. It reads and parses data from the input files uploaded by transit agency.
-* *DepotDataProviderService* - Service used by DepotResource to return depot data. It reads and parses data from the input files uploaded by transit agency.
-* *VehiclePullInOutDataProviderService* - Service used by VehiclePipoResource to return vehicle pullout data. It reads and parses data from the input files uploaded by transit agency.
-* *VehiclePullInOutService* - Provides a list of active vehicle pullouts to VehiclePipoResource.
-* *GoogleChartBarcodeGenerator* - Generates QR Codes using the Google Charts Infographics service.
-* *BundleDeployer* - Deploys bundles to TDM. Relies on the convention that that s3://{bucketName}/activebundles/{environment} contain bundle.tar.gz.
-* *SystemLogResource* - Web service resource to provide logging messages to other components of the system. It writes the log messages to obanyc_systemlog table.
-* *SpearDataPersistenceService* - Persists depot data retrieved by SPEAR web service. This service is used by a cron job to persist this data every day.
-* *UTSDataPersistenceService* - Persists UTS data such as vehicle pullout data and crew assignment data uploaded by transit agency. This service is used by a cron job to persist this data every day.
-* *ServiceAlertsResource* - Web service resource that lists service alerts of the system.
-
-##### onebusaway-nyc-tdm-adapters
-This module contains services required by TDM web application to return data in the required format. It mostly contains classes that perform data conversion. The data is uploaded as Comma Seperated Value (CSV) files by the transit agency which is converted into TCIP format. The data in TCIP format is then converted into the required output format. It also contains utility classes used by TDM web application.
-
-The key classes/services are described below.
-
-* *CrewAssignsInputConverter* - Parses crew assignment CSV input files uploaded by the transit agency into  custom objects that can be used for TCIP conversion.
-* *BusDepotAssignsInputConverter* - Parses depot assignment XML input files uploaded by the transit agency into custom objects that can be used for TCIP conversion.
-* *VehicleAssignsInputConverter* - Parses vehicle pullout CSV input files uploaded by the transit agency into  custom objects that can be used for TCIP conversion.
-* *MtaDepotMapToTcipAssignmentConverter* - Converts depot data provided by transit agency to TCIP format. The TCIP classes are generated in onebusaway-nyc-tcip-api module.
-* *MtaUtsToTcipAssignmentConverter* - Converts UTS crew data provided by transit agency to TCIP format. The TCIP classes are generated in onebusaway-nyc-tcip-api module.
-* *MtaUtsToTcipVehicleAssignmentConverter* - Converts UTS vehicle pullout data provided by transit agency to TCIP format. The TCIP classes are generated in onebusaway-nyc-tcip-api module.
-* *OperatorAssignmentFromTcip* - Converts TCIP operator assignments to JSON model operator assignments. The converted JSON model objects are serialized to get response JSON.
-* *PullInOutFromTcip* - Converts TCIP vehicle pullout data to JSON model vehicle pullout objects. The converted JSON model objects are serialized to get response JSON.
-* *SignMessageFromTcip* - Converts TCIP destination code sign data to JSON model destination sign code objects. The converted JSON model objects are serialized to get response JSON.
-* *VehicleFromTcip* - Converts TCIP vehicle object to JSON model vehicle object. 
-* *SiriServicePersister* - Persists service alerts fed to the system in obanyc_servicealert_subscription table.
-
 #### Queue Infrastructure
 Four modules make up the core queue infrastructure for the Bus CIS Server, each providing a utility on top of ZeroMQ's Java bindings found [here](https://github.com/zeromq/jzmq)
 * onebusaway-nyc-queue-subscriber - classes that aid in publishing and subscribing to the queue
@@ -183,6 +111,7 @@ Below are some of the core classes of the onebusaway-nyc-vehicle-tracking module
 * OutputQueueSenderServiceImpl* - if operating in primary mode, serializes and publishes the inference results to the inference queue
 * *NycRawLocationRecord* - represents data needed from real-time bus message
 * *NycTestInferredLocationRecord* - represents the data inferred; the result of the process
+
 
 #### Front end CIS
 Public users interact with onebusaway-nyc using the desktop web page, mobile web page, SMS, SIRI API and DIY sign. These services are encapsulated by three modules: onebusaway-nyc-webapp, onebusaway-nyc-sms-webapp, and onebusaway-nyc-presentation. Significant packages, classes and configuration files are described below.
@@ -238,6 +167,81 @@ provides the SMS web application.
 
 ##### onebusaway-nyc-presentation
 shared resources used in both onebusaway-nyc-webapp and onebusaway-nyc-sms-webapp, possibly more.
+
+
+#### Transit Data Manager
+Transit Data Manager component consists for four modules 
+* onebusaway-nyc-tdm-webapp - Web application serving as a single point for system configuration, transit bundle deployment etc.
+* onebusaway-nyc-tdm-adapters - Contains utility and other classes used by TDM web application.
+* onebusaway-nyc-tdm-tcip - Contains JAXB models created from TCIP XML standard.
+* onebusaway-nyc-tdm-util - A debug utility to help out with service alerts testing.
+
+First two modules are explained in brief detail.
+##### onebusaway-nyc-tdm-webapp
+This module contains classes that serve requests made to TDM web application. It offers web services for providing transit data such as vehicle pullout information, bundle data, crew assignments etc. Inference engine uses data provided by this module to come up with vehicle inference information. 
+
+The key classes/services are described below.
+
+* *CrewResource* - Web service resource that provides crew assignment data. The data is returned as JSON. 
+* *DepotResource* - Web service resource that provides list of depots and vehicle assignments for a depot. The data is returned as JSON.
+* *DscResource* - Web service resource that provides destination sign code data. The data is returned as JSON.
+* *RouteResource* - Web service resource for querying routes, specifically route to destination sign code. The data is returned as JSON.
+* *VehiclePipoResource* - Web service resource that provides vehicle pull out data. The data is returned as JSON.
+* *QrCodeGeneratorResource* - Web service resource to generate QR code for a given stop or a list of stops. 
+* *BundleServiceResource* - Web service resource that provides bundle data such as list of bundles that can be potentially deployed, bundle files for a particular bundle etc.
+* *ConfigResource* - Web service resource to persist and retrieve configuration values on TDM. The configuration values are stored in a XML file on TDM.  
+* *DeployResource* - Web service resource to deploy configuration files staged in S3 to appropriate places on the TDM server
+* *KeysResource* - Web service resource for API key operations such as create, update and delete API keys in the system
+* *CrewAssignmentDataProviderService* - Service used by CrewResource to return crew data. It reads and parses data from the input files uploaded by transit agency.
+* *DepotDataProviderService* - Service used by DepotResource to return depot data. It reads and parses data from the input files uploaded by transit agency.
+* *VehiclePullInOutDataProviderService* - Service used by VehiclePipoResource to return vehicle pullout data. It reads and parses data from the input files uploaded by transit agency.
+* *VehiclePullInOutService* - Provides a list of active vehicle pullouts to VehiclePipoResource.
+* *GoogleChartBarcodeGenerator* - Generates QR Codes using the Google Charts Infographics service.
+* *BundleDeployer* - Deploys bundles to TDM. Relies on the convention that that s3://{bucketName}/activebundles/{environment} contain bundle.tar.gz.
+* *SystemLogResource* - Web service resource to provide logging messages to other components of the system. It writes the log messages to obanyc_systemlog table.
+* *SpearDataPersistenceService* - Persists depot data retrieved by SPEAR web service. This service is used by a cron job to persist this data every day.
+* *UTSDataPersistenceService* - Persists UTS data such as vehicle pullout data and crew assignment data uploaded by transit agency. This service is used by a cron job to persist this data every day.
+* *ServiceAlertsResource* - Web service resource that lists service alerts of the system.
+
+##### onebusaway-nyc-tdm-adapters
+This module contains services required by TDM web application to return data in the required format. It mostly contains classes that perform data conversion. The data is uploaded as Comma Seperated Value (CSV) files by the transit agency which is converted into TCIP format. The data in TCIP format is then converted into the required output format. It also contains utility classes used by TDM web application.
+
+The key classes/services are described below.
+
+* *CrewAssignsInputConverter* - Parses crew assignment CSV input files uploaded by the transit agency into  custom objects that can be used for TCIP conversion.
+* *BusDepotAssignsInputConverter* - Parses depot assignment XML input files uploaded by the transit agency into custom objects that can be used for TCIP conversion.
+* *VehicleAssignsInputConverter* - Parses vehicle pullout CSV input files uploaded by the transit agency into  custom objects that can be used for TCIP conversion.
+* *MtaDepotMapToTcipAssignmentConverter* - Converts depot data provided by transit agency to TCIP format. The TCIP classes are generated in onebusaway-nyc-tcip-api module.
+* *MtaUtsToTcipAssignmentConverter* - Converts UTS crew data provided by transit agency to TCIP format. The TCIP classes are generated in onebusaway-nyc-tcip-api module.
+* *MtaUtsToTcipVehicleAssignmentConverter* - Converts UTS vehicle pullout data provided by transit agency to TCIP format. The TCIP classes are generated in onebusaway-nyc-tcip-api module.
+* *OperatorAssignmentFromTcip* - Converts TCIP operator assignments to JSON model operator assignments. The converted JSON model objects are serialized to get response JSON.
+* *PullInOutFromTcip* - Converts TCIP vehicle pullout data to JSON model vehicle pullout objects. The converted JSON model objects are serialized to get response JSON.
+* *SignMessageFromTcip* - Converts TCIP destination code sign data to JSON model destination sign code objects. The converted JSON model objects are serialized to get response JSON.
+* *VehicleFromTcip* - Converts TCIP vehicle object to JSON model vehicle object. 
+* *SiriServicePersister* - Persists service alerts fed to the system in obanyc_servicealert_subscription table.
+
+
+#### Reporting Archive
+The reporting and archive component exists in a single module onebusaway-nyc-report-archive.  It contains classes for:
+* listening to the real-time and inference queues
+* archiving real-time and inference data
+* exposing the operational API
+* exposing the historical API
+* monitoring the emergency bus flag status and making notification on a change in status
+
+Below are some of the key classes of the onebusaway-nyc-report-archive module:
+* *CcLocationReportRecord* - Model entity that stores vehicle real time data. Maps to obanyc_cclocationreport table. 
+* *ArchivedInferredLocationRecord* - Model entity that stores vehicle inference data. Maps to obanyc_inferredlocation table.
+* *CcAndInferredLocationRecord* - Model entity that stores vehicle's last known location. It is a combination of real time and inferred data. Maps to obanyc_last_known_vehicle table.
+* *ArchivingInputQueueListenerTask* - Queue listener that picks up real time data from the queue and processes it.
+* *ArchivingInferenceQueueListenerTask* - Queue listener that picks up inference data from the queue and processes it.
+* *HistoricalRecordsDao* - Retrieves historical records from the database. This service is used by historical operational API to fetch historical records.
+* *NycQueuedInferredLocationDao* - Saves inference records and retrieves vehicle last known location records. This service is used by Operational API to report vehicle last known location.
+* *EmergencyStatusNotificationService* - Processes incoming bus records from the real time queue and sends notification to amazon sns service if a bus is reporting emergency.
+* *ArchiveBundleManagementServiceImpl* - Archive specific version of BundleManagementService; needs to be timezone aware.  
+* *HistoricalRecordsResource* - Web service resource for historical operational API. Provides methods that serve requests for fetching historical records.
+* *LastKnownLocationResource* - Web service resource for operational API. Provides methods that serve requests for fetching vehicle last known location records.
+
 
 #### Admin
 The admin component exists in a single module onebusaway-nyc-admin-webapp.  It contains classes and services for various admin utilities such as User Management, Vehicle Status Monitoring, Bundle Building etc.
