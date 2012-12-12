@@ -291,7 +291,7 @@ This section describes each of these user interfaces with screen shots wherever 
 
 ### General user interfaces
 
-The general user interfaces used by bus riders are described in detail in the [General User Interface]https://github.com/camsys/onebusaway-nyc/wiki/General-User-Interface) page.   
+The general user interfaces used by bus riders are described in detail in the [General User Interface](https://github.com/camsys/onebusaway-nyc/wiki/General-User-Interface) page.   
 
 ### Admin user interfaces  
 
