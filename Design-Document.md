@@ -296,3 +296,7 @@ The general user interfaces used by bus riders are described in detail in the [G
 ### Admin user interfaces  
 
 The admin user interfaces used by admin users such as "admin" and "operator" are described in detail in the [Admin User Interface](https://github.com/camsys/onebusaway-nyc/wiki/Admin-User-Interface) page.
+
+### Debug user interfaces
+
+The inference engine contains some debug screens for developers and administrators.  More detail is provided in the [Debug User Interface](https://github.com/camsys/onebusaway-nyc/wiki/Debug-User-Interface) page.
