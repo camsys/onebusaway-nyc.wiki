@@ -168,8 +168,71 @@ Consider agencies Y and Z that share stops 2 and 3.  Instead of creating stops Y
 *TODO* pull in this section https://wiki.camsys.com/display/obanyc/Current+Inference+Logic
 
 An outdated data flow diagram of the inference logic:
-![pilot inference logic](pilot-inference-logic.png)
+
+![pilot inference logic](images/pilot-inference-logic.png)
+
 **TODO** Update this data flow diagram.
+
+###### Data Structures
+Using its inference algorithms, the system maintains and keeps up-to-date the following information (passed as an QueuedInferredLocationBean):
+
+* DSC
+* Block ID
+* Distance along Block
+* Trip ID
+* Distance along Trip (calculated from distance along block)
+* Phase (see below)
+* Status (see below)
+* Schedule Time
+* Service Date
+* Latitude
+* Longitude
+* Vehicle ID
+* Record timestamp
+* "Formal"/"Informal" inference flag ("formal" = a run-level match to the schedule was made, "informal" = everything else)
+
+...which can be used to find: 
+
+* Current phase of bus journey (phase above)
+* The trip being served (directly from above)
+* The block being served (directly from above)
+* The route being served (implied from trip)
+* Route direction being served (implied from trip)
+* Geographic path to be followed by the vehicle (implied from trip)
+* Snapped current location of the bus to its route's path or street geometry (latitude/longitude from above)
+* Schedule deviation (with schedule time above, calculated using data in transit graph)
+* Bus stops the bus is scheduled to serve in the future, in order (with trip and distance along trip, calculated using data in transit graph)
+* For each stop the bus is scheduled to serve:
+* Name and geographic location of the stop (from transit graph) 
+* Location of the bus relative to the stop, measured in stops away and linear distance along route (with trip and distance along trip, calculated using data in transit graph)
+
+###### Operational Phases
+The system assigns one of the following phases to each vehicle:
+```
+    AT_BASE: Vehicle is at depot.
+        This state is assigned forcibly, and based only on the location being strictly within a base's geometry. Trip, block and run inference occur regardless, since in some instances it is important to maintain this information during its departure from the geometry.
+    DEADHEAD_BEFORE: Non-revenue travel to the start of a run, typically from the depot.
+        This phase is the initial state for inference and will often appear during IE resets. On these occasions, and when sampled states have near zero likelihood, DEADHEAD_BEFORE states without trip, block and run information will appear. These "empty" states are fixed at low likelihood and will arise in situations of ambiguity or error.
+    LAYOVER_BEFORE: A pause before a run starts
+    IN_PROGRESS: The vehicle is actively serving a block and is located on a road in a trip.
+    DEADHEAD_DURING: Non-revenue travel occurring during the course of a run,
+        Instances in which this phase occur are:
+            Travel between trip segments of a run
+            Significant off-trip detour travel
+            When an out-of-service DSC is reported during a scheduled revenue portion of a run.
+    LAYOVER_DURING: A pause occurring near a layover location and within the course of a run.
+    DEADHEAD_AFTER: Non-revenue travel from the end of a run back to the depot.
+        This phase only occurs for formally inferred runs.
+    UNKNOWN: The vehicle is doing something unexpected.
+```
+
+Non-revenue information is inferred from the bundle's run information, and not independent non-revenue objects/information are used or maintained within the bundle.
+Specifically, approximations are made regarding the non-revenue travel between trips through the distance between last and first stops of trips, and the departure and arrival times of those stops. These values are computed when required, and used to help determine if a state is in non-revenue travel or not. In particular, the time interval between last and first stops can be used to test if a state's schedule time implies a non-revenue phase. Similarly, the combination of distance and time interval allow the distance-along measure to infer non-revenue status. The distance-along is inherently tied to location for in-progress states, so that locations associated with a distance-along value are revenue travel, and non-revenue travel can be inferred by negation.
+
+**One of the above states will always be assigned to a vehicle.**
+
+![phases time space map](images/phases_time_space_map.png)
+
 
 $$ END IE
 #### Front end CIS
