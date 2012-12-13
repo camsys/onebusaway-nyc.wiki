@@ -233,6 +233,11 @@ Specifically, approximations are made regarding the non-revenue travel between t
 
 ![phases time space map](images/phases_time_space_map.png)
 
+###### Bus/Block Space-Time Diagram
+This diagram illustrates the relationships between a bus block, trips within that block and driver runs that overlap the block. Time proceeds from left to right on the X axis. Space is collapsed into one distance dimension on the Y axis. Bus trips composing the block are dark blue lines. Driver run segments are the red, green and light blue lines. Grey callouts indicate places where non-GPS data in the Vehicle Location Message is expected to change. Specifically, Driver Login will update the operatorID and runID fields. Changes in DSC will update the destSignCode field.
+
+![Space Time](images/SpaceTime.png)
+
 
 $$ END IE
 #### Front end CIS
