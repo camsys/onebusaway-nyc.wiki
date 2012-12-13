@@ -238,6 +238,99 @@ This diagram illustrates the relationships between a bus block, trips within tha
 
 ![Space Time](images/SpaceTime.png)
 
+###### Inferred Terminal Locations and Layover States
+Terminal locations are determined by searching a fixed radius around the current observation for a start or end stop of a trip.  The current implementation searches for start and end stops for trips within a 400m radius.  (See VehicleStateLibrary.java)
+
+The layover states are inferred by their current motion state (i.e. in motion, or not), the currently inferred block state, and whether the vehicle is within a distance along the current block and from a terminal.  Specifically, when the vehicle is not in motion, within the terminal location, and after/before the last/first stop time:
+
+* LAYOVER_DURING: when there is a trip that follows the current trip in the inferred block. 
+* LAYOVER_BEFORE: when at the terminal location of the first stop in the inferred block.
+* LAYOVER_AFTER: when at the terminal location of the last stop in the inferred block.
+
+###### Base Locations
+A vehicle is at base when it is within a polygon in the [BaseLocations.txt](https://github.com/camsys/onebusaway-nyc/onebusaway-nyc-admin-webapp/src/main/resources/BaseLocations.txt) file.
+
+##### Operational Statuses
+The system assigns one (or many, except in the case of "DEFAULT" and "BLOCKINF") of the following statuses to each vehicle:
+
+* DEFAULT: The default, normal status.
+* DEVIATED: The vehicle has deviated significantly from its normal route (threshold configurable).
+* STALLED: The vehicle has not made any forward progress in a particular amount of time (configurable).
+* BLOCKINF: A block-level inference has been made.
+
+*At least one of these states will always be assigned to a vehicle.*
+
+##### Location Snapping
+Vehicle location will always be snapped to the route path (from transit graph/GTFS). The inference engines will provide snapped and raw latitude/longitudes to the Transit Data Service for the UIs to use when appropriate.
+
+##### Vehicle Positions
+The system exposes a vehicle's distance along trip to [Operational API](Operational-API) consumers who can use that information to calculate the vehicle's next stops and the distance away from each.
+
+Distance along trip is set when a trip can be inferred via any method (operator + run match or simple DSC trip matching; "informal" inference), while schedule deviation is populated only when a run-level inference can be made--i.e. when an operator ID and/or run match is possible ("formal" inference).
+
+##### Data Integration
+
+###### Vehicle/Run Matching Strategy using Operator Login Information
+Vehicle operators log-in to the fare box with two pieces of information that are useful for the inference process: an operator ID (a 7 digit number), and a run ID, which consists of a "run-route" (usually 1-3 numbers) and a run number (1-3 numbers). 
+
+*Operator ID*
+
+The operator ID can be looked up in [service scheduled](Crew-Assignment-API) runs to find that operator's scheduled run ID, which can be used to match that operator/vehicle to the schedule (allowing us to be certain of which trip the vehicle is serving).
+
+The only wrinkle here is that operator IDs can duplicate across agencies. To resolve this, we consult the agency ID of the vehicle that the operator is logging into, and assume the operator belongs to the same bus company/agency as the vehicle does, since labor rules typically ensure this is the case.
+
+Operator IDs can also be mis-entered, leaving run ID available for use (see below).
+
+*Run ID*
+
+The Run ID is a combination of the "run route" and a run number.
+
+The run route is usually (always?) the same as a bus route from that same depot, minus the "B", "M", "Q", etc. prefix, since the keyboards provided to operators do not have letters. We can infer which borough code belongs in the front of the run-route by considering where the depot of the vehicle is located--Brooklyn depots serve "B" prefixed routes, so a run-route of "63" from a depot in Brooklyn would likely be the B63. The run-route is not necessarily the same route as any of the trips that may be part of the run. A wrinkle: for unscheduled trips, which do not have a run route, operator behavior is undefined. Some operators may log in with a run route that is all zeros, or ones, while other operators may choose a random number they like.
+
+The run number is a completely numeric value, and should match the value in the schedule, except for times when the operator is logging in with a "MISC" run.
+
+*The inference algorithm can use this combination of operator ID, run ID and data from crew assignment service to match a vehicle to the schedule, subject to the inference process that attempts to allow for noise in this data.*
+
+####### Fuzzy Run-Id Matching
+*Parsed Formats*
+
+1. The current implementation expects bundle Run-route's of the following regex format:
+```
+([a-zA-Z]+)0*(\\d*)[a-zA-Z]*
+```
+Example: [http://rubular.com/r/hinmQKDuRO]
+
+2. Operator-entered Run-Id's are expected to have the format:
+```
+0*([0-9]+)-0*(\\d+)
+```
+Example: ]http://rubular.com/r/6670jxlQGq]
+
+*Implementation Details*
+When a record with a new reported run-id is found the following is performed:
+
+1. Check that the operator entered run-id has the form 2. Fail otherwise.
+2. Create a synthetic operator-entered run-id from "$1-$2" of 2.
+3. For each run-id in the bundle:
+* If the run-route of the current bundle run-id is MISC, then create a synthetic run-id consisting of 999 and the bundle run-id's run-number, then find the Levenshtein distance between the synthetic run-id and the synthetic operator entered run-id.
+* Otherwise, create a synthetic bundle run-id from $1 of 1 and the run-number of the current bundle run-id, then find the Levenshtein distance between the synthetic operator-entered run-id.
+4. Return a map of ordered Levenshtein distances to bundle run-id's.
+
+All matches tied for the smallest Levenshtein distance are then considered "fuzzy matches" and used in inference.
+
+*Example Walk-through*
+
+1. Input: 044-030
+2. Run-id's in Bundle: {X1-10, B63-5, X0102-80, S4469-30, MISC-98}
+3.  Fabricated Bundle Run-id's: {1-10, 63-5, 102-80, 4469-30, 999-98}
+4. Comparable Input Run-id: 44-30
+5. Output: {2 -> {S4469-30}, 3 -> {X1-10}, 4 -> {X0102-80, B63-5}, 5 -> {MISC-98}}
+6. The only fuzzy match that would be considered an candidate for assignment would be the one with the min Levenshtein distance among the set (i.e. 2) which is S4469-30
+
+*Unit Tests*
+
+    Check out the unit tests [on github](https://github.com/camsys/onebusaway-nyc/blob/master/onebusaway-nyc-transit-data-federation/src/test/java/org/onebusaway/nyc/transit_data_federation/impl/nyc/RunServiceImplTest.java#L130)
+
 
 $$ END IE
 #### Front end CIS
