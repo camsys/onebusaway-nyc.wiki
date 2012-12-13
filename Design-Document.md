@@ -291,29 +291,30 @@ The run number is a completely numeric value, and should match the value in the 
 
 *The inference algorithm can use this combination of operator ID, run ID and data from crew assignment service to match a vehicle to the schedule, subject to the inference process that attempts to allow for noise in this data.*
 
-####### Fuzzy Run-Id Matching
+###### Fuzzy Run-Id Matching
 *Parsed Formats*
 
 1. The current implementation expects bundle Run-route's of the following regex format:
 ```
 ([a-zA-Z]+)0*(\\d*)[a-zA-Z]*
 ```
-Example: [http://rubular.com/r/hinmQKDuRO]
+Example: http://rubular.com/r/hinmQKDuRO
 
 2. Operator-entered Run-Id's are expected to have the format:
 ```
 0*([0-9]+)-0*(\\d+)
 ```
-Example: ]http://rubular.com/r/6670jxlQGq]
+Example: http://rubular.com/r/6670jxlQGq
 
 *Implementation Details*
+
 When a record with a new reported run-id is found the following is performed:
 
 1. Check that the operator entered run-id has the form 2. Fail otherwise.
 2. Create a synthetic operator-entered run-id from "$1-$2" of 2.
 3. For each run-id in the bundle:
-* If the run-route of the current bundle run-id is MISC, then create a synthetic run-id consisting of 999 and the bundle run-id's run-number, then find the Levenshtein distance between the synthetic run-id and the synthetic operator entered run-id.
-* Otherwise, create a synthetic bundle run-id from $1 of 1 and the run-number of the current bundle run-id, then find the Levenshtein distance between the synthetic operator-entered run-id.
+3.1. If the run-route of the current bundle run-id is MISC, then create a synthetic run-id consisting of 999 and the bundle run-id's run-number, then find the Levenshtein distance between the synthetic run-id and the synthetic operator entered run-id.
+3.2.  Otherwise, create a synthetic bundle run-id from $1 of 1 and the run-number of the current bundle run-id, then find the Levenshtein distance between the synthetic operator-entered run-id.
 4. Return a map of ordered Levenshtein distances to bundle run-id's.
 
 All matches tied for the smallest Levenshtein distance are then considered "fuzzy matches" and used in inference.
@@ -329,7 +330,7 @@ All matches tied for the smallest Levenshtein distance are then considered "fuzz
 
 *Unit Tests*
 
-    Check out the unit tests [on github](https://github.com/camsys/onebusaway-nyc/blob/master/onebusaway-nyc-transit-data-federation/src/test/java/org/onebusaway/nyc/transit_data_federation/impl/nyc/RunServiceImplTest.java#L130)
+Check out the unit tests [on github](https://github.com/camsys/onebusaway-nyc/blob/master/onebusaway-nyc-transit-data-federation/src/test/java/org/onebusaway/nyc/transit_data_federation/impl/nyc/RunServiceImplTest.java#L130)
 
 
 $$ END IE
