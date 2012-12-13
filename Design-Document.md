@@ -332,6 +332,20 @@ All matches tied for the smallest Levenshtein distance are then considered "fuzz
 
 Check out the unit tests [on github](https://github.com/camsys/onebusaway-nyc/blob/master/onebusaway-nyc-transit-data-federation/src/test/java/org/onebusaway/nyc/transit_data_federation/impl/nyc/RunServiceImplTest.java#L130)
 
+###### Fuzzy Events That Trigger Trip Re-Matching
+The following events are thought to be useful in prompting the system to consider the idea that a vehicle's block assignment has possibly changed, and should be re-evaluated with currently available information:
+
+* Operator-entered DSC, run ID or operator ID changes (received from vehicle every 30s).
+* Operator assignment to a run changes in the crew assignment data.
+* Vehicle deviates from its inferred route, beyond any distance that is thought to be a detour (location received from vehicle every 30s).
+
+###### High-Level Exception Condition Descriptions
+1. Vehicles can be (re)assigned to a different run/trip/block at any point in their operational cycle: before leaving the depot, while at a layover, or even during service. If a change is not accompanied by an operator switch, no operator (re)login will occur--just a DSC switch. 
+2. Vehicles can end service at any point in their operational cycle: while in layover, or even during service. When vehicles go out of service unexpectedly, DSC switches will almost always occur. A replacement vehicle may or may not be dispatched to finish the first vehicle's run.
+3. Extra service ("wildcat") runs are never present in the schedule. These trips can only be matched to an itinerary via the DSC, and are not entered in the crew assignment service at all. Extra trips may be part of an existing run, or a completely new "run". 
+4. Input data will be of varying quality, all with noise. Data, in order from most likely accurate to least likely accurate, might be: vehicle location, DSC, operator ID, operator run ID, with  DSC and operator ID being equally important.
+
+
 
 $$ END IE
 #### Front end CIS
