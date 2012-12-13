@@ -313,8 +313,8 @@ When a record with a new reported run-id is found the following is performed:
 1. Check that the operator entered run-id has the form 2. Fail otherwise.
 2. Create a synthetic operator-entered run-id from "$1-$2" of 2.
 3. For each run-id in the bundle:
-3.1. If the run-route of the current bundle run-id is MISC, then create a synthetic run-id consisting of 999 and the bundle run-id's run-number, then find the Levenshtein distance between the synthetic run-id and the synthetic operator entered run-id.
-3.2.  Otherwise, create a synthetic bundle run-id from $1 of 1 and the run-number of the current bundle run-id, then find the Levenshtein distance between the synthetic operator-entered run-id.
+ 3.1. If the run-route of the current bundle run-id is MISC, then create a synthetic run-id consisting of 999 and the bundle run-id's run-number, then find the Levenshtein distance between the synthetic run-id and the synthetic operator entered run-id.
+ 3.2.  Otherwise, create a synthetic bundle run-id from $1 of 1 and the run-number of the current bundle run-id, then find the Levenshtein distance between the synthetic operator-entered run-id.
 4. Return a map of ordered Levenshtein distances to bundle run-id's.
 
 All matches tied for the smallest Levenshtein distance are then considered "fuzzy matches" and used in inference.
