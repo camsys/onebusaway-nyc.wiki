@@ -115,6 +115,63 @@ Below are some of the core classes of the onebusaway-nyc-vehicle-tracking module
 * *NycTestInferredLocationRecord* - represents the data inferred; the result of the process
 
 
+##### Bundles
+Core to the Inference Engine is the concept of a "bundle", the internal data representation of GTFS and other schedule data.  A transit data "bundle" (also called a "Federated Transit Data Bundle" in OneBusAway) consists of a set of serialized Java objects that allow faster access to transit data used in the inference process. Each bundle consists of a "transit graph" (loosely based on GTFS), calendar information about service dates and applicable schedules, and special indices keyed so as to allow fast lookup of specific information used during inference.
+
+###### Bundle Switchover
+The Inference Engine is a long lived process, it may run for months at a time, and as such the current schedule data will expire or change with updates (pick changes/updates).  The Inference Engine thus supports dynamically querying the TDM for the active list of bundles, and downloading any new bundles not already cached on disk.  These rules apply to the process of changing bundles:
+* Only one bundle can be active at a given time.
+* Vehicles' inference state will only be reset if data has changed in the underlying bundle enough to require it.
+* When a pick changes, the case above is imagined to possibly be ~100% of vehicles.
+
+###### Bundle Requirements
+* We should always have bundles in the TDM that do not overlap in terms of service start/end dates. That is, one (and only one) should be active for any given day across picks.
+* The start/end service dates should be the earliest start/latest end dates found across all service IDs in calendar.txt for a given pick.
+* If we do have overlapping bundles, they should be updates of the same pick/bundle. The one with the latest "updated" date will be used.
+* We should never have holes in bundle date ranges. e.g. we should not allow:
+```
+Bundle A: 1/1/2011 - 4/3/2011
+Bundle B: 4/5/2011 - 7/1/2011
+```
+* It's important to make sure the TDM start/end service dates match the data in the GTFS / calendar.txt. If they don't, bad things happen. *This is important.*
+* Sometimes an agency retroactively changes the end date of a pick prior to a new pick, but after the release of that pick. So:
+```
+Agency_X releases pick A, with 1/1/2011 - 4/3/2011
+...then releases pick A1 with 1/1/2011 - 4/1/2011
+...then releases pick B with 4/2/2011 - 7/1/2011
+```
+* The service date ranges should all be the same across GTFS sets in one bundle, and ideally within an GTFS set. The latter might not be strictly true, but if there's one service date range that extends beyond the other, we should probably warn about that, since it might be a mistake...
+
+###### In-Memory Data Structures
+** TODO Class Diagram
+
+###### Multi-agency Requirement
+All values that are agency-specific will use the "AgencyAndId" class from OneBusAway in cases where data from different agencies can be mixed together. The "AgencyAndId" class allows the specification (or prefixing) of a value with an agency identifier.
+
+Currently, these agency-specific values are thought to include:
+
+* Stop IDs
+* Trip IDs
+* Block IDs
+* Run IDs
+* Route IDs
+* Vehicle IDs
+* Operator IDs
+* DSCs
+
+Transit data bundles can contain data from multiple agencies, and any additions to a bundle are prefixed with an agency ID, as above.  
+
+####### A Note about Stop IDs
+Consider agencies Y and Z that share stops 2 and 3.  Instead of creating stops Y_2, Y_3, Z_2 and Z_3, an umbrella agency can be created called X, and these stops can be associated with it.  Thus we end up with X_2 and X_3.  This is accomplished with the GTFS by specifying the defaultAgencyId of X during the bundle build process.
+
+###### Inference Logic
+*TODO* pull in this section https://wiki.camsys.com/display/obanyc/Current+Inference+Logic
+
+An outdated data flow diagram of the inference logic:
+![pilot inference logic](pilot-inference-logic.png)
+**TODO** Update this data flow diagram.
+
+$$ END IE
 #### Front end CIS
 Public users interact with onebusaway-nyc using the desktop web page, mobile web page, SMS, SIRI API and DIY sign. These services are encapsulated by three modules: onebusaway-nyc-webapp, onebusaway-nyc-sms-webapp, and onebusaway-nyc-presentation. Significant packages, classes and configuration files are described below.
 
