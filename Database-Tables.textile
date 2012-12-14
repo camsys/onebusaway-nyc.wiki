@@ -8,20 +8,19 @@ This database consists of tables that store user information, API keys and servi
 
 h4. oba_users 
 
-This table stores users of the system. Users can either be admin users or API keys required for web service calls. The table is as shown below
+This table stores users of the system. Users can either be admin users or API keys required for web service calls. The MySQL create table DDL is as shown below
 
 <pre>
   <code>
-+----------------+----------+------+-----+---------+----------------+
-| Field          | Type     | Null | Key | Default | Extra          |
-+----------------+----------+------+-----+---------+----------------+
-| id             | int(11)  | NO   | PRI | NULL    | auto_increment |
-| creationTime   | datetime | YES  |     | NULL    |                |
-| lastAccessTime | datetime | YES  |     | NULL    |                |
-| properties     | longblob | YES  |     | NULL    |                |
-| temporary      | bit(1)   | NO   |     | NULL    |                |
-+----------------+----------+------+-----+---------+----------------+
-  </code>
+CREATE TABLE `oba_users` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `creationTime` datetime DEFAULT NULL,
+  `lastAccessTime` datetime DEFAULT NULL,
+  `properties` longblob,
+  `temporary` bit(1) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=375 DEFAULT CHARSET=latin1
+ </code>
 </pre> 
 
 A brief description of the columns is as given below.
