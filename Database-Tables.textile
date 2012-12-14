@@ -400,7 +400,7 @@ A brief description of the columns is as given below.
 
 h4. obanyc_crewassignment
 
-This table stores the UTS crew assignment data that is uploaded by Transit Agency everyday. The table is as shown below
+This table stores crew assignment data that is uploaded by Transit Agency everyday. The table is as shown below
 <pre>
   <code>
 +--------------+--------------+------+-----+---------+-------+
@@ -430,7 +430,7 @@ A brief description of the columns is as given below.
 
 h4. obanyc_vehiclepullout
 
-This table stores the UTS vehicle pullout data that is uploaded by Transit Agency everyday. The table is as shown below
+This table stores vehicle pullout data that is uploaded by Transit Agency everyday. The table is as shown below
 <pre>
   <code>
 +----------------+--------------+------+-----+---------+-------+
@@ -466,7 +466,7 @@ A brief description of the columns is as given below.
 
 h4. obanyc_depot
 
-This table stores the depot assignment data from SPEAR service that is uploaded by Transit Agency everyday. The table is as shown below
+This table stores the depot assignment data that is uploaded by Transit Agency everyday. The table is as shown below
 <pre>
   <code>
 +------------+-------------+------+-----+---------+-------+
