@@ -36,4 +36,4 @@ The following diagram shows 'Reporting' database design
 
 h2. Tables
 
-All the tables and their columns are described in detail "here":https://github.com/camsys/onebusaway-nyc/wiki/Database-Tables.
+All the tables and their columns are described in detail in "Database Tables":https://github.com/camsys/onebusaway-nyc/wiki/Database-Tables page.
