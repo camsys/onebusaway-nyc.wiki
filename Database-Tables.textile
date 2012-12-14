@@ -8,8 +8,7 @@ This database consists of tables that store user information, API keys and servi
 
 h4. oba_users 
 
-This table stores users of the system. Users can either be admin users or API keys required for web service calls. The MySQL create table DDL is as shown below
-
+This table stores users of the system. Users can either be admin users or API keys required for web service calls. The MySQL DDL is as shown below
 <pre>
   <code>
 CREATE TABLE `oba_users` (
@@ -34,18 +33,19 @@ A brief description of the columns is as given below.
 
 h4. oba_user_indices
 
-This table stores user credentials and is liked to oba_users table. The table is as shown below
+This table stores user credentials and is liked to oba_users table. The MySQL DDL is as shown below
 
 <pre>
   <code>
-+-------------+--------------+------+-----+---------+-------+
-| Field       | Type         | Null | Key | Default | Extra |
-+-------------+--------------+------+-----+---------+-------+
-| type        | varchar(50)  | NO   | PRI | NULL    |       |
-| value       | varchar(200) | NO   | PRI | NULL    |       |
-| credentials | varchar(255) | YES  |     | NULL    |       |
-| user_id     | int(11)      | YES  | MUL | NULL    |       |
-+-------------+--------------+------+-----+---------+-------+
+CREATE TABLE `oba_user_indices` (
+  `type` varchar(50) NOT NULL,
+  `value` varchar(200) NOT NULL,
+  `credentials` varchar(255) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  PRIMARY KEY (`type`,`value`),
+  KEY `FK1AAC12E4159A0621` (`user_id`),
+  CONSTRAINT `FK1AAC12E4159A0621` FOREIGN KEY (`user_id`) REFERENCES `oba_users` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1
   </code>
 </pre> 
 
@@ -59,7 +59,7 @@ A brief description of the columns is as given below.
 
 h4. oba_user_roles
 
-This table stores roles of system users. These roles are used to grant the required privileges to the users. The table is as shown below
+This table stores roles of system users. These roles are used to grant the required privileges to the users. The MySQL DDL is as shown below
 
 <pre>
   <code>
@@ -75,7 +75,7 @@ The column 'name' is used to store name of the user role such as 'administrator'
 
 h4. oba_user_roles_mapping
 
-This table associates users to their roles in the system. It is a link between oba_users and oba_user_roles table. The table is as shown below
+This table associates users to their roles in the system. It is a link between oba_users and oba_user_roles table. The MySQL DDL is as shown below
 
 <pre>
   <code>
@@ -96,7 +96,7 @@ A brief description of the columns is as given below.
 
 h4. obanyc_servicealerts 
 
-This table stores service alerts sent to the system by Transit Agency. These service alerts can either be route specific or global. The public facing application picks up service alerts from this table and renders them on the user interfaces. The table is as shown below
+This table stores service alerts sent to the system by Transit Agency. These service alerts can either be route specific or global. The public facing application picks up service alerts from this table and renders them on the user interfaces. The MySQL DDL is as shown below
 
 <pre>
   <code>
@@ -143,7 +143,7 @@ A brief description of the columns is as given below.
 
 h4. obanyc_servicealert_subscription 
 
-This table stores service alert subscriptions. The table is as shown below
+This table stores service alert subscriptions. The MySQL DDL is as shown below
 
 <pre>
   <code>
@@ -177,7 +177,7 @@ This database consists of tables that store vehicle real time and inference data
 
 h4. obanyc_cclocationreport
 
-This table stores the real time vehicle data received from the queue. The table is as shown below
+This table stores the real time vehicle data received from the queue. The MySQL DDL is as shown below
 <pre>
   <code>
 +------------------------------------+--------------+------+-----+---------+-------+
@@ -241,7 +241,7 @@ A brief description of the columns is as given below.
 
 h4. obanyc_inferredlocation
 
-This table stores the data processed by inference engine. Inference engine puts its results on inference queue, and they are persisted by archiver web application from this queue. The table is as shown below
+This table stores the data processed by inference engine. Inference engine puts its results on inference queue, and they are persisted by archiver web application from this queue. The MySQL DDL is as shown below
 <pre>
   <code>
 +------------------------------+--------------+------+-----+---------+-------+
@@ -323,7 +323,7 @@ STALLED: The vehicle has not made any forward progress in a particular amount of
 
 h4. obanyc_last_known_vehicle
 
-This table stores vehicle's last known location. Data persisted is a combination of real time and inference data to indicate vehicle's latest location. The table is as shown below
+This table stores vehicle's last known location. Data persisted is a combination of real time and inference data to indicate vehicle's latest location. The MySQL DDL is as shown below
 <pre>
   <code>
 +------------------------------+--------------+------+-----+---------+-------+
@@ -373,7 +373,7 @@ The columns are combination of real time and inferred table columns with their d
 
 h4. obanyc_invalidlocationreport
 
-This table stores error messages that occur when persisting real time or inference records. The table is as shown below
+This table stores error messages that occur when persisting real time or inference records. The MySQL DDL is as shown below
 <pre>
   <code>
 +-----------------------+----------+------+-----+---------+----------------+
@@ -399,7 +399,7 @@ A brief description of the columns is as given below.
 
 h4. obanyc_crewassignment
 
-This table stores crew assignment data that is uploaded by Transit Agency everyday. The table is as shown below
+This table stores crew assignment data that is uploaded by Transit Agency everyday. The MySQL DDL is as shown below
 <pre>
   <code>
 +--------------+--------------+------+-----+---------+-------+
@@ -429,7 +429,7 @@ A brief description of the columns is as given below.
 
 h4. obanyc_vehiclepullout
 
-This table stores vehicle pullout data that is uploaded by Transit Agency everyday. The table is as shown below
+This table stores vehicle pullout data that is uploaded by Transit Agency everyday. The MySQL DDL is as shown below
 <pre>
   <code>
 +----------------+--------------+------+-----+---------+-------+
@@ -465,7 +465,7 @@ A brief description of the columns is as given below.
 
 h4. obanyc_depot
 
-This table stores the depot assignment data that is uploaded by Transit Agency everyday. The table is as shown below
+This table stores the depot assignment data that is uploaded by Transit Agency everyday. The MySQL DDL is as shown below
 <pre>
   <code>
 +------------+-------------+------+-----+---------+-------+
@@ -491,7 +491,7 @@ A brief description of the columns is as given below.
 
 h4. obanyc_systemlog
 
-This table acts as a system log and stores messages logged by all the components of the system such as TDM, Admin server, Archiver etc. The table is as shown below
+This table acts as a system log and stores messages logged by all the components of the system such as TDM, Admin server, Archiver etc. The MySQL DDL is as shown below
 <pre>
   <code>
 +--------------+--------------+------+-----+---------+-------+
