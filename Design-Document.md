@@ -248,7 +248,7 @@ The layover states are inferred by their current motion state (i.e. in motion, o
 * LAYOVER_AFTER: when at the terminal location of the last stop in the inferred block.
 
 ###### Base Locations
-A vehicle is at base when it is within a polygon in the [BaseLocations.txt](https://github.com/camsys/onebusaway-nyc/onebusaway-nyc-admin-webapp/src/main/resources/BaseLocations.txt) file.
+A vehicle is at base when it is within a polygon in the [BaseLocations.txt](https://github.com/camsys/onebusaway-nyc/blob/master/onebusaway-nyc-admin-webapp/src/main/resources/BaseLocations.txt) file.
 
 ##### Operational Statuses
 The system assigns one (or many, except in the case of "DEFAULT" and "BLOCKINF") of the following statuses to each vehicle:
