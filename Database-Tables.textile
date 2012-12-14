@@ -179,35 +179,40 @@ h4. obanyc_cclocationreport
 
 This table stores the real time vehicle data received from the queue. The MySQL DDL is as shown below
 <pre>
-  <code>
-+------------------------------------+--------------+------+-----+---------+-------+
-| Field                              | Type         | Null | Key | Default | Extra |
-+------------------------------------+--------------+------+-----+---------+-------+
-| id                                 | bigint(20)   | NO   | PRI | 0       |       |
-| archive_time_received              | datetime     | NO   |     | NULL    |       |
-| data_quality_qualitative_indicator | tinyint(4)   | YES  |     | NULL    |       |
-| dest_sign_code                     | int(11)      | NO   |     | NULL    |       |
-| direction_deg                      | decimal(5,2) | NO   |     | NULL    |       |
-| emergency_code                     | varchar(1)   | YES  |     | NULL    |       |
-| latitude                           | decimal(9,6) | NO   |     | NULL    |       |
-| longitude                          | decimal(9,6) | NO   |     | NULL    |       |
-| manufacturer_data                  | varchar(64)  | NO   | MUL | NULL    |       |
-| nmea_sentence_gpgga                | varchar(160) | YES  |     | NULL    |       |
-| nmea_sentence_gprmc                | varchar(160) | YES  |     | NULL    |       |
-| operator_id_designator             | varchar(16)  | NO   |     | NULL    |       |
-| raw_message                        | longtext     | NO   |     | NULL    |       |
-| request_id                         | int(11)      | NO   |     | NULL    |       |
-| route_id_designator                | varchar(16)  | NO   |     | NULL    |       |
-| run_id_designator                  | varchar(32)  | NO   |     | NULL    |       |
-| speed                              | decimal(4,1) | NO   |     | NULL    |       |
-| time_received                      | datetime     | NO   | PRI | NULL    |       |
-| time_reported                      | datetime     | NO   |     | NULL    |       |
-| UUID                               | varchar(36)  | NO   | MUL | NULL    |       |
-| vehicle_agency_designator          | varchar(64)  | NO   |     | NULL    |       |
-| vehicle_agency_id                  | int(11)      | NO   |     | NULL    |       |
-| vehicle_id                         | int(11)      | NO   | PRI | NULL    |       |
-| time_received_index                | datetime     | YES  | MUL | NULL    |       |
-+------------------------------------+--------------+------+-----+---------+-------+
+ <code>
+  CREATE TABLE `obanyc_cclocationreport` (
+  `id` bigint(20) NOT NULL DEFAULT '0',
+  `archive_time_received` datetime NOT NULL,
+  `data_quality_qualitative_indicator` tinyint(4) DEFAULT NULL,
+  `dest_sign_code` int(11) NOT NULL,
+  `direction_deg` decimal(5,2) NOT NULL,
+  `emergency_code` varchar(1) DEFAULT NULL,
+  `latitude` decimal(9,6) NOT NULL,
+  `longitude` decimal(9,6) NOT NULL,
+  `manufacturer_data` varchar(64) NOT NULL,
+  `nmea_sentence_gpgga` varchar(160) DEFAULT NULL,
+  `nmea_sentence_gprmc` varchar(160) DEFAULT NULL,
+  `operator_id_designator` varchar(16) NOT NULL,
+  `raw_message` longtext NOT NULL,
+  `request_id` int(11) NOT NULL,
+  `route_id_designator` varchar(16) NOT NULL,
+  `run_id_designator` varchar(32) NOT NULL,
+  `speed` decimal(4,1) NOT NULL,
+  `time_received` datetime NOT NULL,
+  `time_reported` datetime NOT NULL,
+  `UUID` varchar(36) NOT NULL,
+  `vehicle_agency_designator` varchar(64) NOT NULL,
+  `vehicle_agency_id` int(11) NOT NULL,
+  `vehicle_id` int(11) NOT NULL,
+  `time_received_index` datetime DEFAULT NULL,
+  PRIMARY KEY (`time_received`,`vehicle_id`,`id`),
+  KEY `id` (`id`),
+  KEY `time_received_index` (`time_received_index`,`dest_sign_code`),
+  KEY `vehicle_id` (`vehicle_id`,`time_reported`),
+  KEY `vehicle_id_2` (`vehicle_id`,`time_received`),
+  KEY `manufacturer_data` (`manufacturer_data`),
+  KEY `UUID` (`UUID`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1<code>
   </code>
 </pre> 
 
@@ -244,42 +249,45 @@ h4. obanyc_inferredlocation
 This table stores the data processed by inference engine. Inference engine puts its results on inference queue, and they are persisted by archiver web application from this queue. The MySQL DDL is as shown below
 <pre>
   <code>
-+------------------------------+--------------+------+-----+---------+-------+
-| Field                        | Type         | Null | Key | Default | Extra |
-+------------------------------+--------------+------+-----+---------+-------+
-| id                           | bigint(20)   | NO   | PRI | 0       |       |
-| agency_id                    | varchar(64)  | NO   |     | NULL    |       |
-| archive_time_received        | datetime     | NO   |     | NULL    |       |
-| assigned_run_number          | varchar(8)   | YES  |     | NULL    |       |
-| assigned_run_route           | varchar(8)   | YES  |     | NULL    |       |
-| depot_id                     | varchar(16)  | YES  |     | NULL    |       |
-| distance_along_block         | double       | YES  |     | NULL    |       |
-| distance_along_trip          | double       | YES  |     | NULL    |       |
-| emergency_flag               | bit(1)       | NO   |     | NULL    |       |
-| inference_is_formal          | bit(1)       | NO   |     | NULL    |       |
-| inferred_block_id            | varchar(64)  | YES  |     | NULL    |       |
-| inferred_dest_sign_code      | int(11)      | YES  |     | NULL    |       |
-| inferred_direction_id        | varchar(1)   | YES  |     | NULL    |       |
-| inferred_latitude            | decimal(9,6) | YES  |     | NULL    |       |
-| inferred_longitude           | decimal(9,6) | YES  |     | NULL    |       |
-| inferred_operator_id         | varchar(16)  | YES  |     | NULL    |       |
-| inferred_phase               | varchar(32)  | NO   |     | NULL    |       |
-| inferred_route_id            | varchar(32)  | YES  |     | NULL    |       |
-| inferred_run_id              | varchar(16)  | YES  |     | NULL    |       |
-| inferred_status              | varchar(32)  | NO   |     | NULL    |       |
-| inferred_trip_id             | varchar(64)  | YES  |     | NULL    |       |
-| last_location_update_time    | bigint(20)   | NO   |     | NULL    |       |
-| last_update_time             | bigint(20)   | NO   |     | NULL    |       |
-| next_scheduled_stop_distance | double       | YES  |     | NULL    |       |
-| next_scheduled_stop_id       | varchar(32)  | YES  |     | NULL    |       |
-| schedule_deviation           | int(11)      | YES  |     | NULL    |       |
-| service_date                 | datetime     | NO   |     | NULL    |       |
-| time_reported                | datetime     | NO   | PRI | NULL    |       |
-| UUID                         | varchar(36)  | NO   | MUL | NULL    |       |
-| vehicle_id                   | int(11)      | NO   | PRI | NULL    |       |
-| time_reported_index          | datetime     | YES  | MUL | NULL    |       |
-| assigned_run_id              | varchar(16)  | YES  |     | NULL    |       |
-+------------------------------+--------------+------+-----+---------+-------+
+CREATE TABLE `obanyc_inferredlocation` (
+  `id` bigint(20) NOT NULL DEFAULT '0',
+  `agency_id` varchar(64) NOT NULL,
+  `archive_time_received` datetime NOT NULL,
+  `assigned_run_number` varchar(8) DEFAULT NULL,
+  `assigned_run_route` varchar(8) DEFAULT NULL,
+  `depot_id` varchar(16) DEFAULT NULL,
+  `distance_along_block` double DEFAULT NULL,
+  `distance_along_trip` double DEFAULT NULL,
+  `emergency_flag` bit(1) NOT NULL,
+  `inference_is_formal` bit(1) NOT NULL,
+  `inferred_block_id` varchar(64) DEFAULT NULL,
+  `inferred_dest_sign_code` int(11) DEFAULT NULL,
+  `inferred_direction_id` varchar(1) DEFAULT NULL,
+  `inferred_latitude` decimal(9,6) DEFAULT NULL,
+  `inferred_longitude` decimal(9,6) DEFAULT NULL,
+  `inferred_operator_id` varchar(16) DEFAULT NULL,
+  `inferred_phase` varchar(32) NOT NULL,
+  `inferred_route_id` varchar(32) DEFAULT NULL,
+  `inferred_run_id` varchar(16) DEFAULT NULL,
+  `inferred_status` varchar(32) NOT NULL,
+  `inferred_trip_id` varchar(64) DEFAULT NULL,
+  `last_location_update_time` bigint(20) NOT NULL,
+  `last_update_time` bigint(20) NOT NULL,
+  `next_scheduled_stop_distance` double DEFAULT NULL,
+  `next_scheduled_stop_id` varchar(32) DEFAULT NULL,
+  `schedule_deviation` int(11) DEFAULT NULL,
+  `service_date` datetime NOT NULL,
+  `time_reported` datetime NOT NULL,
+  `UUID` varchar(36) NOT NULL,
+  `vehicle_id` int(11) NOT NULL,
+  `time_reported_index` datetime DEFAULT NULL,
+  `assigned_run_id` varchar(16) DEFAULT NULL,
+  PRIMARY KEY (`time_reported`,`vehicle_id`,`id`),
+  KEY `id` (`id`),
+  KEY `time_reported_index` (`time_reported_index`,`inferred_route_id`),
+  KEY `vehicle_id` (`vehicle_id`,`time_reported`),
+  KEY `UUID` (`UUID`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1
   </code>
 </pre> 
 
@@ -326,46 +334,45 @@ h4. obanyc_last_known_vehicle
 This table stores vehicle's last known location. Data persisted is a combination of real time and inference data to indicate vehicle's latest location. The MySQL DDL is as shown below
 <pre>
   <code>
-+------------------------------+--------------+------+-----+---------+-------+
-| Field                        | Type         | Null | Key | Default | Extra |
-+------------------------------+--------------+------+-----+---------+-------+
-| vehicle_id                   | int(11)      | NO   | PRI | NULL    |       |
-| agency_id                    | varchar(64)  | NO   |     | NULL    |       |
-| archive_time_received        | varchar(255) | NO   |     | NULL    |       |
-| depot_id                     | varchar(16)  | YES  |     | NULL    |       |
-| dest_sign_code               | int(11)      | NO   |     | NULL    |       |
-| direction_deg                | decimal(5,2) | NO   |     | NULL    |       |
-| distance_along_block         | double       | YES  |     | NULL    |       |
-| distance_along_trip          | double       | YES  |     | NULL    |       |
-| emergency_code               | varchar(1)   | YES  |     | NULL    |       |
-| inference_is_formal          | bit(1)       | NO   |     | NULL    |       |
-| inferred_block_id            | varchar(64)  | YES  |     | NULL    |       |
-| inferred_dest_sign_code      | int(11)      | YES  |     | NULL    |       |
-| inferred_direction_id        | varchar(1)   | YES  |     | NULL    |       |
-| inferred_latitude            | decimal(9,6) | YES  |     | NULL    |       |
-| inferred_longitude           | decimal(9,6) | YES  |     | NULL    |       |
-| inferred_operator_id         | varchar(16)  | YES  |     | NULL    |       |
-| inferred_phase               | varchar(32)  | NO   |     | NULL    |       |
-| inferred_route_id            | varchar(32)  | YES  |     | NULL    |       |
-| inferred_run_id              | varchar(16)  | YES  |     | NULL    |       |
-| inferred_status              | varchar(32)  | NO   |     | NULL    |       |
-| inferred_trip_id             | varchar(64)  | YES  |     | NULL    |       |
-| latitude                     | decimal(9,6) | NO   |     | NULL    |       |
-| longitude                    | decimal(9,6) | NO   |     | NULL    |       |
-| next_scheduled_stop_distance | double       | YES  |     | NULL    |       |
-| next_scheduled_stop_id       | varchar(32)  | YES  |     | NULL    |       |
-| operator_id_designator       | varchar(16)  | NO   |     | NULL    |       |
-| route_id_designator          | varchar(16)  | NO   |     | NULL    |       |
-| run_id_designator            | varchar(32)  | NO   |     | NULL    |       |
-| schedule_deviation           | int(11)      | YES  |     | NULL    |       |
-| service_date                 | varchar(255) | NO   |     | NULL    |       |
-| speed                        | decimal(4,1) | NO   |     | NULL    |       |
-| time_received                | varchar(255) | NO   |     | NULL    |       |
-| time_reported                | varchar(255) | NO   |     | NULL    |       |
-| UUID                         | varchar(36)  | NO   |     | NULL    |       |
-| vehicle_agency_id            | int(11)      | NO   |     | NULL    |       |
-| assigned_run_id              | varchar(16)  | YES  |     | NULL    |       |
-+------------------------------+--------------+------+-----+---------+-------+
+CREATE TABLE `obanyc_last_known_vehicle` (
+  `vehicle_id` int(11) NOT NULL,
+  `agency_id` varchar(64) NOT NULL,
+  `archive_time_received` varchar(255) NOT NULL,
+  `depot_id` varchar(16) DEFAULT NULL,
+  `dest_sign_code` int(11) NOT NULL,
+  `direction_deg` decimal(5,2) NOT NULL,
+  `distance_along_block` double DEFAULT NULL,
+  `distance_along_trip` double DEFAULT NULL,
+  `emergency_code` varchar(1) DEFAULT NULL,
+  `inference_is_formal` bit(1) NOT NULL,
+  `inferred_block_id` varchar(64) DEFAULT NULL,
+  `inferred_dest_sign_code` int(11) DEFAULT NULL,
+  `inferred_direction_id` varchar(1) DEFAULT NULL,
+  `inferred_latitude` decimal(9,6) DEFAULT NULL,
+  `inferred_longitude` decimal(9,6) DEFAULT NULL,
+  `inferred_operator_id` varchar(16) DEFAULT NULL,
+  `inferred_phase` varchar(32) NOT NULL,
+  `inferred_route_id` varchar(32) DEFAULT NULL,
+  `inferred_run_id` varchar(16) DEFAULT NULL,
+  `inferred_status` varchar(32) NOT NULL,
+  `inferred_trip_id` varchar(64) DEFAULT NULL,
+  `latitude` decimal(9,6) NOT NULL,
+  `longitude` decimal(9,6) NOT NULL,
+  `next_scheduled_stop_distance` double DEFAULT NULL,
+  `next_scheduled_stop_id` varchar(32) DEFAULT NULL,
+  `operator_id_designator` varchar(16) NOT NULL,
+  `route_id_designator` varchar(16) NOT NULL,
+  `run_id_designator` varchar(32) NOT NULL,
+  `schedule_deviation` int(11) DEFAULT NULL,
+  `service_date` varchar(255) NOT NULL,
+  `speed` decimal(4,1) NOT NULL,
+  `time_received` varchar(255) NOT NULL,
+  `time_reported` varchar(255) NOT NULL,
+  `UUID` varchar(36) NOT NULL,
+  `vehicle_agency_id` int(11) NOT NULL,
+  `assigned_run_id` varchar(16) DEFAULT NULL,
+  PRIMARY KEY (`vehicle_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1
   </code>
 </pre> 
 
@@ -376,15 +383,14 @@ h4. obanyc_invalidlocationreport
 This table stores error messages that occur when persisting real time or inference records. The MySQL DDL is as shown below
 <pre>
   <code>
-+-----------------------+----------+------+-----+---------+----------------+
-| Field                 | Type     | Null | Key | Default | Extra          |
-+-----------------------+----------+------+-----+---------+----------------+
-| id                    | int(11)  | NO   | PRI | NULL    | auto_increment |
-| archive_time_received | datetime | NO   |     | NULL    |                |
-| exception_message     | longtext | NO   |     | NULL    |                |
-| raw_message           | longtext | NO   |     | NULL    |                |
-| time_received         | datetime | YES  |     | NULL    |                |
-+-----------------------+----------+------+-----+---------+----------------+
+CREATE TABLE `obanyc_invalidlocationreport` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `archive_time_received` datetime NOT NULL,
+  `exception_message` longtext NOT NULL,
+  `raw_message` longtext NOT NULL,
+  `time_received` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=7240 DEFAULT CHARSET=latin1
   </code>
 </pre> 
 
@@ -402,17 +408,16 @@ h4. obanyc_crewassignment
 This table stores crew assignment data that is uploaded by Transit Agency everyday. The MySQL DDL is as shown below
 <pre>
   <code>
-+--------------+--------------+------+-----+---------+-------+
-| Field        | Type         | Null | Key | Default | Extra |
-+--------------+--------------+------+-----+---------+-------+
-| id           | int(11)      | NO   | PRI | NULL    |       |
-| agency_id    | varchar(64)  | YES  |     | NULL    |       |
-| depot_id     | varchar(16)  | YES  |     | NULL    |       |
-| operator_id  | varchar(16)  | YES  |     | NULL    |       |
-| run          | varchar(255) | YES  |     | NULL    |       |
-| service_date | date         | NO   |     | NULL    |       |
-| updated      | datetime     | YES  |     | NULL    |       |
-+--------------+--------------+------+-----+---------+-------+
+CREATE TABLE `obanyc_crewassignment` (
+  `id` int(11) NOT NULL,
+  `agency_id` varchar(64) DEFAULT NULL,
+  `depot_id` varchar(16) DEFAULT NULL,
+  `operator_id` varchar(16) DEFAULT NULL,
+  `run` varchar(255) DEFAULT NULL,
+  `service_date` date NOT NULL,
+  `updated` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1
   </code>
 </pre> 
 
@@ -432,20 +437,19 @@ h4. obanyc_vehiclepullout
 This table stores vehicle pullout data that is uploaded by Transit Agency everyday. The MySQL DDL is as shown below
 <pre>
   <code>
-+----------------+--------------+------+-----+---------+-------+
-| Field          | Type         | Null | Key | Default | Extra |
-+----------------+--------------+------+-----+---------+-------+
-| id             | int(11)      | NO   | PRI | NULL    |       |
-| agency_id      | varchar(64)  | YES  |     | NULL    |       |
-| agency_id_tcip | int(11)      | YES  |     | NULL    |       |
-| depot_id       | varchar(16)  | YES  |     | NULL    |       |
-| operator_id    | varchar(16)  | YES  |     | NULL    |       |
-| pullin_time    | datetime     | YES  |     | NULL    |       |
-| pullout_time   | datetime     | YES  |     | NULL    |       |
-| run            | varchar(255) | YES  |     | NULL    |       |
-| service_date   | date         | NO   |     | NULL    |       |
-| vehicle_id     | int(11)      | NO   |     | NULL    |       |
-+----------------+--------------+------+-----+---------+-------+
+CREATE TABLE `obanyc_vehiclepullout` (
+  `id` int(11) NOT NULL,
+  `agency_id` varchar(64) DEFAULT NULL,
+  `agency_id_tcip` int(11) DEFAULT NULL,
+  `depot_id` varchar(16) DEFAULT NULL,
+  `operator_id` varchar(16) DEFAULT NULL,
+  `pullin_time` datetime DEFAULT NULL,
+  `pullout_time` datetime DEFAULT NULL,
+  `run` varchar(255) DEFAULT NULL,
+  `service_date` date NOT NULL,
+  `vehicle_id` int(11) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1
   </code>
 </pre> 
 
@@ -468,15 +472,14 @@ h4. obanyc_depot
 This table stores the depot assignment data that is uploaded by Transit Agency everyday. The MySQL DDL is as shown below
 <pre>
   <code>
-+------------+-------------+------+-----+---------+-------+
-| Field      | Type        | Null | Key | Default | Extra |
-+------------+-------------+------+-----+---------+-------+
-| id         | int(11)     | NO   | PRI | NULL    |       |
-| agency_id  | varchar(64) | YES  |     | NULL    |       |
-| date       | date        | NO   |     | NULL    |       |
-| depot_id   | varchar(16) | YES  |     | NULL    |       |
-| vehicle_id | int(11)     | NO   |     | NULL    |       |
-+------------+-------------+------+-----+---------+-------+
+CREATE TABLE `obanyc_depot` (
+  `id` int(11) NOT NULL,
+  `agency_id` varchar(64) DEFAULT NULL,
+  `date` date NOT NULL,
+  `depot_id` varchar(16) DEFAULT NULL,
+  `vehicle_id` int(11) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1
   </code>
 </pre> 
 
@@ -494,15 +497,14 @@ h4. obanyc_systemlog
 This table acts as a system log and stores messages logged by all the components of the system such as TDM, Admin server, Archiver etc. The MySQL DDL is as shown below
 <pre>
   <code>
-+--------------+--------------+------+-----+---------+-------+
-| Field        | Type         | Null | Key | Default | Extra |
-+--------------+--------------+------+-----+---------+-------+
-| id           | bigint(20)   | NO   | PRI | NULL    |       |
-| component    | varchar(32)  | YES  |     | NULL    |       |
-| message      | varchar(255) | NO   |     | NULL    |       |
-| message_date | datetime     | NO   |     | NULL    |       |
-| priority     | int(11)      | YES  |     | NULL    |       |
-+--------------+--------------+------+-----+---------+-------+
+CREATE TABLE `obanyc_systemlog` (
+  `id` bigint(20) NOT NULL,
+  `component` varchar(32) DEFAULT NULL,
+  `message` varchar(255) NOT NULL,
+  `message_date` datetime NOT NULL,
+  `priority` int(11) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1
   </code>
 </pre> 
 
