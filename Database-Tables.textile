@@ -63,11 +63,10 @@ This table stores roles of system users. These roles are used to grant the requi
 
 <pre>
   <code>
-+-------+--------------+------+-----+---------+-------+
-| Field | Type         | Null | Key | Default | Extra |
-+-------+--------------+------+-----+---------+-------+
-| name  | varchar(255) | NO   | PRI | NULL    |       |
-+-------+--------------+------+-----+---------+-------+
+CREATE TABLE `oba_user_roles` (
+  `name` varchar(255) NOT NULL,
+  PRIMARY KEY (`name`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1
   </code>
 </pre> 
 
@@ -79,12 +78,15 @@ This table associates users to their roles in the system. It is a link between o
 
 <pre>
   <code>
-+------------+--------------+------+-----+---------+-------+
-| Field      | Type         | Null | Key | Default | Extra |
-+------------+--------------+------+-----+---------+-------+
-| user_id    | int(11)      | NO   | PRI | NULL    |       |
-| roles_name | varchar(255) | NO   | PRI | NULL    |       |
-+------------+--------------+------+-----+---------+-------+
+CREATE TABLE `oba_user_roles_mapping` (
+  `user_id` int(11) NOT NULL,
+  `roles_name` varchar(255) NOT NULL,
+  PRIMARY KEY (`user_id`,`roles_name`),
+  KEY `FK3AAF66C9159A0621` (`user_id`),
+  KEY `FK3AAF66C9B8180675` (`roles_name`),
+  CONSTRAINT `FK3AAF66C9159A0621` FOREIGN KEY (`user_id`) REFERENCES `oba_users` (`id`),
+  CONSTRAINT `FK3AAF66C9B8180675` FOREIGN KEY (`roles_name`) REFERENCES `oba_user_roles` (`name`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1
   </code>
 </pre> 
 
@@ -100,25 +102,24 @@ This table stores service alerts sent to the system by Transit Agency. These ser
 
 <pre>
   <code>
-+--------------------------+-------------+------+-----+---------+----------------+
-| Field                    | Type        | Null | Key | Default | Extra          |
-+--------------------------+-------------+------+-----+---------+----------------+
-| id                       | int(11)     | NO   | PRI | NULL    | auto_increment |
-| active_windows_json      | longtext    | YES  |     | NULL    |                |
-| all_affects_json         | longtext    | YES  |     | NULL    |                |
-| consequences_json        | longtext    | YES  |     | NULL    |                |
-| created_at               | datetime    | YES  |     | NULL    |                |
-| creation_time            | bigint(20)  | NO   |     | NULL    |                |
-| deleted                  | bit(1)      | YES  |     | NULL    |                |
-| descriptions_json        | longtext    | YES  |     | NULL    |                |
-| publication_windows_json | longtext    | YES  |     | NULL    |                |
-| reason                   | varchar(64) | YES  |     | NULL    |                |
-| service_alert_id         | varchar(64) | NO   |     | NULL    |                |
-| severity                 | varchar(64) | YES  |     | NULL    |                |
-| summaries_json           | longtext    | YES  |     | NULL    |                |
-| updated_at               | datetime    | YES  |     | NULL    |                |
-| urls_json                | longtext    | YES  |     | NULL    |                |
-+--------------------------+-------------+------+-----+---------+----------------+
+CREATE TABLE `obanyc_servicealerts` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `active_windows_json` longtext,
+  `all_affects_json` longtext,
+  `consequences_json` longtext,
+  `created_at` datetime DEFAULT NULL,
+  `creation_time` bigint(20) NOT NULL,
+  `deleted` bit(1) DEFAULT NULL,
+  `descriptions_json` longtext,
+  `publication_windows_json` longtext,
+  `reason` varchar(64) DEFAULT NULL,
+  `service_alert_id` varchar(64) NOT NULL,
+  `severity` varchar(64) DEFAULT NULL,
+  `summaries_json` longtext,
+  `updated_at` datetime DEFAULT NULL,
+  `urls_json` longtext,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=7563 DEFAULT CHARSET=latin1
   </code>
 </pre> 
 
@@ -147,16 +148,15 @@ This table stores service alert subscriptions. The MySQL DDL is as shown below
 
 <pre>
   <code>
-+----------------------+-------------+------+-----+---------+----------------+
-| Field                | Type        | Null | Key | Default | Extra          |
-+----------------------+-------------+------+-----+---------+----------------+
-| id                   | int(11)     | NO   | PRI | NULL    | auto_increment |
-| address              | longtext    | YES  |     | NULL    |                |
-| consecutive_failures | int(11)     | YES  |     | NULL    |                |
-| created_at           | datetime    | YES  |     | NULL    |                |
-| identifier           | varchar(64) | YES  |     | NULL    |                |
-| ref                  | varchar(64) | YES  |     | NULL    |                |
-+----------------------+-------------+------+-----+---------+----------------+
+CREATE TABLE `obanyc_servicealert_subscription` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `address` longtext,
+  `consecutive_failures` int(11) DEFAULT NULL,
+  `created_at` datetime DEFAULT NULL,
+  `identifier` varchar(64) DEFAULT NULL,
+  `ref` varchar(64) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=730 DEFAULT CHARSET=latin1
   </code>
 </pre> 
 
