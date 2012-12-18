@@ -99,7 +99,7 @@ This module provides a proxy that takes the body of an HTTP POST and converts it
 
 #### Inference Engine
 The inference engine is comprised of several modules:
-* onebusaway-nyc-vehicle-tracking-webapp - provides the configuration, controllers, and views to deploy to a JEE web container as a Web Archive File (WAR).  **TODO** provide more detail here, describe simulation UI, webservices, etc.
+* onebusaway-nyc-vehicle-tracking-webapp - provides the configuration, controllers, and views to deploy to a JEE web container as a Web Archive File (WAR). The webapp listens to the input queue which contains raw messages from buses, processes them in an individual thread per vehicle, and puts the inference output result on the output queue. The data structures involved are covered [here](https://github.com/camsys/onebusaway-nyc/wiki/Inferred-Bus-Data) and [here](https://github.com/camsys/onebusaway-nyc/wiki/Real-time-bus-data). The VTW also contains a simulator to simulate buses given the loaded bundle, a status screen to indicate the status of which buses the VTW is tracking and each vehicles' state, a page to manually change bundles upon request, and a "data debug" screen that lists likely problems with the loaded bundle (deprecated). 
 * onebusaway-nyc-vehicle-tracking - the core inference engine, containing queue listening logic, inference record modules, inference logic and services, simulation services for playback, and queue output logic.
 * onebusaway-nyc-transit-data-federation - aka the Transit Data Service (TDS) is embedded in the inference engine for faster querying of bundle data
 
@@ -141,9 +141,6 @@ Agency_X releases pick A, with 1/1/2011 - 4/3/2011
 ...then releases pick B with 4/2/2011 - 7/1/2011
 ```
 * The service date ranges should all be the same across GTFS sets in one bundle, and ideally within an GTFS set. The latter might not be strictly true, but if there's one service date range that extends beyond the other, we should probably warn about that, since it might be a mistake...
-
-###### In-Memory Data Structures
-** TODO Class Diagram
 
 ###### Multi-agency Requirement
 All values that are agency-specific will use the "AgencyAndId" class from OneBusAway in cases where data from different agencies can be mixed together. The "AgencyAndId" class allows the specification (or prefixing) of a value with an agency identifier.
@@ -403,7 +400,18 @@ shared resources used in both onebusaway-nyc-webapp and onebusaway-nyc-sms-webap
 **TODO** forked version of OBA API
 
 ##### onebusaway-nyc-transit-data-federation-webapp
-**TODO** provide detail
+The onebusaway-nyc-transit-data-federation is a collection of transit data services that are an overlay over the existing OBA core services. These are things that are imagined to be NYC specific, that may be merged into OBA core in the future depending on community appetite. 
+
+Examples:
+* Bundle switching service: switches bundles when the currently loaded one expires.
+* Run Service: matches trips to runs from MTA internal schedule formats (STIF).
+* Destination Sign Code Service: matches trips to "DSCs", an MTA convention.
+* Base Location Service: checks to see if a coordinate is within a base/depot.
+* Prediction Integration Services: components that inject records into the OneBusAway Transit Data Service from an external prediction source.
+* Scheduled Service Service: answers queries about available service in a given route/direction(+stop). 
+* NycTransitDataService: a wrapper for the OBA Transit Data Service that permits extension from within the NYC-TDF. 
+
+The onebusaway-nyc-transit-data-federation-*webapp* exposes all of the above via Hessian so that multiple front-end webapps (e.g. nyc-webapp and nyc-sms-webapp) can all connect to one running instance and avoid the requirement to have multiple bundles loaded into memory at once. 
 
 #### Transit Data Manager
 Transit Data Manager component consists for four modules 
