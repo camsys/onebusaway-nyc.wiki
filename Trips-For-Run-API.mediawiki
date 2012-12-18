@@ -13,14 +13,22 @@ Unknown/archive?
 !URL Parameter
 !Example
 !Description
+!Default
 |-
 |id 
 |B63-119 
 |The runID initially applied to a trip
+|N/A
+|-
+|agencyId 
+|MTA 
+|Agency ID of the run
+|N/A
 |-
 |time (optional)
-| UNKNOWN 
-| UNKNOWN
+| 2012-12-06_10-30-00 
+| ms since the unix epoch or of the form YYYY-MM-DD_HH-MM-SS
+| NOW
 |}
 ===Response===
 Returns JSON data similar to:
