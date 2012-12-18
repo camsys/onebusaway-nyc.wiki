@@ -397,7 +397,7 @@ provides the SMS web application.
 shared resources used in both onebusaway-nyc-webapp and onebusaway-nyc-sms-webapp, possibly more.
 
 ##### onebusaway-nyc-api-webapp
-**TODO** forked version of OBA API
+A version of the onebusaway-api model/on-the-wire classes with the real time status information removed. In MTA Bus Time, the OneBusAway API is used for discovery of static/schedule data only, and realtime data comes from the standards-based SIRI APIs. This forked version of the model classes fulfills that vision. If other deployments would like real time data to be exported via the OneBusAway API, you can point the standard onebusaway-api-webapp to the OneBusAway NYC transit data service. 
 
 ##### onebusaway-nyc-transit-data-federation-webapp
 The onebusaway-nyc-transit-data-federation is a collection of transit data services that are an overlay over the existing OBA core services. These are things that are imagined to be NYC specific, that may be merged into OBA core in the future depending on community appetite. 
