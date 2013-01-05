@@ -31,14 +31,14 @@ Start with a fresh Ubuntu 12.04 instance, such as an Amazon EC2 instance.  Onebu
     $ make && sudo make install
 * create two databases
 
-    $ mysql -u root -pchangme
-    mysql> create database onbusaway-nyc;
-    mysql> create database onebusaway-nyc-archive;
+    $ mysql -u root -p
+    mysql> create database onebusaway_nyc;
+    mysql> create database onebusaway_nyc_archive;
     mysql> \q
 * download the onebusaway src
 
     $ cd ~/src
-    $ git clone git@github.com:camsys/onebusaway-nyc.git
+    $ git clone https://github.com/camsys/onebusaway-nyc.git
 * Install Eclipse.  The springsource version 2.9.2 comes with goodies that work well with onebusaway.  (I stick with version 2.9.2 because of some plugin dependencies.  Use what works for you)
 
     $ cd ~/src
