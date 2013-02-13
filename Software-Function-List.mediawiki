@@ -21,7 +21,7 @@ These are applications and programming languages necessary for onebusaway-nyc.
 |-
 | Java || Software Programming Language || 1.6.x || [[GPL|http://www.gnu.org/licenses/gpl.html]] || openjdk-6-jdk
 |-
-| Ruby || Monitoring and Configuration Scripting Language || 1.9.x || [[BSD 2-Clause|opensource.org/licenses/BSD-2-Clause]] || ruby
+| Ruby || Monitoring and Configuration Scripting Language || 1.9.x || [[BSD 2 Clause|http://opensource.org/licenses/BSD-2-Clause]] || ruby
 |-
 | Bash || Scripting Language || 3.2 || [[GPL|http://www.gnu.org/licenses/gpl.html]] || OS default
 |-
