@@ -21,31 +21,31 @@ These are applications and programming languages necessary for onebusaway-nyc.
 |-
 | Java || Software Programming Language || 1.6.x || [[GPL|http://www.gnu.org/licenses/gpl.html]] || openjdk-6-jdk
 |-
-| Ruby || Monitoring and Configuration Scripting Language || 1.9.x || [[BSD 2-Clause|opensource.org/licenses/BSD-2-Clause]] | ruby
+| Ruby || Monitoring and Configuration Scripting Language || 1.9.x || [[BSD 2-Clause|opensource.org/licenses/BSD-2-Clause]] || ruby
 |-
-| Bash || Scripting Language || 3.2 | [[GPL|http://www.gnu.org/licenses/gpl.html]] | OS default
+| Bash || Scripting Language || 3.2 || [[GPL|http://www.gnu.org/licenses/gpl.html]] || OS default
 |-
-| Apache || Webserver || 2.x || [[Apache v2|http://www.apache.org/licenses/LICENSE-2.0]] | apache2
+| Apache || Webserver || 2.x || [[Apache v2|http://www.apache.org/licenses/LICENSE-2.0]] || apache2
 |-
-| Tomcat || JEE Web Container | 6.0.x | [[Apache v2|http://www.apache.org/licenses/LICENSE-2.0]] | tomcat6
+| Tomcat || JEE Web Container || 6.0.x || [[Apache v2|http://www.apache.org/licenses/LICENSE-2.0]] || tomcat6
 |-
-| Eclipse || Development Environment | Eclipse 4.2 | [[Eclipse Public License|http://www.eclipse.org/legal/epl-v10.html]] | eclipse
+| Eclipse || Development Environment || Eclipse 4.2 || [[Eclipse Public License|http://www.eclipse.org/legal/epl-v10.html]] || eclipse
 |-
-| Maven || Build Tool | 3.0.4 | [[Apache v2|http://www.apache.org/licenses/LICENSE-2.0]] | download from mirror
+| Maven || Build Tool || 3.0.4 || [[Apache v2|http://www.apache.org/licenses/LICENSE-2.0]] || download from mirror
 |-
-| Git || Source Code Repository | 1.7.x.x | [[GPL v2|http://www.gnu.org/licenses/gpl-2.0.html]] | git
+| Git || Source Code Repository || 1.7.x.x || [[GPL v2|http://www.gnu.org/licenses/gpl-2.0.html]] || git
 |-
-| NTP || Network Time Protocol (clock synchronization) | 4.2.x | [[custom|http://www.eecis.udel.edu/~mills/ntp/html/copyright.html]] | ntdp
+| NTP || Network Time Protocol (clock synchronization) || 4.2.x || [[custom|http://www.eecis.udel.edu/~mills/ntp/html/copyright.html]] || ntdp
 |-
-| ZeroMQ || Enterprise Queueing | 2.2.x | [[LGPL|http://www.gnu.org/copyleft/lesser.html]] | download from mirror
+| ZeroMQ || Enterprise Queueing || 2.2.x || [[LGPL|http://www.gnu.org/copyleft/lesser.html]] || download from mirror
 |-
-| Python | Scripting Language | 2.7.x | [[GPL-compatible|http://docs.python.org/2/license.html]] | python
+| Python || Scripting Language || 2.7.x || [[GPL-compatible|http://docs.python.org/2/license.html]] || python
 |-
-| TransitFeed GTFS Validator | GTFS Validator | 1.2.11 | [[Apache v2|http://www.apache.org/licenses/LICENSE-2.0]] | download from mirror
+| TransitFeed GTFS Validator || GTFS Validator || 1.2.11 || [[Apache v2|http://www.apache.org/licenses/LICENSE-2.0]] || download from mirror
 |-
-| MySQL | Database client/server | 5.5.x | [[GPL|http://www.gnu.org/licenses/gpl.html]] | mysql-client,mysql-server,mysql-common,libmysqlclient-dev
+| MySQL || Database client/server || 5.5.x || [[GPL|http://www.gnu.org/licenses/gpl.html]] || mysql-client,mysql-server,mysql-common,libmysqlclient-dev
 |-
-| s3cmd | Command Line Interface to AWS S3 | 1.0.x | [[GPL v2|http://www.gnu.org/licenses/gpl-2.0.html]] | s3cmd
+| s3cmd || Command Line Interface to AWS S3 || 1.0.x || [[GPL v2|http://www.gnu.org/licenses/gpl-2.0.html]] || s3cmd
 |}
 
 == Ruby Packages ==
@@ -58,24 +58,21 @@ Ruby is used for configuration and monitoring, and as such brings with it its ow
 ! Function
 ! Version
 |-
-| bluepill || job scheduler daemon | 0.0.60
+| bluepill || job scheduler daemon || 0.0.60
 |-
-| rails || web application framework | 3.1.x
+| rails || web application framework || 3.1.x
 |-
-| gem || version manager | 1.8.x
+| gem || version manager || 1.8.x
 |-
-| fog || cloud resources library | 1.3.x
+| fog || cloud resources library || 1.3.x
 |-
-| nokogiri || HTML/XML parsing utilities | 1.5.x
+| nokogiri || HTML/XML parsing utilities || 1.5.x
 |}
 
 == Java Modules ==
 Java is a mature, enterprise class language that provides a rich feature set.  Maven is build and versioning tool that allows Java software modules to be shared, especially open source software modules.  Below is the complete list of Maven dependencies required for this project.  Where possible, dependencies have been marked for phase required (compile, run, test) and version.
 
-All Maven dependencies are downloaded from public open-source repositories and hence there license is implied to be open source.  Versions are not specified for brevity but at anytime can be determined by running:
-<pre>
-user@localhost:src/onebusaway-nyc$ mvn org.apache.maven.plugins:maven-dependency-plugin:2.5.1:list
-</pre>
+All Maven dependencies are downloaded from public open-source repositories and hence their license is implied to be open source. 
 
 Note:  The following was generated via this command:
 <pre>
