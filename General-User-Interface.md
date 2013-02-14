@@ -50,6 +50,20 @@ The results page shows service in both directions on the entered route. It also 
 
 ![Mobile stop click Page](images/screenshots/user/mobile-stop-click.png)
 
-Clicking on the stop displays bus status for that stop and the distance between approaching bus and the stop.
+Clicking on the stop displays inbound bus information as follows:
+_    Buses en-route: _
+        Upcoming bus arrivals to this stop (bus routes in a single direction) are sorted by first arrivals and identified by:
+            A route direction: 1) the bus route id and 2) the bus direction/destination ('to E Midtown 57 St'). 
+            Distance of a vehicle serving that route direction from the bus stop in miles, stops or distance-related terms (see Distance Based Measure/Display Thresholds below for details), and optionally wraparound or pre-departure behavior.
+    _No buses en-route to this stop_:
+        Bus routes currently scheduled to run but with no nearby buses headed towards this stop. More specifically, routes where:
+            1. No buses are currently headed to this stop from the 1st stop in this direction, also called a 'terminal' of the route, AND
+            2. No buses are headed to the terminal from within a threshold of X miles or 1 trip in the other direction (see Wraparound section below for specific information. Buses 'wraparound' at a terminal and change directions after a scheduled layover.)
+    _Not scheduled_:
+        Bus routes currently not scheduled to serve this stop at this time but that serve this stop at other times.
+    _Other stop information_:
+        - Stopcode (a unique 6-digit number identifying the bus stop)
+        - Service Alerts (for any route directions the stop serves)
+        - Stop Name (usually an intersection in NYC so this may not be unique among bus stops, especially nearby ones)
 
 The system can also be used by searching stop code, intersection or location instead of searching a route.
