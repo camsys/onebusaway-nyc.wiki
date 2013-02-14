@@ -160,7 +160,7 @@ This tool can be used to deploy configuration files to Transit Data Manager (TDM
 
 ![Deploy Configuration Files page](images/screenshots/admin/deploy-configuration.png)
 
-As per the instructions on screen shot, the files that need to be deployed should be copied to Amazon S3 manually. User can click 'Refresh' button once the files are copied to S3. This queries S3 to check if it has been updated and displays the results under **Files Available to Push to TDM** list on the page. User can then click 'Update Configuration' button for deployment process to begin. Success message is displayed if the deployment succeeds, error message is displayed otherwise.
+As per the instructions on screen shot, the files that need to be deployed should be manually copied to the Amazon S3 bucket listed. User can click 'Refresh' button once the files are copied to S3. This queries S3 to check if it has been updated and displays the results under **Files Available to Push to TDM** list on the page. User can then click 'Update Configuration' button for deployment process to begin. Success message is displayed if the deployment succeeds, error message is displayed otherwise.
 
   
  
