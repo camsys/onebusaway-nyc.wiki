@@ -75,4 +75,39 @@ The results page shows service in both directions on the entered route. It also 
   - Service Alerts (for any route directions the stop serves)
   - Stop Name (usually an intersection in NYC so this may not be unique among bus stops, especially nearby ones)
 
+### Distance Based Measure/Display Thresholds
+
+A simple decision rule will dictate if stops or miles are shown to the end user:
+
+show distance in miles if and only if:
+>(distance in miles to _immediate next stop_ is > D) OR 
+>(distance in stops to current stop is > N AND distance in miles to current stop > E)
+
+This is equivalent to:
+>(distance in miles to _immediate next stop_ is <= D) AND 
+>(distance in stops to current stop <= N OR  distance in miles to current stop <= E)
+
+Show "approaching" if and only if:
+>distance_in_miles to immediate next stop < P
+
+show "at stop" if and only if:
+>distance_in_miles to immediate next stop < T
+
+
+Where D, N, E, P, T are values configurable through the admin console.
+
+###Wraparound Behavior
+The system shows information about buses which will turn around at a terminal before heading towards the current stop.  That is, when looking at a stop on an eastbound stop, the system will not only show eastbound buses that are inbound, but also westbound buses which are near the end of their run (at which point they will turn around and become eastbound buses).  This will appear in a stop result as the phrase
+*"(+ scheduled layover at terminal)"*
+
+###Pre-Departure Behavior
+Pre-departure behavior depends on the formality of the inference for a given vehicle--if block level inference is present, the departure time for the next trip to be served is offered; if informal, no estimate is given. Terms used when pre-departure behavior is...
+
+Formal:
+"at terminal, scheduled to depart at HH:MM"
+
+Informal:
+"at terminal"
+
+
 The system can also be used by searching stop code, intersection or location instead of searching a route.
