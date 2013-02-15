@@ -551,7 +551,7 @@ The key classes/services are described below.
 #### Reporting Archive
 The reporting and archive component exists in a single module onebusaway-nyc-report-archive.  It contains classes for:
 * listening to the real-time and inference queues
-* archiving real-time and inference data
+* [archiving real-time and inference data](https://github.com/camsys/onebusaway-nyc/wiki/Archive+Component/)
 * exposing the operational API
 * exposing the historical API
 * monitoring the emergency bus flag status and making notification on a change in status
