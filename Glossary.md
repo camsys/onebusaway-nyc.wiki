@@ -30,7 +30,10 @@ Destination Sign (a.k.a. "Headsign")
 * A destination sign mounted on the front or side of a public transport vehicle, such as a bus that displays the vehicle's route number and destination.
 
 Emergency Message
-* In the case of an emergency on the bus, the operator presses a switch to make these lights blink and the text "EMERGENCY - CALL POLICE" will appear on the sign system. ‘
+* In the case of an emergency on the bus, the operator presses a switch to make these lights blink and the text "EMERGENCY - CALL POLICE" will appear on the sign system.
+
+Formal/Informal Inference
+* Formal Inference is an indicator of confidence the system has in the location of a bus.  In formal inference, there is high confidence and additional information and behavior are revealed to the user.  For instance, wraparound and scheduled departure information is dependent on formal inference.
 
 ODK - Operator Display Keyboard (headsign controller)
 * "Onboard device used to input the destination (sign codes by the bus operator."
