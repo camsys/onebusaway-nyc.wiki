@@ -1,0 +1,74 @@
+The Inference Engine creates new variables.  These are interleaved with raw data from the buses to create inference records.  These records are as follows:
+
+{|
+! Variable Name 
+! Example
+! Description
+|- 
+|inferred-run-id 
+|
+| Run ID (Run Route + Run Number)
+|-
+|inferred-block-id 
+|
+| Block ID is created by CIS during post-processing GTFS and STIF schedule data. 
+|-
+|inferred-trip-id 
+|
+| Trip ID, as presented in GTFS. For non-revenue trips or layovers, this may be the revenue following trip.
+|-
+|inferred-route-id 
+|
+| Concatenated GTFS Agency ID and Route ID 
+|-
+|inferred-direction-id 
+|
+| Matches to GTFS. Boolean 0/1 representing two directions of route. 
+|-
+|inferred-dest-sign-code 
+|
+| DSC inferred by CIS.
+|-
+|inferred-latitude 
+|
+| Latitude in decimal degrees. Inferred coordinates are generated to match the vehicle’s last position to a position directly on the geometry of the trip that it is assumed to be servicing. It is originally intended for the UI, but can be used when post-processing data to smooth out the error involved in GPS positioning. 
+|-
+|inferred-longitude 
+|
+| Inferred longitude in decimal degrees. 
+|-
+|inferred-phase 
+|
+|Phase inferred by CIS.
+|-
+|inferred-status 
+|Statuses are: DEFAULT: The default, normal status.
+DEVIATED: The vehicle has deviated significantly from its normal route.
+STALLED: The vehicle has not made any forward progress in a particular amount of time.
+| 
+|-
+|inference-is-formal 
+|
+|Boolean indicating confidence with vehicle inference. True signifies that there is a link between the run in UTS, to the pass number entered by the operator, and the behavior of the vehicle.  If true, the returned record may include additional inferred trip and route information even if the vehicle is not in revenue service. 
+|-
+|distance-along-block 
+|
+| Distance (in meters) since the vehicle began its block
+|-
+|distance-along-trip 
+|
+| Distance (in meters) since the vehicle began its current trip. 
+|-
+|next-scheduled-stop-id 
+|
+| Stop ID (DOT provided Box ID) of next stop according to GTFS. 
+|-
+|next-scheduled-stop-distance 
+|
+| Distance to next stop (in meters). 
+|-
+|schedule-deviation 
+|
+| Deviation from schedule, in seconds. Only present if inference is “formal.” Negative values indicate early, while positive values indicate delays. When Phase indicates a non-revenue move (e.g. “LAYOVER” or “DEADHEAD”) schedule deviation is the time until scheduled departure of the next revenue trip. 
+|-
+|}
