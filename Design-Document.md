@@ -46,7 +46,7 @@ The API web app receives and responds to API requests from third-party applicati
 
 Transit Data Manager contains configuration information for the entire system, and serves as a gateway between external data and the OBA system.  This includes things like schedule data, service alerts, crew and depot information, etc. It also provides APIs to query vehicle data. [Interface Design Document](https://github.com/camsys/onebusaway-nyc/wiki/Interface-Design) describes these APIs in detail
 
-### Report/archive
+### [Report/archive](https://github.com/camsys/onebusaway-nyc/wiki/Archive-Component)
 
 The Reporting and Archiving server consumes messages from both the raw and inferred queues and archives those messages to archive database. It provides APIs to query real time and historical data. These APIs are described in [Interface Design Document](https://github.com/camsys/onebusaway-nyc/wiki/Interface-Design).
 
