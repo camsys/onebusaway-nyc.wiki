@@ -154,6 +154,20 @@ Admin user can create an API key in the system using this utility. API keys are 
 
 Admin user can enter the required API key value in the text box and click 'Create' button. Success message is displayed on the page if API key creation succeeds.
 
+#### Webervice integration
+
+API key mangement can additionally be performed via webservices:
+
+<table>
+  <tr><th>URL</th><th>Operation</th></tr>
+  <tr><td>/api/keys/list</td><td>list all existing keys</td></tr>
+  <tr><td>/api/keys/create</td><td>creates a new, random API key</td></tr>
+  <tr><td>/api/keys/create/&lt;keyvalue&gt;</td><td>creates a new API key with the specified key value</td></tr>
+  <tr><td>/api/keys/delete/&lt;keyvalue&gt;</td><td>remotes the API key with the specified value</td></tr>
+</table>
+
+The result of the above calls is JSON indicating the outcome of the operation (success/failure/error).
+
 ### Update configuration files
 
 This tool can be used to deploy configuration files to Transit Data Manager (TDM). It currently supports deploying depot id maps and destination sign code files to TDM.  This tool can be accessed by clicking **Update Configuration Files** link on the welcome page. The interface looks like the following image
