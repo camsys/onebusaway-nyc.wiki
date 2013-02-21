@@ -609,9 +609,8 @@ The Transit Data Bundle Utility uses S3 as a file server, and expects the follow
             config/
                 tripToDSCMap.txt - the file assigning DSCs to subway shuttle runs, which have trips already (optional)
             builds/
-                <pick_name>_r<data_release>_b<build_num>/
-                    Built and packaged bundles placed here
-                    <pick_name>_r<data_release>_b<build_num>.tar.gz
+                <pick_name>_r<data_release>_b<build_num>/ 
+                    <pick_name>_r<data_release>_b<build_num>.tar.gz - Built and packaged bundles placed here
                     outputs/
                         All output logs and CSV statistics will be placed at this level.
                     inputs/ - The input data as downloaded as the first step in the bundle building process, archived for posterity
