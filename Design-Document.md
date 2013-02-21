@@ -606,15 +606,15 @@ The Transit Data Bundle Utility uses S3 as a file server, and expects the follow
                 GTFS_another_cta.zip - GTFS for another City Transit Agency
             stif_latest/ - (optional: see note below)
                 stifs_acta.zip - STIF files for A City Transit Agency
-            config
+            config/
                 tripToDSCMap.txt - the file assigning DSCs to subway shuttle runs, which have trips already (optional)
-            builds
-                <pick_name>_r<data_release>_b<build_num>
+            builds/
+                <pick_name>_r<data_release>_b<build_num>/
                     Built and packaged bundles placed here
                     <pick_name>_r<data_release>_b<build_num>.tar.gz
-                    outputs
+                    outputs/
                         All output logs and CSV statistics will be placed at this level.
-                    inputs - The input data as downloaded as the first step in the bundle building process, archived for posterity
+                    inputs/ - The input data as downloaded as the first step in the bundle building process, archived for posterity
 
 <b>A word on STIF files:</b>  STIF is a proprietary file format used by the MTA that contains additional schedule information not present in the GTFS.  It can be safely ignored.
 
