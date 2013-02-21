@@ -620,6 +620,7 @@ The Transit Data Bundle Utility uses S3 as a file server, and expects the follow
 ##### Transit Data Bundle Utility: Output Files
 
 ###### Summary Output File
+
 <b>Filename: summary.txt</b>
 
 <b>Contents:</b>
@@ -656,6 +657,163 @@ The Transit Data Bundle Utility uses S3 as a file server, and expects the follow
     Two trips on same run with same start time: 0
     Route IDs (from GTFS routes.txt) with no trips: 0
     
+
+###### Trips with null DSCs
+
+<b>Filename: trips_with_null_dscs.csv</b>
+
+<b>Columns:</b>
+
+    Trip ID From GTFS
+    ID info for trip layer in STIF
+
+<b>Example:</b>
+    gtfs_trip_id, stif_trip, stif_filename, stif_trip_record_line_num
+    MTA NYCT_20120108EE_079800_S78_0379_S7484_705, "TripIdentifier(MISC,05:15:00 or 31500,06:39:00 or 39900,905019,MISC-419)", non_holiday/stif.m_0001__.212001.sat, 22
+
+###### DSC Statistics
+
+<b>Filename: dsc_statistics.csv</b>
+
+<b>Columns:</b>
+
+    Number trips in STIF with DSC
+    Number distinct Route IDs in GTFS trips associated with DSC
+
+<b>Example:</b>
+
+    dsc, number_of_trips_in_stif, number_of_distinct_route_ids_in_gtfs
+    4630, 44561, 1
+    4631, 44561, 1
+
+###### GTFS trips not matched to STIF
+
+<b>Filename: gtfs_trips_with_no_stif_match.csv</b>
+
+<b>Columns:</b>
+
+    GTFS Trip id
+    What tuple was searched for in STIF?
+
+<b>Example:</b>
+
+    gtfs_trip_id, stif_trip
+    MTA NYCT_20120108EE_079800_S78_0379_S7484_705, "TripIdentifier(MISC,05:15:00 or 31500,06:39:00 or 39900,905019,MISC-419)"
+
+###### STIF trips not matched to GTFS
+
+<b>Filename: stif_trips_with_no_gtfs_match.csv</b>
+
+<b>Columns:</b>
+
+    ID info for trip layer in STIF 
+    What id/tuple was searched for in GTFS
+
+<b>Example:</b>
+
+    stif_trip, stif_filename, stif_trip_record_line_num
+    "TripIdentifier(MISC,05:15:00 or 31500,06:39:00 or 39900,905019,MISC-419)", non_holiday/stif.m_0001__.212001.sat, 22
+
+###### STIF trip layer entries with no DSC or no Sign Code Route
+
+<b>Filename: stif_trip_layers_with_missing_route.csv</b>
+
+<b>Columns:</b>
+
+    ID info for trip layer in STIF 
+    What is missing - DSC or sign code route
+
+<b>Example:</b>
+
+    stif_trip, stif_filename, stif_trip_record_line_num, missing_field
+    "TripIdentifier(MISC,05:15:00 or 31500,06:39:00 or 39900,905019,MISC-419)", non_holiday/stif.m_0001__.212001.sat, 22, DSC
+    "TripIdentifier(MISC,05:15:00 or 31500,06:39:00 or 39900,905019,MISC-419)", non_holiday/stif.m_0001__.212001.sat, 22, SIGN CODE ROUTE
+
+
+###### STIF trips without pullout
+
+<b>Filename: stif_trips_without_pullout.csv</b>
+
+<b>Columns:</b>
+
+    ID info for trip layer in STIF 
+    corresponding GTFS trip id
+    synthesized block id (note example synthesized block ID below is not necessarily representative of what we're actually using. 
+
+<b>Example:</b>
+
+    stif_trip, stif_filename, stif_trip_record_line_num, gtfs_trip_id, synthesized_block_id
+    "TripIdentifier(MISC,05:15:00 or 31500,06:39:00 or 39900,905019,MISC-419)", non_holiday/stif.m_0001__.212001.sat, 22, MTA NYCT_20120108EE_079800_S78_0379_S7484_705, MTA NYCT_20110904EE_01_333333_MISC_3333_orphan
+
+###### Route IDs (from GTFS routes.txt) with no trips
+
+<b>Filename: route_ids_with_no_trips.csv</b>
+
+<b>Columns:</b>
+
+    Agency ID
+    Route ID
+
+<b>Example:</b>
+
+    agency_id, route_id
+    MTA NYCT, B63
+
+###### Two trips on same run with same start time
+
+<b>Filename: trips_with_duplicate_run_and_start_time.csv</b>
+
+<b>Columns:</b>
+
+    (for both trips) ID info for trip layer in STIF 
+
+<b>Example:</b>
+
+    stif_trip1, stif_filename1, stif_trip_record_line_num1, stif_trip2, stif_filename2, stif_trip_record_line_num2
+    "TripIdentifier(MISC,05:15:00 or 31500,06:39:00 or 39900,905019,MISC-419)", non_holiday/stif.m_0001__.212001.sat, 22, "TripIdentifier(MISC,05:15:00 or 31500,06:39:00 or 39900,905019,MISC-419)", non_holiday/stif.m_0001__.212001.sat, 22
+
+###### Non-pullin STIF movement with no next movement/trip--"cliffhangers"
+
+<b>Filename: non_pullin_without_next_movement.csv</b>
+
+<b>Columns:</b>
+
+    ID info for trip layer in STIF
+
+<b>Example:</b>
+
+    stif_trip, stif_filename, stif_trip_record_line_num
+    "TripIdentifier(MISC,05:15:00 or 31500,06:39:00 or 39900,905019,MISC-419)", non_holiday/stif.m_0001__.212001.sat, 22
+
+
+###### GTFS-STIF Matched Trips Log
+
+<b>Filename: matched_trips_gtfs_stif.csv</b>
+
+<b>Columns:<b>
+
+    agency_id
+    service ID
+    block ID
+    trip ID
+    DSC
+    first stop ID
+    first stop time
+    last stop ID
+    last stop time
+    run ID (run route - run number)
+    relief run ID (run route - run number)
+    recovery time
+    trip is last in block?
+    trip is first in block?
+    sign code route from STIF
+    route ID from GTFS
+
+<b>Example:</b>
+
+    blockId,tripId,dsc,firstStop,firstStopTime,lastStop,lastStopTime,runId,reliefRunId,recoveryTime,firstInSeq,lastInSeq,signCodeRoute,gtfsRouteId
+    MTA NYCT_20120408CC_CH_53700_X0109-712_1,20120408CC_091500_X17_0312_X0109_712,7170,202910,54900,904045,62400,X0109-712,null,13,false,false,X17C,X17C
+
 
 ### Configurable Values
 Onebusaway-NYC system provides various configuration points that can be set with custom values. These configuration points exist in external configuration files, application contexts as well as Java code. The [Configurable Values](https://github.com/camsys/onebusaway-nyc/wiki/Configurable Values) provides a list of configuration values along with a brief description about them.
