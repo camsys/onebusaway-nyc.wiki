@@ -617,6 +617,46 @@ The Transit Data Bundle Utility uses S3 as a file server, and expects the follow
 
 <b>A word on STIF files:</b>  STIF is a proprietary file format used by the MTA that contains additional schedule information not present in the GTFS.  It can be safely ignored.
 
+##### Transit Data Bundle Utility: Output Files
+
+###### Summary Output File
+<b>Filename: summary.txt</b>
+
+<b>Contents:</b>
+
+    Number of lines for each file below, except the header line
+        For DSC Statistics file, number of lines with distinct route_ids greater than one.
+    Task Status: success or failure
+
+<b>Example:</b>
+
+    Task Status
+    ===========
+    Trips With Null DSCs: OK
+    GTFS trips not matched to STIF: OK
+    STIF trips not matched to GTFS: OK
+    STIF trip layer entries with no DSC or no Sign Code Route: FAIL
+    DSC Statistics: OK
+    STIF trips without pullout: OK
+    Non-pullin stif movement with no next movement/trip "cliffhangers": OK
+    Two trips on same run with same start time: OK
+    Route IDs (from GTFS routes.txt) with no trips: OK
+    STIF Task log: OK
+    
+    Status
+    ======
+    Trips With Null DSCs: 0
+    Total DSCs: 45
+    DSCs with more than one route ID: 0
+    GTFS trips not matched to STIF: 0
+    STIF trips not matched to GTFS: 0
+    STIF trip layer entries with no DSC or no Sign Code Route: 0
+    STIF trips without pullout: 0
+    Non-pullin stif movement with no next movement/trip "cliffhangers": 0
+    Two trips on same run with same start time: 0
+    Route IDs (from GTFS routes.txt) with no trips: 0
+    
+
 ### Configurable Values
 Onebusaway-NYC system provides various configuration points that can be set with custom values. These configuration points exist in external configuration files, application contexts as well as Java code. The [Configurable Values](https://github.com/camsys/onebusaway-nyc/wiki/Configurable Values) provides a list of configuration values along with a brief description about them.
 
