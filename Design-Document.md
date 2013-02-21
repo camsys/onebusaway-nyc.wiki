@@ -548,6 +548,70 @@ The key classes/services are described below.
 * *SiriServicePersister* - Persists service alerts fed to the system in obanyc_servicealert_subscription table.
 
 
+##### Bundle Management
+
+Bundles are staged on S3 in {{<bucket_name>/activebundles/<env>}}.  The Transit Data Utilty's Deploy Tab is then used to push them to the TDM for serving.
+
+The TDM places the bundles in {{/var/lib/obanyc/bundleservice/activebundles}}; this directory is polled for updates.
+
+<b>Bundle Conventions:</b>
+The {{/api/bundle/list}} webservice expects the following file structure:
+
+    /var/lib/obanyc/bundleservice/activebundles/
+      <bundle_1>/
+        BundleMetadata.json
+        data/
+        inputs/
+        outputs/
+      <bundle_2>/
+        BundleMetadata.json
+        data/
+        inputs/
+        outputs/
+
+BuneldeMetaData.json is a json file of this format:
+
+    {
+      "id": "all",
+      "name": "Test Bundle From Some Pick",
+      "applicable-agency-ids": [
+        "MTA NYCT"
+      ],
+      "service-date-from": "2011-06-03",
+      "service-date-to": "2012-04-09",
+      "created": "2011-11-13T10:10:00-05:00",
+      "updated": "2011-11-14T10:10:00-05:00",
+      "files": [
+		{ "filename": "BaseLocations.txt", "md5": "c1876be140be1e9de079068a1d41fcaf" },
+		{ "filename": "BlockLayoverIndices.obj", "md5": "bf65d73d8693ab3fc898dd5eeb701851" },
+		{ "filename": "BlockTripIndices.obj", "md5": "c6d5d375c517b522c3383eec1429ef72" },
+		{ "filename": "CalendarServiceData.obj", "md5": "907eb39c7fe08efa9139d3946f2c00fd" },
+		{ "filename": "DSCForTripIndices.obj", "md5": "86da1d78ceceecf2a0681477721d3661" },
+		{ "filename": "FrequencyBlockTripIndices.obj", "md5": "5a61d172722d8920444274d0249847c7" },
+		{ "filename": "NarrativeProvider.obj", "md5": "e84613022b293bbb4fa20ae524f71d1f" },
+		{ "filename": "NotInServiceDSCs.obj", "md5": "ac138569974661654d9114fa10085dcb" },
+		{ "filename": "NotInServiceDSCs.txt", "md5": "e2fa62c16c0a4160d998dc3ad0756dbe" },
+		{ "filename": "org_onebusaway_transit_data.log", "md5": "88786eb0aa6170cbc87b269c72cd9a21" },
+		{ "filename": "org_onebusaway_transit_data.properties", "md5": "914e0b1e70458db2874c4047f256cd95" },
+		{ "filename": "org_onebusaway_transit_data.script", "md5": "27a2df1991ce186e3508730c1f21919b" },
+		{ "filename": "ServiceAlerts.xml", "md5": "d41d8cd98f00b204e9800998ecf8427e" },
+		{ "filename": "ShapeGeospatialIndexData.obj.gz", "md5": "3254e15dc6ae75e2ca730b627cddaca8" },
+		{ "filename": "TransitGraph.obj", "md5": "136c0e66809b99216c8ce30e054c15a8" },
+		{ "filename": "TripRunData.obj", "md5": "61908a4ef53a3fedc0b87df1c819885c" },
+		{ "filename": "TripsForDSCIndices.obj", "md5": "55449f17f5580c87a3e2984f597e5985" },
+		{ "filename": "RouteSearchIndex/_0.cfs", "md5": "a433ca3d18337c81964a91ef8268e985" },
+		{ "filename": "RouteSearchIndex/_0.cfx", "md5": "a3a536b54bc4c97770d1861c038ba601" },
+		{ "filename": "RouteSearchIndex/segments_2", "md5": "8e5d608ee9f93bba75359ac9b17a1f4a" },
+		{ "filename": "RouteSearchIndex/segments.gen", "md5": "2eb2668d2bf13379fa3584b9a9867b46" },
+		{ "filename": "StopSearchIndex/_0.cfs", "md5": "52b07d75b51c89fd621be22956643901" },
+		{ "filename": "StopSearchIndex/_0.cfx", "md5": "67a2d5e0b498631086b5a00dd365fdbe" },
+		{ "filename": "StopSearchIndex/segments_2", "md5": "e2c5fcc1abf7dc23f8c780938425fb4d" },
+		{ "filename": "StopSearchIndex/segments.gen", "md5": "2eb2668d2bf13379fa3584b9a9867b46" }
+      ]
+    }
+
+Note that the property "applicable-agency-ids" is reserved for future use but not actually implemented by the bundle service.
+
 #### Reporting Archive
 The reporting and archive component exists in a single module onebusaway-nyc-report-archive.  It contains classes for:
 * listening to the real-time and inference queues
