@@ -569,7 +569,7 @@ The _/api/bundle/list_ webservice expects the following file structure:
         inputs/
         outputs/
 
-BuneldeMetaData.json is a json file of this format:
+BuneldeMetaData.json is a JSON file of this format:
 
     {
       "id": "all",
