@@ -594,6 +594,29 @@ Below are some of the key classes of the onebusaway-nyc-admin-webapp module:
 * *PingRemoteResource* - Ping endpoint on remote server.  Confirms a host is available.
 * *ValidateRemoteResource* - Server resource used by bundle building UI to request bundle validation. This is a remote resource which is instantiated when remote AWS instance is fired up. Local bundle resource makes a validate request to this remote resource for cost savings. 
 
+##### Transit Data Bundle Utility: S3 Bucket Layout
+
+The Transit Data Bundle Utility uses S3 as a file server, and expects the following conventions to be observed:
+
+
+    / - Root of the bucket
+        <pick_name>/
+            gtfs_latest/
+                google_acta.zip - GTFS for A City Transit Agency
+                GTFS_another_cta.zip - GTFS for another City Transit Agency
+            stif_latest/ - (optional: see note below)
+                stifs_acta.zip - STIF files for A City Transit Agency
+            config
+                tripToDSCMap.txt - the file assigning DSCs to subway shuttle runs, which have trips already (optional)
+            builds
+                <pick_name>_r<data_release>_b<build_num>
+                    Built and packaged bundles placed here
+                    <pick_name>_r<data_release>_b<build_num>.tar.gz
+                    outputs
+                        All output logs and CSV statistics will be placed at this level.
+                    inputs - The input data as downloaded as the first step in the bundle building process, archived for posterity
+
+<b>A word on STIF files:</b>  STIF is a proprietary file format used by the MTA that contains additional schedule information not present in the GTFS.  It can be safely ignored.
 
 ### Configurable Values
 Onebusaway-NYC system provides various configuration points that can be set with custom values. These configuration points exist in external configuration files, application contexts as well as Java code. The [Configurable Values](https://github.com/camsys/onebusaway-nyc/wiki/Configurable Values) provides a list of configuration values along with a brief description about them.
