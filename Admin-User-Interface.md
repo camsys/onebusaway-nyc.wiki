@@ -74,7 +74,7 @@ This is a manual step in which a user has to upload bundle files to the created/
 
 ![Upload Files page](images/screenshots/admin/bundle-upload-files.png)
 
-As shown in the screen shot, the tool displays exact S3 location for uploading GTFS and STIF files. Once the files are uploaded on S3, user can then press 'Continue' button to proceed.
+As shown in the screen shot, the tool displays exact S3 location for uploading GTFS and other schedule-related files. Once the files are uploaded on S3, user can then press 'Continue' button to proceed.
 
 #### Pre Validate Inputs
 
@@ -98,6 +98,8 @@ Bundle name is auto populated from the previous step. Bundle building process be
 
 This display shows the bundles available to push to TDM. The bundle built using previous steps needs to be copied to the location specified on this page. Once the bundle is copied it can be deployed to TDM by clicking 'Deploy Bundle' button.  
 
+Note that clients of the TDM's bundle management service are configured to swap bundles on the hour to reduce syncrhonization issues.  With that in mind, it is recommend to deploy bundles at least 20 minutes prior to the hour to allow for detection, downloading, and validation by clients.
+
 ### Vehicle Status Display
 
 This tool displays current status of vehicles that transmit data to the Bus CIS server. It provides an ability to monitor vehicles in service by displaying a snapshot of most recent data on the UI. This utility can be accessed by clicking on **Vehicle Status Display Utility** link on the welcome page. The user interface looks like this 
@@ -108,7 +110,11 @@ As shown in the screen shot, a grid displays vehicle data with useful informatio
 
 Grid data can be auto refreshed by checking auto refresh check box. The auto refresh duration can be changed by clicking on the hyper link next to auto refresh check box. Clicking the link opens a dialog to set the refresh interval. Grid data can also be refreshed on demand by clicking 'Refresh' button. The page also displays last data update time on the left corner.
 
-Several filters are provided on the left pane to filter grid data as required. These filters can either be used individually or with one another to filter grid data. All the filters look for exact match and do not return partially matched results. Filters can be used by entering values and clicking 'Apply' button. Clicking on 'Reset' button resets filter values only. 'Refresh' button needs to be used if it is required to reset both grid data and filters. Filters panel can be collapsed to get a better view of the results on the grid. 
+Several filters are provided on the left pane to filter grid data as required. These filters can either be used individually or with one another to filter grid data.  Some notes about the filters:
+* The DSC f looks for matches starting with the input digits; the remaining filters look for exact match and do not return partially matched results. 
+* The Pullout Status filter defines an active pullout as a pullout record with a pullout time before the current time.
+
+Filters can be used by entering values and clicking 'Apply' button. Clicking on 'Reset' button resets filter values only. 'Refresh' button needs to be used if it is required to reset both grid data and filters. Filters panel can be collapsed to get a better view of the results on the grid. 
 
 Summary information is displayed in boxes at bottom of the page. It provides a count of number of buses tracked in past 5 minutes, buses inferred in revenue service and buses in emergency status.
 
@@ -132,6 +138,9 @@ User is presented with a confirmation box as shown below if he navigates away fr
 
 This notifies the user of some unsaved changes. User can either choose to go back to the page for saving the changes by clicking on 'Stay On Page' button or can leave the page by clicking 'Leave Page' button.
  
+
+Note that clients of the TDM configuration service poll the service on 5 minute intervals; so changes may take some time to propogate throughout the system.
+
 ### QR Code generation
 
 This tool can be used by an admin user to generate Quick Response (QR) Codes for bus stops. QR codes can either be generated individually or as a batch. This utility can be accessed by clicking **QR Code Generation** link on the welcome page. The interface for this tool looks like this
