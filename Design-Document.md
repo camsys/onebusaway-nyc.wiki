@@ -550,7 +550,7 @@ The key classes/services are described below.
 
 ##### Bundle Management
 
-Bundles are staged on S3 in _<bucket_name>/activebundles/<env>_.  The Transit Data Utilty's Deploy Tab is then used to push them to the TDM for serving.
+Bundles are staged on S3 in _&lt;bucket_name&gt;/activebundles/&lt;env&gt;_.  The Transit Data Utilty's Deploy Tab is then used to push them to the TDM for serving.
 
 The TDM places the bundles in _/var/lib/obanyc/bundleservice/activebundles_; this directory is polled for updates.
 
