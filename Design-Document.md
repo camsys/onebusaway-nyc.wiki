@@ -668,6 +668,7 @@ The Transit Data Bundle Utility uses S3 as a file server, and expects the follow
     ID info for trip layer in STIF
 
 <b>Example:</b>
+
     gtfs_trip_id, stif_trip, stif_filename, stif_trip_record_line_num
     MTA NYCT_20120108EE_079800_S78_0379_S7484_705, "TripIdentifier(MISC,05:15:00 or 31500,06:39:00 or 39900,905019,MISC-419)", non_holiday/stif.m_0001__.212001.sat, 22
 
