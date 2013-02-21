@@ -159,7 +159,7 @@ Currently, these agency-specific values are thought to include:
 Transit data bundles can contain data from multiple agencies, and any additions to a bundle are prefixed with an agency ID, as above.  
 
 ####### A Note about Stop IDs
-Consider agencies Y and Z that share stops 2 and 3.  Instead of creating stops Y_2, Y_3, Z_2 and Z_3, an umbrella agency can be created called X, and these stops can be associated with it.  Thus we end up with X_2 and X_3.  This is accomplished with the GTFS by specifying the defaultAgencyId of X during the bundle build process.
+Consider agencies Y and Z that share stops 2 and 3.  Instead of creating stops Y_2, Y_3, Z_2 and Z_3, an umbrella agency can be created called X, and these stops can be associated with it.  Thus we end up with X_2 and X_3.  This is accomplished with the GTFS by specifying the defaultAgencyId of X during the bundle build process, and creating an empty GTFS with an entry for the umbrella agency.
 
 ###### Inference Logic
 *TODO* pull in this section https://wiki.camsys.com/display/obanyc/Current+Inference+Logic
