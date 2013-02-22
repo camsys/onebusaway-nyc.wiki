@@ -12,5 +12,47 @@ The archiver's main responsibility is archiving both real time and inference mes
 ## TDM Data Archiving
 
 - Crew assignment, depot assignment, and vehicle pullout data archived daily at 4am (this is when the last updated values for the previous day come through)
-- Bundle are archived by convention on S3
+- Bundles are archived by convention on S3
 - DSC data is not archived (original requirement was waived)
+### Crew Assignment
+    +--------------+--------------+------+-----+---------+-------+
+    | Field        | Type         | Null | Key | Default | Extra |
+    +--------------+--------------+------+-----+---------+-------+
+    | id           | int(11)      | NO   | PRI | NULL    |       |
+    | agency_id    | varchar(64)  | YES  |     | NULL    |       |
+    | depot_id     | varchar(16)  | YES  |     | NULL    |       |
+    | operator_id  | varchar(16)  | YES  |     | NULL    |       |
+    | run          | varchar(255) | YES  |     | NULL    |       |
+    | service_date | date         | NO   |     | NULL    |       |
+    | updated      | datetime     | YES  |     | NULL    |       |
+    +--------------+--------------+------+-----+---------+-------+
+
+### Depot Assignment
+
+    +------------+-------------+------+-----+---------+-------+
+    | Field      | Type        | Null | Key | Default | Extra |
+    +------------+-------------+------+-----+---------+-------+
+    | id         | int(11)     | NO   | PRI | NULL    |       |
+    | agency_id  | varchar(64) | YES  |     | NULL    |       |
+    | date       | date        | NO   |     | NULL    |       |
+    | depot_id   | varchar(16) | YES  |     | NULL    |       |
+    | vehicle_id | int(11)     | NO   |     | NULL    |       |
+    +------------+-------------+------+-----+---------+-------+
+
+### Pullouts
+
+    +----------------+--------------+------+-----+---------+-------+
+    | Field          | Type         | Null | Key | Default | Extra |
+    +----------------+--------------+------+-----+---------+-------+
+    | id             | int(11)      | NO   | PRI | NULL    |       |
+    | agency_id      | varchar(64)  | YES  |     | NULL    |       |
+    | agency_id_tcip | int(11)      | YES  |     | NULL    |       |
+    | depot_id       | varchar(16)  | YES  |     | NULL    |       |
+    | operator_id    | varchar(16)  | YES  |     | NULL    |       |
+    | pullin_time    | datetime     | YES  |     | NULL    |       |
+    | pullout_time   | datetime     | YES  |     | NULL    |       |
+    | run            | varchar(255) | YES  |     | NULL    |       |
+    | service_date   | date         | NO   |     | NULL    |       |
+    | vehicle_id     | int(11)      | NO   |     | NULL    |       |
+    +----------------+--------------+------+-----+---------+-------+
+
