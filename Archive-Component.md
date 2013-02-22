@@ -58,3 +58,18 @@ The archiver's main responsibility is archiving both real time and inference mes
     | vehicle_id     | int(11)      | NO   |     | NULL    |       |
     +----------------+--------------+------+-----+---------+-------+
 
+## Schema Change Strategies
+1. Create slave database from backup of master
+1. Peform upgrade modifications to database
+1. Stop monitoring, turn on maintenance mode
+1. Stop external data capture cron jobs
+1. Stop service alerts cron job
+1. Stop archiver process (tomcat6)
+1. Backup master database
+1. Switch CNAME from master to slave
+1. Start archiver
+1. Start service alerts cron job
+1. Start external data capture cron jobs
+1. Turn on monitoring (once system stabilizes)
+1. Perform manual backfill for time from last backup to CNAME swap
+1. Delete old master
