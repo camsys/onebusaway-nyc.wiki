@@ -1,3 +1,5 @@
+(This page still in progress)
+
 ## Prerequisites:
 *  git
 * a username on github
