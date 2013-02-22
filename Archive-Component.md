@@ -14,7 +14,9 @@ The archiver's main responsibility is archiving both real time and inference mes
 - Crew assignment, depot assignment, and vehicle pullout data archived daily at 4am (this is when the last updated values for the previous day come through)
 - Bundles are archived by convention on S3
 - DSC data is not archived (original requirement was waived)
+
 ### Crew Assignment
+
     +--------------+--------------+------+-----+---------+-------+
     | Field        | Type         | Null | Key | Default | Extra |
     +--------------+--------------+------+-----+---------+-------+
