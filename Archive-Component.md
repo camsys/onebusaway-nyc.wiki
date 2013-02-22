@@ -8,5 +8,9 @@ The archiver's main responsibility is archiving both real time and inference mes
 
 ## Real-Time and Inference Archiving
 `Import info from Confluence`
+
 ## TDM Data Archiving
-`Import info from Confluence`
+
+- Crew assignment, depot assignment, and vehicle pullout data archived daily at 4am (this is when the last updated values for the previous day come through)
+- Bundle are archived by convention on S3
+- DSC data is not archived (original requirement was waived)
