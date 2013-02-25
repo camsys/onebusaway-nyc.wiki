@@ -1,8 +1,8 @@
 h1. Page Purpose
 
-This page describes the logic of various front-end UI's and API's resulting from:
+This page describes the logic of various front-end UI's and API's and how it changes around:
 * Explicit accounting of formal (i.e. run/block-based) vs. informal (i.e. trip/route-based) inference
-* Addition of time-based predictions to the system
+* Addition of time-based predictions
 
 h1. General concepts/terminology/context
 
@@ -24,11 +24,13 @@ h2. When inference is _informal_
 In UI's, when the bus is at a terminal on a given trip, display distance and or time prediction along with:
 
 Desktop and Mobile:
+
 | | Layover | Non-Layover |
 | Previous Trip | No additional information&nbsp; | No additional information &nbsp; |
 | Current Trip | "(at terminal)" | No additional information |
 
 SMS:
+
 | | Layover | Non-Layover |
 | Previous Trip | No additional information&nbsp; | No additional information &nbsp; |
 | Current Trip | "(@term.)" | No additional information |
@@ -36,7 +38,7 @@ SMS:
 
 h2. When inference is _formal_
 * always include block_id in API call results (SIRI MonitoredVehicleJourney's have a BlockRef element)
-* when a bus is at the terminal in a layover state, include the scheduled departure time from the terminal in API call results (i.e. OriginAimedDepartureTime which is child element of the MonitoredVehicleJourney) andn in the UI. 
+* when a bus is at the terminal in a layover state, include the scheduled departure time from the terminal in API call results (i.e. OriginAimedDepartureTime which is child element of the MonitoredVehicleJourney) and in the UI. 
 ** When the scheduled departure time is in the future, say "at terminal, scheduled to depart at HH:MM"
 * wrapped buses should only be included when they are on the trip immediately prior to the trip that will serve the given stop, and are below a hard distance away limit (X).
 ** default value of X is 5 miles, configurable via the TDM.
@@ -50,6 +52,7 @@ h2. When inference is _formal_
 In UI's:
 
 Desktop and Mobile:
+
 | | Layover | Non-Layover |
 | Previous Trip | No additional information if previous terminal is greater than 5 miles of current terminal 
 2) "(at terminal, scheduled to depart HH:MM)" if previous terminal is within 5 miles of 
@@ -61,6 +64,7 @@ departure time HH:MM
 
 
 SMS:
+
 | | Layover | Non-Layover |
 | Previous Trip | 1) No additional information if previous terminal is greater than 5 miles of current terminal 
 2) "(@term.)" if previous terminal is within 5 miles of current terminal&nbsp;(short routes) | 1) No additional information if vehicle is further than 5 miles from current terminal 
