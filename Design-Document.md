@@ -74,7 +74,7 @@ However, many of the Bus CIS Server services depend on other agencies/department
 JavaDoc for Onebusaway-NYC project can be found on [http://developer.onebusaway.org/javadoc/modules/](http://developer.onebusaway.org/javadoc/modules/). Architecture section above gives high level overview of the various components of the system. The key services that comprise each component are described below.
 
 #### Queue Infrastructure
-[Queue]
+[Queue](https://github.com/camsys/onebusaway-nyc/wiki/Queue)
 
 #### Inference Engine
 The inference engine is comprised of several modules:
