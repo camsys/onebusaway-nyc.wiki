@@ -105,7 +105,7 @@ This module provides the SMS web application. Normally requests to this applicat
 * *web.xml* - Web context configuration file
 
 ##### onebusaway-nyc-presentation
-Shared classes used in both onebusaway-nyc-webapp and onebusaway-nyc-sms-webapp. Behavior around time prediction integration is described on the [Time Prediction Integration](http://github.com/camsys/onebusaway-nyc/wiki/Front-End/TimePredictionIntegration) page. 
+Shared classes used in both onebusaway-nyc-webapp and onebusaway-nyc-sms-webapp. Behavior around time prediction integration is described on the [Time Prediction Integration](http://github.com/camsys/onebusaway-nyc/wiki/TimePredictionIntegration) page. 
 
 * *org.onebusaway.nyc.geocoder.impl* - Geocoder implementation classes
 	* *FilteredGeocoderBase* - An abstract parent class providing polygon filtering functionality
