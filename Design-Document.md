@@ -551,7 +551,7 @@ The key classes/services are described below.
 * *SignMessageFromTcip* - Converts TCIP destination code sign data to JSON model destination sign code objects. The converted JSON model objects are serialized to get response JSON.
 * *VehicleFromTcip* - Converts TCIP vehicle object to JSON model vehicle object. 
 * *SiriServicePersister* - Persists service alerts fed to the system in obanyc_servicealert_subscription table.
-
+* *DepotIdTranslator* - Maps datasource abbreviations for depots to a common TCIP abbreviation.  Essentially a hash map backed by a CSV file, with pass through methods should the CSV file not be needed/configured.
 
 ##### Bundle Management
 
