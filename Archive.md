@@ -6,6 +6,27 @@ The archiver's main responsibility is archiving both real time and inference mes
 - The archiver hosts an Internal Operational Developer API to the most recent vehicle locations.
 
 # Design
+#### Reporting Archive
+The reporting and archive component exists in a single module onebusaway-nyc-report-archive.  It contains classes for:
+* listening to the real-time and inference queues
+* [archiving real-time and inference data](https://github.com/camsys/onebusaway-nyc/wiki/Archive+Component/)
+* exposing the operational API
+* exposing the historical API
+* monitoring the emergency bus flag status and making notification on a change in status
+
+Below are some of the key classes of the onebusaway-nyc-report-archive module:
+* *CcLocationReportRecord* - Model entity that stores vehicle real time data. Maps to obanyc_cclocationreport table. 
+* *ArchivedInferredLocationRecord* - Model entity that stores vehicle inference data. Maps to obanyc_inferredlocation table.
+* *CcAndInferredLocationRecord* - Model entity that stores vehicle's last known location. It is a combination of real time and inferred data. Maps to obanyc_last_known_vehicle table.
+* *ArchivingInputQueueListenerTask* - Queue listener that picks up real time data from the queue and processes it.
+* *ArchivingInferenceQueueListenerTask* - Queue listener that picks up inference data from the queue and processes it.
+* *HistoricalRecordsDao* - Retrieves historical records from the database. This service is used by historical operational API to fetch historical records.
+* *NycQueuedInferredLocationDao* - Saves inference records and retrieves vehicle last known location records. This service is used by Operational API to report vehicle last known location.
+* *EmergencyStatusNotificationService* - Processes incoming bus records from the real time queue and sends notification to amazon sns service if a bus is reporting emergency.
+* *ArchiveBundleManagementServiceImpl* - Archive specific version of BundleManagementService; needs to be timezone aware.  
+* *HistoricalRecordsResource* - Web service resource for historical operational API. Provides methods that serve requests for fetching historical records.
+* *LastKnownLocationResource* - Web service resource for operational API. Provides methods that serve requests for fetching vehicle last known location records.
+
 
 ## Real-Time and Inference Archiving
 `Import info from Confluence`
