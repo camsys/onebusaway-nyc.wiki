@@ -10,19 +10,19 @@ This section describes architecture of the system.
 
 The components outlined by the diagram above are described briefly below.
 
-### Queue Server
+### [Queue Infrastructure](https://github.com/camsys/onebusaway-nyc/wiki/Queue)
 
 The queue server runs two ZeroMQ queues which are used to pass messages between components, as well as an HTTP proxy application.  The bhs_queue contains "raw" (or relatively raw) Vehicle Location Messages as sent by the vehicles.  It is populated by the HTTP proxy application. The hardware on each bus sends its messages to the HTTP proxy application, which delivers them onto the bhs_queue.  Messages on this queue are consumed both by the inference engines and the report/archive server.
 
 The inference output queue is populated with inferred location messages by the inference engine applications directly, and is read by the front-end CIS as well as the report/archive server.
 
-### Inference engine
+### [Inference Engine](https://github.com/camsys/onebusaway-nyc/wiki/Inference-Engine)
 
 The Inference Engine consumes raw bus messages and produces (for each reasonably valid raw message) an inferred message, which it sends to the inference output queue.  An inferred message has been assigned to a block, run, phase, and trip, and has other attributes assigned as well, such as DSC, distance along trip/block, schedule deviation, etc.
 
 There are multiple inference engines in the OBANYC infrastructure; currently two partitioned by depot map.  They all consume messages from a single bhs_queue and write to a single output queue.
 
-### Front-end CIS
+### [Front-end CIS](https://github.com/camsys/onebusaway-nyc/wiki/Front-end)
 
 The Front-end CIS component consumes inferred messages, maintains current information on all known buses, and uses that information to answer queries from end users and render results, through various presentations.  There are multiple instances of front-end CIS servers in the OBANYC infrastructure, but they have identical responsibilities (with a minor caveat noted below).  The front-end CIS consists of several sub-components:
 
@@ -46,11 +46,11 @@ The API web app receives and responds to API requests from third-party applicati
 
 Transit Data Manager contains configuration information for the entire system, and serves as a gateway between external data and the OBA system.  This includes things like schedule data, service alerts, crew and depot information, etc. It also provides APIs to query vehicle data. [Interface Design Document](https://github.com/camsys/onebusaway-nyc/wiki/Interface-Design) describes these APIs in detail
 
-### [Report/archive](https://github.com/camsys/onebusaway-nyc/wiki/Archive-Component)
+### [Report And Archive](https://github.com/camsys/onebusaway-nyc/wiki/Archive)
 
 The Reporting and Archiving server consumes messages from both the raw and inferred queues and archives those messages to archive database. It provides APIs to query real time and historical data. These APIs are described in [Interface Design Document](https://github.com/camsys/onebusaway-nyc/wiki/Interface-Design).
 
-### Admin
+### [Admin](https://github.com/camsys/onebusaway-nyc/wiki/Admin)
 
 Admin component provides web interfaces for performing administrative tasks such as transit bundle building, vehicle status tracking, user management etc. The application can be accessed only by "admin" users having valid credentials in the system. 
 
