@@ -1,4 +1,15 @@
-#### Queue Infrastructure
+# Abstract
+The Queue Infrastructure is designed to accept real-time bus messages via HTTP and place them on enterprise queues:
+* A realtime queue that forwards the real-time messages to the Inference Engines
+* An inference queue that forwards inference messages to consumers such as the Transit Data Service
+
+## Why a Queue?
+Enterprise Queues:
+* provide a convenient model to decouple layers and components
+* scale effortlessly
+* are a high-performance option to using a database, especially for real-time data
+
+#### Design
 Four modules make up the core queue infrastructure for the Bus CIS Server, each providing a utility on top of ZeroMQ's Java bindings found on [github.com](https://github.com/zeromq/jzmq)
 * onebusaway-nyc-queue-subscriber - classes that aid in publishing and subscribing to the queue
 * onebusaway-nyc-queue-realtime - model classes shared by other modules
