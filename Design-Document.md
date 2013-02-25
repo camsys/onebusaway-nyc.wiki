@@ -42,7 +42,7 @@ The SMS web app handles and responds to incoming SMS requests (via Mobile Common
 
 The API web app receives and responds to API requests from third-party applications.
 
-### [Transit data manager](https://github.com/camsys/onebusaway-nyc/wiki/Transit-Data-Manager)
+### [Transit Data Manager](https://github.com/camsys/onebusaway-nyc/wiki/Transit-Data-Manager)
 
 Transit Data Manager contains configuration information for the entire system, and serves as a gateway between external data and the OBA system.  This includes things like schedule data, service alerts, crew and depot information, etc. It also provides APIs to query vehicle data. [Interface Design Document](https://github.com/camsys/onebusaway-nyc/wiki/Interface-Design) describes these APIs in detail
 
