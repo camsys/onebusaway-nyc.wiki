@@ -54,7 +54,7 @@ In UI's:
 Desktop and Mobile:
 
 | | Layover | Non-Layover |
-| Previous Trip | No additional information if previous terminal is greater than 5 miles of current terminal 
+| Previous Trip | 1) No additional information if previous terminal is greater than 5 miles of current terminal 
 2) "(at terminal, scheduled to depart HH:MM)" if previous terminal is within 5 miles of 
 current terminal (even for short routes) | 1) No additional information if vehicle is further than 5 miles of current terminal 
 2) "(+scheduled layover at terminal)" if within 5 miles of current terminal then show |
