@@ -73,15 +73,17 @@ However, many of the Bus CIS Server services depend on other agencies/department
 
 JavaDoc for Onebusaway-NYC project can be found on [http://developer.onebusaway.org/javadoc/modules/](http://developer.onebusaway.org/javadoc/modules/). Architecture section above gives high level overview of the various components of the system. The key services that comprise each component are described below.
 
-[Queue Infrastructure](https://github.com/camsys/onebusaway-nyc/wiki/Queue)
+#### [Queue Infrastructure](https://github.com/camsys/onebusaway-nyc/wiki/Queue)
 
-[Inference Engine](https://github.com/camsys/onebusaway-nyc/wiki/Inference-Engine)
+#### [Inference Engine](https://github.com/camsys/onebusaway-nyc/wiki/Inference-Engine)
 
-[Front End](https://github.com/camsys/onebusaway-nyc/wiki/Front-End)
+#### [Front End](https://github.com/camsys/onebusaway-nyc/wiki/Front-End)
 
-[Archive](https://github.com/camsys/onebusaway-nyc/wiki/Archive)
+#### [Transit Data Manager](https://github.com/camsys/onebusaway-nyc/wiki/Transit-Data-Manager)
 
-[Admin](https://github.com/camsys/onebusaway-nyc/wiki/Admin)
+#### [Archive](https://github.com/camsys/onebusaway-nyc/wiki/Archive)
+
+#### [Admin](https://github.com/camsys/onebusaway-nyc/wiki/Admin)
 
 ## Database
 Onebusaway-NYC system uses MySQL database hosted on Amazon's Relational Database Service (RDS) to persist data fetched from the queues. The database consists of a master database which supports both read and write operations as well as read replica which is kept in sync with the master. The read replica does not support write operation. There are two types of databases which differ in terms of information they store. These databases along with the tables are described in the [Database Schema](https://github.com/camsys/onebusaway-nyc/wiki/Database-Schema) page.  
