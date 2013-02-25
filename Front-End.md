@@ -1,3 +1,5 @@
+The Front-end component is what the end user interacts with; it encompases all the modules necessary to answer an HTTP or SMS request.
+
 #### Front end CIS
 Public users interact with onebusaway-nyc using the desktop web page, mobile web page, SMS, SIRI API and DIY sign. These services are encapsulated by three modules: onebusaway-nyc-webapp, onebusaway-nyc-sms-webapp, and onebusaway-nyc-presentation. Significant packages, classes and configuration files are described below.
 

@@ -1,7 +1,6 @@
-# Abstract
 The inference engine provides/replaces the Automatic Vehicle Location (AVL) of a Bus Transit System.  Complex statistical algorthms combine a minimal set real-time data off the bus with static schedule data and match a given bus to a run, trip, and block.  This provides not only route information, but operational analytics like schedule deviation.  One side-effect of this implementation is inherent support for wildcat (unplanned) bus trips.
 
-#### Design
+# Design
 The inference engine is comprised of several modules:
 * onebusaway-nyc-vehicle-tracking-webapp - provides the configuration, controllers, and views to deploy to a JEE web container as a Web Archive File (WAR). The webapp listens to the input queue which contains raw messages from buses, processes them in an individual thread per vehicle, and puts the inference output result on the output queue. The data structures involved are covered [here](https://github.com/camsys/onebusaway-nyc/wiki/Inferred-Bus-Data) and [here](https://github.com/camsys/onebusaway-nyc/wiki/Real-time-bus-data). The VTW also contains a simulator to simulate buses given the loaded bundle, a status screen to indicate the status of which buses the VTW is tracking and each vehicles' state, a page to manually change bundles upon request, and a "data debug" screen that lists likely problems with the loaded bundle (deprecated). 
 * onebusaway-nyc-vehicle-tracking - the core inference engine, containing queue listening logic, inference record modules, inference logic and services, simulation services for playback, and queue output logic.
