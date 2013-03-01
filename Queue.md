@@ -4,13 +4,34 @@ The Queue Infrastructure is designed to accept real-time bus messages via HTTP a
 
 ## Why a Queue?
 Enterprise Queues:
-* provide a convenient model to decouple layers and components
 * scale effortlessly
 * are a high-performance option to using a database, especially for real-time data
+* provide a convenient model to decouple layers and components
 
-# Diagram
+At least three places in the architecture can benefit from the decoupling that a message-based pattern provides:
+1. Communication from the buses to the Inference Engine (Realtime Queue)
+1. Communication from the Inference Engine to the Transit Data Service (Inference and TDS Queues)
+1. Communication from the buses and Inference Engine to the Reporting/Archiving repository (Realtime and TDS Queues)
+
+# Diagrams
+
+## Data Flow
 
 ![Queue Data Flow](images/queue_data_flow.png)
+
+The above diagram show the progress of the queue data throughout the system.
+
+## Hamburger
+
+![Hamburger](images/hamburger.jpg)
+
+A convenient way to visualize the publish-subscribe model works at each component.
+
+## Networking Diagram
+
+![Queue VPC](images/Queue_VPC.png)
+
+One possible implementation of the queue infrastructure using Amazon VPC.  This diagram provides for secure communications between the cellular provider and the HTTP Queue Proxy component.
 
 # Design
 Four modules make up the core queue infrastructure for the Bus CIS Server, each providing a utility on top of ZeroMQ's Java bindings found on [github.com](https://github.com/zeromq/jzmq)
