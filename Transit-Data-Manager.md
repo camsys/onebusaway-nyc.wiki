@@ -154,7 +154,7 @@ The tool amounts to a class instantiated by referencing the CSV configuration fi
 #### Config file
 
 <table>
-  <tr><th>DATASOURCE_NAME</th><th>FROM></th><th>TO</th></tr>
+  <tr><th>DATASOURCE_NAME</th><th>FROM</th><th>TO</th></tr>
   <tr><td>ABC</td><td>JGLT</td><td>JG</td></tr>
   <tr><td>BCE</td><td>JG</td><td>JG</td></tr>
 </table>
