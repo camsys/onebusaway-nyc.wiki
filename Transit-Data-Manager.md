@@ -129,5 +129,33 @@ Note that the property "applicable-agency-ids" is reserved for future use but no
 
 ## Depot ID Translation
 
-TODO
+### Purpose
+
+To unify the abbreviations used to represent Bus Depots across the system.  Each abbreviation is assocated with its source provider, and ultimately expressed as the abbreviation used by TCIP.
+
+### Design
+
+A simple translation tool that uses a single CSV configuration file.  Each entry in the configuraiton file will relate a depot ID from one or more data sources to the reference TCIP depot ID.
+
+The tool amounts to a class instantiated by referencing the CSV configuration file, which is then queried by depot and data source name.  If no translation is found, the depot abbreviation is passed through unaltered.
+
+### API
+
+#### Constructor
+
+    DepotIdTranslator (File configFile)
+
+#### Methods
+
+    String getMappedId (String dataSourceId, String fromId)
+
+    boolean hasMappingForId(String dataSourceId, String fromId)
+
+#### Config file
+
+<table>
+  <tr><th>DATASOURCE_NAME</th><th>FROM></th><th>TO</th></tr>
+  <tr><td>ABC</td><td>JGLT</td><td>JG</td></tr>
+  <tr><td>BCE</td><td>JG</td><td>JG</td></tr>
+</table>
 
