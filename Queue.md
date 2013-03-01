@@ -8,6 +8,10 @@ Enterprise Queues:
 * scale effortlessly
 * are a high-performance option to using a database, especially for real-time data
 
+# Diagram
+
+![Queue Data Flow](images/queue_data_flow.png)
+
 # Design
 Four modules make up the core queue infrastructure for the Bus CIS Server, each providing a utility on top of ZeroMQ's Java bindings found on [github.com](https://github.com/zeromq/jzmq)
 * onebusaway-nyc-queue-subscriber - classes that aid in publishing and subscribing to the queue
