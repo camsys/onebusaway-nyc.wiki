@@ -74,5 +74,3 @@ The results page shows service in both directions on the entered route. It also 
   - Stopcode (a unique 6-digit number identifying the bus stop)
   - [Service Alerts](https://github.com/camsys/onebusaway-nyc/wiki/Service+Alerts) (for any route directions the stop serves)
   - Stop Name (usually an intersection in NYC so this may not be unique among bus stops, especially nearby ones)
-
-The system can also be used by searching stop code, intersection or location instead of searching a route.
