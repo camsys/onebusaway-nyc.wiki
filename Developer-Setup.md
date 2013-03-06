@@ -50,9 +50,13 @@ Go <http://localhost:8080/onebusaway-nyc-acta-webapp>
 
 ## Run the front-end and IE
 Right-click on onebusaway-nyc-vehicle-tracking-webapp, Go _Properties->Maven_ and specify "local-single-port,depots-one" as the profile
+
 Right-click on onebusaway-nyc-vehicle-track-webapp, and go _Run As->Run on Server_
+
 Right-click on onebusaway-nyc-webapp, Go _Properties->Maven_ and specify "local-single-port" as the profile.  *Note, do not deploy this webapp, deploy the overlay below*
+
 Right-click on onebusaway-nyc-acta-webapp, Go _Properties->Maven_ and specify "local-single-port" as the profile.
+
 Right-click on onebusaway-nyc-acta-webapp, and go _Run As->Run on Server_
 
 The depots-one profile has selected a single small depot so as to not overwhelm the CPU.  As such, only a fraction of routes and buses will be available.
