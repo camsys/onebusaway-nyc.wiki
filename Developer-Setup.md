@@ -4,12 +4,12 @@
 *  git
 * a username on github
 * java JDK
-* maven (3, not 2 – see below for Ubuntu install), 
+* maven 3 (maven 2 won't work!)
 * tomcat6
-* postgresql or mysql (details below, we'll move them here later).
-* zeromq libraries (details below)
+* postgresql or mysql 
+* zeromq libraries 
 
-[Here](https://github.com/camsys/onebusaway-nyc/wiki/Eclipse-Install) are some more detailed instructions on the above.
+Here are some detailed instructions on [Installing Project Dependencies] on the above.
 
 # Running locally
 
