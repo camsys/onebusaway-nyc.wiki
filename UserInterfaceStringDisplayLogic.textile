@@ -49,7 +49,7 @@ h2. Pre-Departure Behavior
 
 Pre-departure behavior depends on the formality of the inference for a given vehicle--if block level inference is present, the departure time for the next trip to be served is offered; if informal, no estimate is given. See below for more details.
 
-h2. When inference is _informal_
+h1. When inference is _informal_
 * under no circumstances return information about wrapped buses
 * under no circumstances return information about the scheduled departure time of buses at the terminal
 * under no circumstances include block_id in API call results
@@ -68,8 +68,7 @@ SMS:
 | Previous Trip | No additional information&nbsp; | No additional information &nbsp; |
 | Current Trip | "(@term.)" | No additional information |
 
-
-h2. When inference is _formal_
+h1. When inference is _formal_
 * always include block_id in API call results (SIRI MonitoredVehicleJourney's have a BlockRef element)
 * when a bus is at the terminal in a layover state, include the scheduled departure time from the terminal in API call results (i.e. OriginAimedDepartureTime which is child element of the MonitoredVehicleJourney) and in the UI. 
 ** When the scheduled departure time is in the future, say "at terminal, scheduled to depart at HH:MM"
