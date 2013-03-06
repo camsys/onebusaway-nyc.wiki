@@ -1,4 +1,4 @@
-Start with a fresh Ubuntu 12.04 instance, such as an Amazon EC2 instance.  Onebusaway works with other environments as well, but Ubuntu is friendliest to the beginner.
+Start with a fresh Ubuntu 12.04 LTS instance, such as an Amazon EC2 instance.  OneBusAway works with other environments as well, but Ubuntu is friendliest to the beginner.
 
 * install the following packages
 
@@ -26,6 +26,7 @@ Start with a fresh Ubuntu 12.04 instance, such as an Amazon EC2 instance.  Onebu
     $ cd ~/src
     $ git clone https://github.com/zeromq/jzmq.git
     $ cd jzmq
+    $ git checkout d8d8b03a7f86f7738a5cddfa6e501dfa2ecf50ed  #known stable version
     $ ./autogen.sh
     $ ./configure --prefix=/usr
     $ make && sudo make install
@@ -39,16 +40,16 @@ Start with a fresh Ubuntu 12.04 instance, such as an Amazon EC2 instance.  Onebu
 
     $ cd ~/src
     $ git clone https://github.com/camsys/onebusaway-nyc.git
-* Install Eclipse.  The springsource version 2.9.2 comes with goodies that work well with onebusaway.  (I stick with version 2.9.2 because of some plugin dependencies.  Use what works for you)
+* Install a recent version of Eclipse (at least Juno 3.8) that supports Maven overlays.  The springsource version 3.1.0 comes with goodies that work well with OneBusAway, but standard eclipse should work.
 
     $ cd ~/src
     $ // for 32 bit
-    $ wget http://download.springsource.com/release/STS/2.9.2/dist/e3.7/springsource-tool-suite-2.9.2.RELEASE-e3.7.2-linux-gtk.tar.gz
-    $ tar zxf springsource-tool-suite-2.9.2.RELEASE-e3.7.2-linux-gtk.tar.gz
+    $ wget http://download.springsource.com/release/STS/3.1.0/dist/e3.8/spring-tool-suite-3.1.0.RELEASE-e3.8-linux-gtk.tar.gz
+    $ tar zxf springsource-tool-suite-3.1.0.RELEASE-e3.8-linux-gtk.tar.gz
     $ // for 64 bit
-    $ wget http://download.springsource.com/release/STS/2.9.2/dist/e3.7/springsource-tool-suite-2.9.2.RELEASE-e3.7.2-linux-gtk-x86_64.tar.gz
-    $ tar zxf springsource-tool-suite-2.9.2.RELEASE-e3.7.2-linux-gtk-x86_64.tar.gz
-    $ cd springsource/sts-2.9.2.RELEASE/
+    $ wget http://download.springsource.com/release/STS/3.1.0/dist/e3.8/spring-tool-suite-3.1.0.RELEASE-e3.8-linux-gtk-x86_64.tar.gz
+    $ tar zxf springsource-tool-suite-3.1.0.RELEASE-e3.8-linux-gtk-x86_64.tar.gz
+    $ cd springsource/sts-3.1.0.RELEASE/
     $ ./STS
 * create a fresh workspace
 
