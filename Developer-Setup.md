@@ -111,13 +111,13 @@ Edit _/var/lib/tomcat6/conf/context.xml_ and add:
 
 Execute the following commands:
 
-   user@localhost:src/onebusaway-nyc$ mvn clean install -Plocal-single-port,depots-one,skip-integration-tests
-   user@localhost:src/onebusaway-nyc$ mkdir /tmp/bundle /tmp/oba-bundle
-   user@localhost:src/onebusaway-nyc$ sudo chown -R tomcat6:tomcat6 /tmp/bundle
-   user@localhost:src/onebusaway-nyc$ sudo chown -R tomcat6:tomcat6 /tmp/oba-bundle
-   user@localhost:src/onebusaway-nyc$ sudo cp onebusaway-nyc-vehicle-tracking-webapp/target/onebusaway-nyc-vehicle-tracking-webapp.war /var/lib/tomcat6/webapps/
-   user@localhost:src/onebusaway-nyc$ sudo cp onebusaway-nyc-acta-webapp/target/onebusaway-nyc-acta-webapp.war /var/lib/tomcat6/webapps/
-   user@localhost:src/onebusaway-nyc$ sudo /etc/init.d/tomcat6 start
+    user@localhost:src/onebusaway-nyc$ mvn clean install -Plocal-single-port,depots-one,skip-integration-tests
+    user@localhost:src/onebusaway-nyc$ mkdir /tmp/bundle /tmp/oba-bundle
+    user@localhost:src/onebusaway-nyc$ sudo chown -R tomcat6:tomcat6 /tmp/bundle
+    user@localhost:src/onebusaway-nyc$ sudo chown -R tomcat6:tomcat6 /tmp/oba-bundle
+    user@localhost:src/onebusaway-nyc$ sudo cp onebusaway-nyc-vehicle-tracking-webapp/target/onebusaway-nyc-vehicle-tracking-webapp.war /var/lib/tomcat6/webapps/
+    user@localhost:src/onebusaway-nyc$ sudo cp onebusaway-nyc-acta-webapp/target/onebusaway-nyc-acta-webapp.war /var/lib/tomcat6/webapps/
+    user@localhost:src/onebusaway-nyc$ sudo /etc/init.d/tomcat6 start
 
 Go to <http://localhost:8080/onebusaway-nyc-acta-webapp>
 
