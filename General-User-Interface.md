@@ -2,6 +2,20 @@
 
 This document describes the interfaces used by bus riders to track buses in real time. It also outlines the steps required to perform various actions such as searching, vehicle tracking etc with screen shots.
 
+## Search
+
+On both the desktop and mobile interfaces, searching is technically freeform, but generally requires users to enter a valid stop id route name, or address/intersection/landmark. When searching by stop id, users can optionally provide a route id as well ('400070 X1', for example) to filter the results for that stop to a single route.
+
+For desktop, searching for a stop code results in a list of routes, and stops for each route, serving that stop. The same search for mobile results in a list of routes and upcoming arrivals for that stop. 
+
+Searching for an address or intersection results in similar information for both desktop and mobile, but for 'nearby' stops/routes. See Nearby Stops/Routes below.
+
+Searching for a route name on both desktop and mobile results in a list of stops for that route. For desktop, upcoming arrivals are displayed on the map when a stop is selects while on mobile, upcoming arrivals are displays in the list of stops for that route.
+
+## Search Disambiguation
+
+If the user searches for a term Bus Time can't normalize to a stop, route, or geographic location, the system will attempt to present a list of possible choices for the user to choose from. If the Google geocoder returns a list of choices, those are displayed to the user. If Bus Time is able to detect that the search term is similar to existing route names, the similar route names are presented to the user. When the user chooses from either list of possible search terms, the corresponding search is launched and the results are displayed. If the user chooses from a list of addresses returned from the Google geocoder, the launched search term is a latitude, longitude string; This is to avoid a disambiguation loop that often happens when querying the Google geocoder with the address text returned in its list of disambiguation choices.
+
 ##<a id="Desktop"></a> Desktop interface
 
 This type of user interface can be accessed using a web browser on desktop. When the application is accessed by navigating to the required URL, the main page is rendered as shown below
