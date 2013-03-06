@@ -122,8 +122,10 @@ Execute the following commands:
 Go to <http://localhost:8080/onebusaway-nyc-acta-webapp>
 
 ## Run the Admin Server
+
 Edit _/var/lib/tomcat6/conf/context.xml_ and add:
-           <Resource name="jdbc/appDB"
+
+        <Resource name="jdbc/appDB"
         auth="Container"
         type="javax.sql.DataSource"
         maxActive="100"
@@ -143,14 +145,14 @@ Edit _/var/lib/tomcat6/conf/context.xml_ and add:
         password="changeme"
         driverClassName="com.mysql.jdbc.Driver"
         url="jdbc:mysql://localhost:3306/onebusaway_nyc_archive" />
-    <Parameter name="obanyc.environment" value="dev" override="false" />
-    <Parameter name="admin.instanceId" value="localhost" override="false" />
+      <Parameter name="obanyc.environment" value="dev" override="false" />
+      <Parameter name="admin.instanceId" value="localhost" override="false" />
 
 Execute the following commands:
 
-   user@localhost:src/onebusaway-nyc$ mvn clean install -Plocal-single-portskip-integration-tests
-   user@localhost:src/onebusaway-nyc$ sudo cp onebusaway-nyc-admin-webapp/target/onebusaway-nyc-admin-webapp.war /var/lib/tomcat6/webapps/
-   user@localhost:src/onebusaway-nyc$ sudo /etc/init.d/tomcat6 start
+    user@localhost:src/onebusaway-nyc$ mvn clean install -Plocal-single-portskip-integration-tests
+    user@localhost:src/onebusaway-nyc$ sudo cp onebusaway-nyc-admin-webapp/target/onebusaway-nyc-admin-webapp.war /var/lib/tomcat6/webapps/
+    user@localhost:src/onebusaway-nyc$ sudo /etc/init.d/tomcat6 start
 
 ## Run the Archiver
 
