@@ -9,7 +9,7 @@
 * postgresql or mysql 
 * zeromq libraries 
 
-Here are some detailed instructions on [Installing Project Dependencies] on the above.
+Here are some detailed instructions on [Installing+Project+Dependencies] on the above.
 
 # Running locally
 
