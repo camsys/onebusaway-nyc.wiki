@@ -214,3 +214,6 @@ If there are global or route-level service alerts in effect, that will be noted 
 
 ## DIY Sign
 
+The DIY sign allows anyone to display a list of arriving buses for a list of stops of their choosing. For a particular stop, the DIY sign will display the nearest bus for each route servicing that stop. The display will iterate through the list of stops provided by the user. If there are any service alerts in effect for any of the displayed routes, they are displayed on the right hand side of the sign.
+
+![DIY Sign](https://raw.github.com/wiki/camsys/onebusaway-nyc/images/screenshots/user/diy.png)
