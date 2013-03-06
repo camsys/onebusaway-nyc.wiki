@@ -40,7 +40,7 @@ Start with a fresh Ubuntu 12.04 LTS instance, such as an Amazon EC2 instance.  O
 
     $ cd ~/src
     $ git clone https://github.com/camsys/onebusaway-nyc.git
-* Install a recent version of Eclipse (at least Juno 3.8) that supports Maven overlays.  The springsource version 3.1.0 comes with goodies that work well with OneBusAway, but standard eclipse should work.
+* Install a recent version of Eclipse (at least Juno 3.8) that supports Maven overlays.  The Springsource version 3.1.0 comes with goodies that work well with OneBusAway, but standard Eclipse (again Juno 3.8) should work.  Strictly speaking Eclipse is not required;  all building occurs via Maven, so substitute your favourite editor here if you are an advanced user.
 
     $ cd ~/src
     $ // for 32 bit
