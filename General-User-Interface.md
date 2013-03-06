@@ -88,3 +88,128 @@ The results page shows service in both directions on the entered route. It also 
   - Stopcode (a unique 6-digit number identifying the bus stop)
   - [Service Alerts](https://github.com/camsys/onebusaway-nyc/wiki/Service+Alerts) (for any route directions the stop serves)
   - Stop Name (usually an intersection in NYC so this may not be unique among bus stops, especially nearby ones)
+
+## SMS Interface
+
+The SMS interface allows users to interact with Bus Time with simple text messages. The Bus Time server maintains the state of user sessions allowing the context of an SMS interaction to span multiple messages back and forth between the user and the server.
+
+Typically, users interact with the SMS interface by texting a route name, geographic location, or stop code to the Bus Time short code. 
+
+### Route name example
+
+A route search returns some very basic information about whether there is service for that route.
+
+User:
+
+    B63
+
+Bus Time:
+
+    X1
+    
+    to ELTNGVLE TRANST CTR via HYLA...
+    is scheduled
+    to W MDTWN CNTRL PK S. via CHUR...
+    is scheduled
+    
+    Send:
+    STOPCODE or INTERSECTION
+    Add 'X1' for best results
+
+### Geographic location example
+
+When a geographic location is provided and valid, Bus Time will attempt to guid the user through selecting a nearby route and direction and then display bus arrival information for the closest stop matching their choices. If the query creates an ambiguous geographic location, Bus Time will attempt to disambiguate the search by asking the user to pick from a list of possible geographic locations.
+
+User:
+
+    Broadway and Fulton
+
+Bus Time:
+
+    10 stops nearby
+    
+    Pick a route:
+    
+    BXM18
+    X1
+    X10
+    X11
+    X12
+    X15
+    X17
+    X17A
+    X19
+    X3
+    X4
+    X8
+    
+    Send:
+    ROUTE
+
+User:
+
+    X10
+
+Bus Time:
+
+    Pick a X10 direction:
+    
+    1) PORT RICHMOND
+    
+    2) E MIDTOWN 57 ST via CHURCH via MADISON
+    
+    Send:
+    1 or 2
+
+User:
+
+    1
+
+Bus Time:
+
+    Stop 404220
+    
+    X10: 2.6 miles 
+    X10: 6.1 miles (+layover@term.)
+    
+    Send:
+    R for refresh
+
+### Stop Code Example
+
+If a stop code is provided by the user, Bus Time will return a list of buses headed towards that stop. Bus Time attempts to fit as many buses for as many routes as possible within a single text message response. The buses closest to the stop for each route get display priority.
+
+User:
+
+    400070
+
+Bus Time:
+
+    Stop 400070
+    
+    X1: < 1 stop 
+    X1: 2.9 miles 
+    X10: 3.5 miles 
+    X1: 12.9 miles 
+    
+    Send:
+    R for refresh
+    400070+ROUTE for bus info
+    
+If the user provides a 'route filter' for geographic or stop based searches, Bus Time will attempt to filter the results to only the provided route.
+
+If there are global or route-level service alerts in effect, that will be noted in the text message response and users can reply to get more information:
+
+    Stop 305346
+    
+    *B63: 1 stop 
+    *B63: 0.6 miles 
+    *B63: 1.7 miles (@term.)
+    
+    Send:
+    R for refresh
+    C+ROUTE for *svc alert
+    
+    Service Notice: test global msg
+
+## DIY Sign
