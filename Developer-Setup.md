@@ -11,7 +11,7 @@
 
 Here are some detailed instructions on [Installing Project Dependencies](https://github.com/camsys/onebusaway-nyc/wiki/Installing-Project-Dependencies).
 
-# Running locally
+# Profiles
 
 There are several different deployment styles, as represented in Maven profiles. What you choose is largely based on on the component you are working on. "local-multi-port" works for all components so is the default recommended.  If you only plan to work on the Front-end however, stick with the "local-front-end" profile.  These have been tested on Ubuntu, but work on OSX as well.
 
@@ -22,13 +22,14 @@ There are several different deployment styles, as represented in Maven profiles.
 
 You can run this directly on the command line using Maven, or use the Maven Build run configurations in Eclipse to run it there, for example if you need to debug.
 
-## Run - Eclipse users
+# Run Via Eclipse
 
 Assuming you have Tomcat support in Eclipse, this is the easiest option for new users.
 
-### Run the front-end only
+## Run the front-end only
 
 Right click on onebusaway-nyc-acta-webapp and go _Properties->Maven_ and add _local-front-end,eclipse-only_ in Active Maven Profile text and click OK.
+
 Update your configuration via _Servers/Tomcat v6.0 Server at localhost-config/context.xml_
 
       <WatchedResource>WEB-INF/web.xml</WatchedResource>
@@ -47,30 +48,29 @@ Next Right click on onebusaway-nyc-acta-webapp and go _Run As->Run on Server_
 
 Go <http://localhost:8080/onebusaway-nyc-acta-webapp>
 
-## Running via the Command Line
-This example uses the profile local-front-end (For front end only, uses TDF in dev environment)
+## Run the front-end and IE
+Right-click on onebusaway-nyc-vehicle-tracking-webapp, Go _Properties->Maven_ and specify "local-single-port,depots-one" as the profile
+Right-click on onebusaway-nyc-vehicle-track-webapp, and go _Run As->Run on Server_
+Right-click on onebusaway-nyc-webapp, Go _Properties->Maven_ and specify "local-single-port" as the profile.  *Note, do not deploy this webapp, deploy the overlay below*
+Right-click on onebusaway-nyc-acta-webapp, Go _Properties->Maven_ and specify "local-single-port" as the profile.
+Right-click on onebusaway-nyc-acta-webapp, and go _Run As->Run on Server_
 
-### Build the onebusaway-nyc module with the profile "local-single-port"
+The depots-one profile has selected a single small depot so as to not overwhelm the CPU.  As such, only a fraction of routes and buses will be available.
+
+Go <http://localhost:8080/onebusaway-nyc-acta-webapp>
+
+# Run via the Command Line
+This example uses the profile local-front-end (For front end only, uses TDF in dev environment). 
+
+Novice users will want to skip this step as using Eclipse is much simpler!  This step describes running the application using Tomcat.
+
+## Run the front-end only 
+Build the entire onebusaway-nyc project with the profile "local-front-end"
 
     $ cd ~/src/onebusaway-nyc
     $ mvn clean && mvn install -Plocal-front-end,skip-integration-tests
 
-### Run - Command Line
-
-Novice users will want to skip this step as the above is much simpler!  This step describes running the application using two possible application servers. You only need one of the two application servers depending on the environment. Jetty server should be used for dev environment whereas production should use Tomcat.
-
-#### via Jetty
-
-        //create jetty-env.xml to set datasource
-        $ mv onebusaway-nyc-webapp/src/main/webapp/WEB-INF/jetty-env.xml.mysql onebusaway-nyc-webapp/src/main/webapp/WEB-INF/jetty-env.xml
-
-##### execute
-
-            $ xterm -l -hold -T "app" -e "cd ~/src/onebusaway-nyc/onebusaway-nyc-webapp && mvn jetty:run -Plocal-front-end"
-
-#### via Tomcat
-
-##### Configure the appDB resource reference in tomcat; edit _/var/lib/tomcat6/conf/context.xml_
+Configure the appDB resource reference in tomcat; edit _/var/lib/tomcat6/conf/context.xml_
 
                 <!-- Default set of monitored resources -->
                 <WatchedResource>WEB-INF/web.xml</WatchedResource>
@@ -86,11 +86,14 @@ Novice users will want to skip this step as the above is much simpler!  This ste
                     driverClassName="com.mysql.jdbc.Driver"
                     url="jdbc:mysql://localhost:3306/onebusaway_nyc" />
 
-##### deploy to Tomcat and start
+Deploy to Tomcat and start
 
             // note we change the war file name to have it deploy at the root context
             $ sudo /etc/init.d/tomcat6 stop
             $ sudo cp ~/src/onebusaway-nyc/onebusaway-nyc-webapp/target/onebusaway-nyc-webapp.war /var/lib/tomcat6/webapps/ROOT.war
             $ sudo /etc/init.d/tomcat6 start
 
-## Point your browser to <http://localhost:8080/>
+Point your browser to <http://localhost:8080/>
+
+## Run the Front-end and IE
+TODO
