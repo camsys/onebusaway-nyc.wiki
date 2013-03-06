@@ -45,6 +45,8 @@ Update your configuration via _Servers/Tomcat v6.0 Server at localhost-config/co
 
 Next Right click on onebusaway-nyc-acta-webapp and go _Run As->Run on Server_
 
+Go <http://localhost:8080/onebusaway-nyc-acta-webapp>
+
 ## Running via the Command Line
 This example uses the profile local-front-end (For front end only, uses TDF in dev environment)
 
