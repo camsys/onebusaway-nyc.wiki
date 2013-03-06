@@ -1,6 +1,11 @@
-Given csv-formatted output from an inference engine, the Vehicle Playback simulator will rerun the data and display the output.  This is useful in cases where the system parameters are adjusted to improve behavior- a bus which was inferred poorly with the previous parameters can be tested with the new parameters to see if it will behave better.
+Given CSV-formatted output from a previous run of data through the inference engine or raw output from on-bus hardware, the Vehicle Playback simulator will reprocess the data and display/compare the outputs. This is useful, for example, in cases where the system parameters are adjusted to improve behavior--a bus which was inferred poorly with the previous parameters can be tested with new parameters to see if it will perform better with appropriate algorithm changes. The integration tests do this in an automatic way to verify correctness of the system, but sometimes it's important to run a trace manually for verification or other purposes.
 
-'''NOTE''': Because the data actually gets run through the inference engine selected, the data will be compared to the currently deployed bundle.  If a different bundle was deployed when the data was collected, there is unlikely to be any formal inference (because schedules have changed).
+Things to keep in mind:
+* The inference algorithm is probabilistic. Results will not match exactly across different runs. 
+Areas where "transitions" occur will be most likely to differ between runs: phase transitions, bus going off the route, bus is at terminal(s). 
+* Results should only be compared to those with the same bundle. You cannot compare results generated with the same or different code using different bundles. Bundles must match.
+
+'''NOTE''': Because data actually gets run through the inference engine code, the realtime input will be compared to the currently deployed bundle.  If a different bundle was deployed when the data was collected, there is unlikely to be any formal inference (because schedules have changed).
 
 ===Reading Historical Data===
 '''Colors'''
@@ -8,7 +13,6 @@ Given csv-formatted output from an inference engine, the Vehicle Playback simula
 #blue - predicted in-progress
 #grey with black dot - out-of-service
 #grey with a red dot - an in-service DSC but not predicted to be in-service
-
 
 {|
 !Input !! Purpose
@@ -56,6 +60,5 @@ This page displays the output of the inference engine with the trace.  Each reco
 *Inf. Status
 *Actual Distance Along Block
 *Inf. Distance Along Block
-
 
 The user also has the option to open the results in csv-formatting (using the "CSV Results Records" link).
