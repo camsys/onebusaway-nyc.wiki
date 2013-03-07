@@ -24,7 +24,7 @@ You can run this directly on the command line using Maven, or use the Maven Buil
 
 # Run Via Eclipse
 
-Assuming you have Tomcat support in Eclipse, this is the easiest option for new users.
+Assuming you have Tomcat support in Eclipse, this is the easiest option for new users.  These examples assume you have created the databases listed in [Installing Project Dependencies](https://github.com/camsys/onebusaway-nyc/wiki/Installing-Project-Dependencies)
 
 ## Run the front-end only
 
@@ -49,6 +49,20 @@ Next Right click on onebusaway-nyc-acta-webapp and go _Run As->Run on Server_
 Go <http://localhost:8080/onebusaway-nyc-acta-webapp>
 
 ## Run the front-end and IE
+Update your configuration via _Servers/Tomcat v6.0 Server at localhost-config/context.xml_
+
+      <WatchedResource>WEB-INF/web.xml</WatchedResource>
+           <Resource name="jdbc/appDB"
+        auth="Container"
+        type="javax.sql.DataSource"
+        maxActive="100"
+        maxIdle="30"
+        maxWait="10000"
+        username="root"
+        password="changeme"
+        driverClassName="com.mysql.jdbc.Driver"
+        url="jdbc:mysql://localhost:3306/onebusaway_nyc" />
+
 Right-click on onebusaway-nyc-vehicle-tracking-webapp, Go _Properties->Maven_ and specify "local-single-port,depots-one" as the profile
 
 Right-click on onebusaway-nyc-vehicle-track-webapp, and go _Run As->Run on Server_
@@ -64,7 +78,7 @@ The depots-one profile has selected a single small depot so as to not overwhelm 
 Go <http://localhost:8080/onebusaway-nyc-acta-webapp>
 
 # Run via the Command Line
-This example uses the profile local-front-end (For front end only, uses TDF in dev environment). 
+This example uses the profile local-front-end (For front end only, uses TDF in dev environment). These examples assume you have created the databases listed in [Installing Project Dependencies](https://github.com/camsys/onebusaway-nyc/wiki/Installing-Project-Dependencies)
 
 Novice users will want to skip this step as using Eclipse is much simpler!  This step describes running the application using Tomcat.
 
