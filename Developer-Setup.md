@@ -154,10 +154,42 @@ Edit _/var/lib/tomcat6/conf/context.xml_ and add:
 
 Execute the following commands:
 
-    user@localhost:src/onebusaway-nyc$ mvn clean install -Plocal-single-portskip-integration-tests
+    user@localhost:src/onebusaway-nyc$ mvn clean install -Plocal-single-port,skip-integration-tests
     user@localhost:src/onebusaway-nyc$ sudo cp onebusaway-nyc-admin-webapp/target/onebusaway-nyc-admin-webapp.war /var/lib/tomcat6/webapps/
     user@localhost:src/onebusaway-nyc$ sudo /etc/init.d/tomcat6 start
 
 ## Run the Archiver
+Edit _/var/lib/tomcat6/conf/context.xml_ and add:
+
+        <Resource name="jdbc/archiveDB"
+        auth="Container"
+        type="javax.sql.DataSource"
+        maxActive="100"
+        maxIdle="30"
+        maxWait="10000"
+        username="root"
+        password="changeme"
+        driverClassName="com.mysql.jdbc.Driver"
+        url="jdbc:mysql://localhost:3306/onebusaway_nyc_archive" />
+        <Resource name="jdbc/slaveDB"
+        auth="Container"
+        type="javax.sql.DataSource"
+        maxActive="100"
+        maxIdle="30"
+        maxWait="10000"
+        username="root"
+        password="changeme"
+        driverClassName="com.mysql.jdbc.Driver"
+        url="jdbc:mysql://localhost:3306/onebusaway_nyc_archive" />
+
+
+Execute the following commands:
+
+    user@localhost:src/onebusaway-nyc$ mvn clean install -Plocal-single-port,skip-integration-tests
+    user@localhost:src/onebusaway-nyc$ sudo mkdir -p /var/lib/obanyc/oba-bundle ; sudo chown tomcat6:tomcat6 /var/lib/obanyc/oba-bundle
+    user@localhost:src/onebusaway-nyc$ sudo cp onebusaway-nyc-report-archive/target/onebusaway-nyc-report-archive.war /var/lib/tomcat6/webapps/
+    user@localhost:src/onebusaway-nyc$ sudo /etc/init.d/tomcat6 start
+
+Go <http://localhost:8080/onebusaway-nyc-report-archive/api/record/last-known/list>
 
 ## Run the TDM
