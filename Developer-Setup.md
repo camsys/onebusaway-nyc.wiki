@@ -193,3 +193,58 @@ Execute the following commands:
 Go <http://localhost:8080/onebusaway-nyc-report-archive/api/record/last-known/list>
 
 ## Run the TDM
+
+Edit _/var/lib/tomcat6/conf/context.xml_ and add:
+
+      <WatchedResource>WEB-INF/web.xml</WatchedResource>
+           <Resource name="jdbc/appDB"
+        auth="Container"
+        type="javax.sql.DataSource"
+        maxActive="100"
+        maxIdle="30"
+        maxWait="10000"
+        username="root"
+        password="changeme"
+        driverClassName="com.mysql.jdbc.Driver"
+        url="jdbc:mysql://localhost:3306/onebusaway_nyc" />
+         <Resource name="jdbc/archiveDB"
+        auth="Container"
+        type="javax.sql.DataSource"
+        maxActive="100"
+        maxIdle="30"
+        maxWait="10000"
+        username="root"
+        password="changeme"
+        driverClassName="com.mysql.jdbc.Driver"
+        url="jdbc:mysql://localhost:3306/onebusaway_nyc_archive" 
+Create _/var/lib/obanyc/tdm-config/tdm_config.xml_
+
+    <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+    <configurationStore>
+        <componentMap>
+        </componentMap>
+    </configurationStore> 
+
+Execute the following commands:
+
+    user@localhost:src/onebusaway-nyc$ mvn clean install -Plocal-single-port,skip-integration-tests
+    user@localhost:src/onebusaway-nyc$ sudo cp onebusaway-nyc-tdm-webapp/target/onebusaway-nyc-tdm-webapp.war /var/lib/tomcat6/webapps/
+    user@localhost:src/onebusaway-nyc$ sudo chown -R tomcat6:tomcat6 /var/lib/obanyc/tdm-config
+    user@localhost:src/onebusaway-nyc$ sudo mkdir -p /tmp/oba-bundle-tdm
+    user@localhost:src/onebusaway-nyc$ sudo chown -R tomcat6:tomcat6 /tmp/oba-bundle-tdm
+    user@localhost:src/onebusaway-nyc$ sudo mkdir /tmp/oba-bundle
+    user@localhost:src/onebusaway-nyc$ sudo chown -R tomcat6:tomcat6 /tmp/oba-bundle
+    user@localhost:src/onebusaway-nyc$ sudo mkdir -p /var/lib/obanyc/tdm-datapath/crew_assign
+    user@localhost:src/onebusaway-nyc$ sudo mkdir -p /var/lib/obanyc/tdm-datapath/vehicle_pipo
+    user@localhost:src/onebusaway-nyc$ sudo mkdir -p /var/lib/obanyc/tdm-datapath/depot_assigns
+    user@localhost:src/onebusaway-nyc$ sudo chown -R tomcat6:tomcat6 /var/lib/obanyc/tdm-datapath
+    user@localhost:src/onebusaway-nyc$ sudo /etc/init.d/tomcat6 start
+
+If you received error messages about missing tables
+
+Edit _/var/lib/tomcat6/webapps/onebusaway-nyc-tdm-webapp/WEB-INF/classes/data-sources.xml_ and replace validate with update
+
+    <prop key="hibernate.hbm2ddl.auto">update</prop>
+
+Go <http://localhost:8080/onebusaway-nyc-tdm-webapp/api/bundle/list>
+
