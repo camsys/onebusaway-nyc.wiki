@@ -25,7 +25,7 @@ Below are some of the key classes of the onebusaway-nyc-admin-webapp module:
 * *BuildRemoteResource* - Server resource used by bundle building UI to request bundle building. This is a remote resource which is instantiated when remote AWS instance is fired up. Local bundle resource makes a build request to this remote resource for cost savings. 
 * *PingRemoteResource* - Ping endpoint on remote server.  Confirms a host is available.
 * *ValidateRemoteResource* - Server resource used by bundle building UI to request bundle validation. This is a remote resource which is instantiated when remote AWS instance is fired up. Local bundle resource makes a validate request to this remote resource for cost savings. 
-
+* *ModifyStartDateTask* - Bundle building task run to manipulate calendar service dates to ease bundle change transitions.  See Bundle Change Strategy below for more details.
 ##### Transit Data Bundle Utility: S3 Bucket Layout
 
 The Transit Data Bundle Utility uses S3 as a file server, and expects the following conventions to be observed:
@@ -48,6 +48,25 @@ The Transit Data Bundle Utility uses S3 as a file server, and expects the follow
                     inputs/ - The input data as downloaded as the first step in the bundle building process, archived for posterity
 
 <b>A word on STIF files:</b>  STIF is a proprietary file format used by the MTA that contains additional schedule information not present in the GTFS.  It can be safely ignored.
+
+##### Bundle Change Strategy (for quarterly schedule changes, not minor updates)
+
+GTFS is based on a service date notion.  With 24 hour bus routes, or routes that extend across midnight, the designation of the service date can be somewhat arbitrary.  This become important when a block starts on the day before the bundle change; the new bundle will not have trip information for the block and hence will result in loss of service until all previous days service dates expire from the system.  The solution to this is via the [ModifyStartDateTask](https://github.com/camsys/onebusaway-nyc/blob/master/onebusaway-nyc-admin-webapp/src/main/java/org/onebusaway/nyc/admin/service/bundle/task/ModifyStartDateTask.java) that adjusts the start date of relevant service ids (entries in the GTFS calendar.txt) to make the previous days' trips applicable.  Note that strictly speaking this is incorrect, the trips that appear in the new bundle may have changed from the previous bundle and may not be applicable.  However, the alternative requires two bundles to exist in memory at one time, which is currently not supported.
+
+Here is the logic in ModifyStartDateTask:
+
+    Leave all entries in calendar.txt alone, except where all of the following are true:
+    
+    saturday = 1
+    AND
+    monday, tuesday, wednesday, thursday, friday, sunday all = 0,
+    AND
+    start_date != end_date
+    
+    for those calendar.txt entries that match all of those conditions:
+    
+    start_date = start_date - 15 days
+
 
 ##### Transit Data Bundle Utility: Output Files
 
