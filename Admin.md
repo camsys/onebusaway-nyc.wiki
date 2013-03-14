@@ -49,9 +49,11 @@ The Transit Data Bundle Utility uses S3 as a file server, and expects the follow
 
 <b>A word on STIF files:</b>  STIF is a proprietary file format used by the MTA that contains additional schedule information not present in the GTFS.  It can be safely ignored.
 
-## Bundle Change Strategy (for quarterly schedule changes, not minor updates)
+## Bundle Change Strategy
 
-GTFS is based on a service date notion.  With 24 hour bus routes, or routes that extend across midnight, the designation of the service date can be somewhat arbitrary.  This become important when a block starts on the day before the bundle change; the new bundle will not have trip information for the block and hence will result in loss of service until all previous days service dates expire from the system.  The solution to this is via the [ModifyStartDateTask](https://github.com/camsys/onebusaway-nyc/blob/master/onebusaway-nyc-admin-webapp/src/main/java/org/onebusaway/nyc/admin/service/bundle/task/ModifyStartDateTask.java) that adjusts the start date of relevant service ids (entries in the GTFS calendar.txt) to make the previous days' trips applicable.  Note that strictly speaking this is incorrect, the trips that appear in the new bundle may have changed from the previous bundle and may not be applicable.  However, the alternative requires two bundles to exist in memory at one time, which is currently not supported.
+GTFS is based on a service date notion.  With 24 hour bus routes, or routes that extend across midnight, the designation of the service date can be somewhat arbitrary.  This becomes important when a block starts on the day before the quarterly bundle change; the new bundle will not have trip information for the block and hence will result in loss of service until all previous days service dates expire from the system.  Note that this does not apply to minor bundle updates, only the quarterly updates.
+
+The solution to this is via the [ModifyStartDateTask](https://github.com/camsys/onebusaway-nyc/blob/master/onebusaway-nyc-admin-webapp/src/main/java/org/onebusaway/nyc/admin/service/bundle/task/ModifyStartDateTask.java) that adjusts the start date of relevant service ids in the GTFS calendar.txt to make the previous days' trips applicable.  Note that strictly speaking this is incorrect, the trips that appear in the new bundle may have changed from the previous bundle and may not be applicable.  However, the alternative requires two bundles to exist in memory at one time, which is currently not supported.
 
 Here is the logic in ModifyStartDateTask:
 
