@@ -2,7 +2,6 @@ The Admin component provides web interfaces for performing administrative tasks 
 
 # Design
 
-#### Admin
 The admin component exists in a single module onebusaway-nyc-admin-webapp.  It contains classes and services for various admin utilities such as User Management, Vehicle Status Monitoring, Bundle Building etc.
 
 Below are some of the key classes of the onebusaway-nyc-admin-webapp module:
@@ -26,7 +25,8 @@ Below are some of the key classes of the onebusaway-nyc-admin-webapp module:
 * *PingRemoteResource* - Ping endpoint on remote server.  Confirms a host is available.
 * *ValidateRemoteResource* - Server resource used by bundle building UI to request bundle validation. This is a remote resource which is instantiated when remote AWS instance is fired up. Local bundle resource makes a validate request to this remote resource for cost savings. 
 * *ModifyStartDateTask* - Bundle building task run to manipulate calendar service dates to ease bundle change transitions.  See Bundle Change Strategy below for more details.
-##### Transit Data Bundle Utility: S3 Bucket Layout
+
+## Transit Data Bundle Utility: S3 Bucket Layout
 
 The Transit Data Bundle Utility uses S3 as a file server, and expects the following conventions to be observed:
 
@@ -49,7 +49,7 @@ The Transit Data Bundle Utility uses S3 as a file server, and expects the follow
 
 <b>A word on STIF files:</b>  STIF is a proprietary file format used by the MTA that contains additional schedule information not present in the GTFS.  It can be safely ignored.
 
-##### Bundle Change Strategy (for quarterly schedule changes, not minor updates)
+## Bundle Change Strategy (for quarterly schedule changes, not minor updates)
 
 GTFS is based on a service date notion.  With 24 hour bus routes, or routes that extend across midnight, the designation of the service date can be somewhat arbitrary.  This become important when a block starts on the day before the bundle change; the new bundle will not have trip information for the block and hence will result in loss of service until all previous days service dates expire from the system.  The solution to this is via the [ModifyStartDateTask](https://github.com/camsys/onebusaway-nyc/blob/master/onebusaway-nyc-admin-webapp/src/main/java/org/onebusaway/nyc/admin/service/bundle/task/ModifyStartDateTask.java) that adjusts the start date of relevant service ids (entries in the GTFS calendar.txt) to make the previous days' trips applicable.  Note that strictly speaking this is incorrect, the trips that appear in the new bundle may have changed from the previous bundle and may not be applicable.  However, the alternative requires two bundles to exist in memory at one time, which is currently not supported.
 
@@ -68,9 +68,9 @@ Here is the logic in ModifyStartDateTask:
     start_date = start_date - 15 days
 
 
-##### Transit Data Bundle Utility: Output Files
+## Transit Data Bundle Utility: Output Files
 
-###### Summary Output File
+### Summary Output File
 
 <b>Filename: summary.txt</b>
 
@@ -109,7 +109,7 @@ Here is the logic in ModifyStartDateTask:
     Route IDs (from GTFS routes.txt) with no trips: 0
     
 
-###### Trips with null DSCs
+### Trips with null DSCs
 
 <b>Filename: trips_with_null_dscs.csv</b>
 
@@ -123,7 +123,7 @@ Here is the logic in ModifyStartDateTask:
     gtfs_trip_id, stif_trip, stif_filename, stif_trip_record_line_num
     MTA NYCT_20120108EE_079800_S78_0379_S7484_705, "TripIdentifier(MISC,05:15:00 or 31500,06:39:00 or 39900,905019,MISC-419)", non_holiday/stif.m_0001__.212001.sat, 22
 
-###### DSC Statistics
+### DSC Statistics
 
 <b>Filename: dsc_statistics.csv</b>
 
@@ -138,7 +138,7 @@ Here is the logic in ModifyStartDateTask:
     4630, 44561, 1
     4631, 44561, 1
 
-###### GTFS trips not matched to STIF
+### GTFS trips not matched to STIF
 
 <b>Filename: gtfs_trips_with_no_stif_match.csv</b>
 
@@ -152,7 +152,7 @@ Here is the logic in ModifyStartDateTask:
     gtfs_trip_id, stif_trip
     MTA NYCT_20120108EE_079800_S78_0379_S7484_705, "TripIdentifier(MISC,05:15:00 or 31500,06:39:00 or 39900,905019,MISC-419)"
 
-###### STIF trips not matched to GTFS
+### STIF trips not matched to GTFS
 
 <b>Filename: stif_trips_with_no_gtfs_match.csv</b>
 
@@ -166,7 +166,7 @@ Here is the logic in ModifyStartDateTask:
     stif_trip, stif_filename, stif_trip_record_line_num
     "TripIdentifier(MISC,05:15:00 or 31500,06:39:00 or 39900,905019,MISC-419)", non_holiday/stif.m_0001__.212001.sat, 22
 
-###### STIF trip layer entries with no DSC or no Sign Code Route
+### STIF trip layer entries with no DSC or no Sign Code Route
 
 <b>Filename: stif_trip_layers_with_missing_route.csv</b>
 
@@ -182,7 +182,7 @@ Here is the logic in ModifyStartDateTask:
     "TripIdentifier(MISC,05:15:00 or 31500,06:39:00 or 39900,905019,MISC-419)", non_holiday/stif.m_0001__.212001.sat, 22, SIGN CODE ROUTE
 
 
-###### STIF trips without pullout
+### STIF trips without pullout
 
 <b>Filename: stif_trips_without_pullout.csv</b>
 
@@ -197,7 +197,7 @@ Here is the logic in ModifyStartDateTask:
     stif_trip, stif_filename, stif_trip_record_line_num, gtfs_trip_id, synthesized_block_id
     "TripIdentifier(MISC,05:15:00 or 31500,06:39:00 or 39900,905019,MISC-419)", non_holiday/stif.m_0001__.212001.sat, 22, MTA NYCT_20120108EE_079800_S78_0379_S7484_705, MTA NYCT_20110904EE_01_333333_MISC_3333_orphan
 
-###### Route IDs (from GTFS routes.txt) with no trips
+### Route IDs (from GTFS routes.txt) with no trips
 
 <b>Filename: route_ids_with_no_trips.csv</b>
 
@@ -211,7 +211,7 @@ Here is the logic in ModifyStartDateTask:
     agency_id, route_id
     MTA NYCT, B63
 
-###### Two trips on same run with same start time
+### Two trips on same run with same start time
 
 <b>Filename: trips_with_duplicate_run_and_start_time.csv</b>
 
@@ -224,7 +224,7 @@ Here is the logic in ModifyStartDateTask:
     stif_trip1, stif_filename1, stif_trip_record_line_num1, stif_trip2, stif_filename2, stif_trip_record_line_num2
     "TripIdentifier(MISC,05:15:00 or 31500,06:39:00 or 39900,905019,MISC-419)", non_holiday/stif.m_0001__.212001.sat, 22, "TripIdentifier(MISC,05:15:00 or 31500,06:39:00 or 39900,905019,MISC-419)", non_holiday/stif.m_0001__.212001.sat, 22
 
-###### Non-pullin STIF movement with no next movement/trip--"cliffhangers"
+### Non-pullin STIF movement with no next movement/trip--"cliffhangers"
 
 <b>Filename: non_pullin_without_next_movement.csv</b>
 
@@ -238,7 +238,7 @@ Here is the logic in ModifyStartDateTask:
     "TripIdentifier(MISC,05:15:00 or 31500,06:39:00 or 39900,905019,MISC-419)", non_holiday/stif.m_0001__.212001.sat, 22
 
 
-###### GTFS-STIF Matched Trips Log
+### GTFS-STIF Matched Trips Log
 
 <b>Filename: matched_trips_gtfs_stif.csv</b>
 
@@ -267,5 +267,5 @@ Here is the logic in ModifyStartDateTask:
     MTA NYCT_20120408CC_CH_53700_X0109-712_1,20120408CC_091500_X17_0312_X0109_712,7170,202910,54900,904045,62400,X0109-712,null,13,false,false,X17C,X17C
 
 
-### Configurable Values
+## Configurable Values
 Onebusaway-NYC system provides various configuration points that can be set with custom values. These configuration points exist in external configuration files, application contexts as well as Java code. The [Configurable Values](https://github.com/camsys/onebusaway-nyc/wiki/Configurable Values) provides a list of configuration values along with a brief description about them.
