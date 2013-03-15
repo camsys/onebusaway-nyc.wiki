@@ -79,6 +79,7 @@ The implications of this are as follows.  For convenience of exposition, let us 
 
 1. When neither run number nor DSC’s have changed for those hangover trips from one pick to the next, the system will perform as it does during a pick.
 2.When run numbers for those hangover trips have changed from one pick to the next but the DSC’s have not, the inference for those buses will be “informal”.  The implications of this are:
+
     We won’t calculate or report schedule deviation
     Once the UI’s are telling people about buses that are still inbound to the terminal (i.e. going the opposite direction), which they currently do not, that information would be hidden until the bus reaches the terminal.
 3. If the run number and DSC’s for those hangover trips have changed from one pick to the next, we will fail to infer anything about it, and the buses on those hangover trips will be considered not in service.
