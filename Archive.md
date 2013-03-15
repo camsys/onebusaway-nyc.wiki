@@ -5,6 +5,28 @@ The archiver's main responsibility is archiving both real time and inference mes
 - The archiver does a minimal amount of data manipulation and, using Hibernate, inserts location and inference messages into their respective databases.
 - The archiver hosts an Internal Operational Developer API to the most recent vehicle locations.
 
+# Time Frames
+
+Recorded data has 3 periods of duration:
+
+1. Realtime that stores now through 30 days (at a minimum) in a relational database (RDS)
+2. Reporting that stores from the end of the prior day through to 365 days in a relation database (RDS)
+3. Archive data that contains anything older than the above, in an offline format on a fileserver (S3)
+
+## Diagram
+![Reporting and Archiving Timeframes](images/archiving_timeframe.png)
+
+## Data
+Reporting has several areas of concern.  In each case, the message data is trivially serialized (flattened) into a database table schema shown below in section _TDM Data Archiving_.  The data considered includes:
+- real-time data from the buses in [TCIP-JSON format](https://github.com/camsys/onebusaway-nyc/wiki/Real-Time-Bus-Data)
+- output of the inference engine in [serialized JSON format](https://github.com/camsys/onebusaway-nyc/wiki/Inferred-Bus-Data)
+- crew and dispatch data in [TCIP format](https://github.com/camsys/onebusaway-nyc/wiki/Crew-Assignment-Data)
+- depot assignment data in [TCIP format](https://github.com/camsys/onebusaway-nyc/wiki/Depot-Data)
+
+Data not stored by the archiver:
+- GTFS data; S3 conventions store this
+- Destination sign code data; the decision was made not to archive [these spreadsheets](https://github.com/camsys/onebusaway-nyc/wiki/DSC-Data)
+
 # Design
 #### Reporting Archive
 The reporting and archive component exists in a single module onebusaway-nyc-report-archive.  It contains classes for:
@@ -95,3 +117,9 @@ Below are some of the key classes of the onebusaway-nyc-report-archive module:
 1. Turn on monitoring (once system stabilizes)
 1. Perform manual backfill for time from last backup to CNAME swap
 1. Delete old master
+
+## Emergency Message Handling
+The real time messages from the buses may contain a flag indicating an emergency has occurred. The archiver listens for this flag and sends an Amazon SNS notification containing raw JSON of the real time record.
+
+The Inference Engine will merely pass this flag along, it will not track state changes such as flag was set, flag is still set, flag was unset.
+This message is sent only once per emergency state transition.
