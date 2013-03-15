@@ -51,9 +51,13 @@ The Transit Data Bundle Utility uses S3 as a file server, and expects the follow
 
 ## Bundle Change Strategy
 
-GTFS is based on a service date notion.  With 24 hour bus routes, or routes that extend across midnight, the designation of the service date can be somewhat arbitrary.  This becomes important when a block starts on the day before the quarterly bundle change; the new bundle will not have trip information for the block and hence will result in loss of service until all previous days service dates expire from the system.  Note that this does not apply to minor bundle updates, only the quarterly updates.
+### Issue
 
-The solution to this is via the [ModifyStartDateTask](https://github.com/camsys/onebusaway-nyc/blob/master/onebusaway-nyc-admin-webapp/src/main/java/org/onebusaway/nyc/admin/service/bundle/task/ModifyStartDateTask.java) that adjusts the start date of relevant service ids in the GTFS calendar.txt to make the previous days' trips applicable.  Note that strictly speaking this is incorrect, the trips that appear in the new bundle may have changed from the previous bundle and may not be applicable.  However, the alternative requires two bundles to exist in memory at one time, which is currently not supported.
+Bundle changes (schedule data) occur at midnight of a pick change, but do not flawlessly handle buses that are still on the road making service from the previous pick (i.e. buses that pulled out on Saturday but are still on the road when the clock ticks over to Sunday).
+
+### Strategy
+
+The solution to this is to treat those buses according to the Saturday-into-Sunday schedules defined by the new pick. [ModifyStartDateTask](https://github.com/camsys/onebusaway-nyc/blob/master/onebusaway-nyc-admin-webapp/src/main/java/org/onebusaway/nyc/admin/service/bundle/task/ModifyStartDateTask.java) adjusts the start date of relevant service ids in the GTFS calendar.txt to make the previous days' trips applicable.  
 
 Here is the logic in ModifyStartDateTask:
 
@@ -69,6 +73,18 @@ Here is the logic in ModifyStartDateTask:
     
     start_date = start_date - 15 days
 
+
+### Implications
+The implications of this are as follows.  For convenience of exposition, let us refer to buses that are servicing trips/runs from the previous pick even after the new pick has started as “hangover” buses/trips.
+
+1. When neither run number nor DSC’s have changed for those hangover trips from one pick to the next, the system will perform as it does during a pick.
+2.When run numbers for those hangover trips have changed from one pick to the next but the DSC’s have not, the inference for those buses will be “informal”.  The implications of this are:
+    We won’t calculate or report schedule deviation
+    Once the UI’s are telling people about buses that are still inbound to the terminal (i.e. going the opposite direction), which they currently do not, that information would be hidden until the bus reaches the terminal.
+3. If the run number and DSC’s for those hangover trips have changed from one pick to the next, we will fail to infer anything about it, and the buses on those hangover trips will be considered not in service.
+4. If the route for those hangover trips does not exist in the new pick or does not have the late night Saturday service in the new pick, we will fail to infer anything about it, and the buses on those hangover trips will be considered not in service.
+
+Again, the above apply _only_ to that first early Sunday morning when the new pick has started (i.e. 4 times/year).  There are definitely a meaningful amount of hangover trips, but the large majority will fall under condition (1) and (2) above, which means that the system have degraded but acceptable performance from the customer and internal management perspective.
 
 ## Transit Data Bundle Utility: Output Files
 
