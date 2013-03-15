@@ -51,7 +51,7 @@ Below are some of the key classes of the onebusaway-nyc-report-archive module:
 
 
 ## Real-Time and Inference Archiving
-`Import info from Confluence`
+Realtime data is archived into [obanyc_cclocationreport and obanyc_inferredlocation tables](https://github.com/camsys/onebusaway-nyc/wiki/Database-Tables)
 
 ## TDM Data Archiving
 
