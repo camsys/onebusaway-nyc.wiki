@@ -185,5 +185,13 @@ This tool can be used to deploy configuration files to Transit Data Manager (TDM
 
 As per the instructions on screen shot, the files that need to be deployed should be manually copied to the Amazon S3 bucket listed. User can click 'Refresh' button once the files are copied to S3. This queries S3 to check if it has been updated and displays the results under **Files Available to Push to TDM** list on the page. User can then click 'Update Configuration' button for deployment process to begin. Success message is displayed if the deployment succeeds, error message is displayed otherwise.
 
+#### A note on file naming conventions
+
+##### Depot Id Map
+ The Depot Id Map file is specified in configuration to be {{depot_ids.csv}} and used by the {{DepotIdTranslator}} as such.  By convention, older files are timestamped with a suffix of the date they were created or moved aside on, but this is for storage purposes only; it is not used by the system.
+
+##### Destination Sign Codes
+ Relevant DSC files are determined by the {{DscManualUploadDateTimestampFilePicker}}. It looks for most recent file based on the timestamp file name inclusion.  Only files of the format dsc_YYYYMMDD.csv are considered; any other file will be ignored.
+
   
  
