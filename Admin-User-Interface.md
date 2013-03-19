@@ -188,10 +188,10 @@ As per the instructions on screen shot, the files that need to be deployed shoul
 #### A note on file naming conventions
 
 ##### Depot Id Map
- The Depot Id Map file is specified in configuration to be {{depot_ids.csv}} and used by the {{DepotIdTranslator}} as such.  By convention, older files are timestamped with a suffix of the date they were created or moved aside on, but this is for storage purposes only; it is not used by the system.
+ The Depot Id Map file is specified in configuration to be _depot_ids.csv_ and used by the _DepotIdTranslator_ as such.  By convention, older files are timestamped with a suffix of the date they were created or moved aside on, but this is for storage purposes only; it is not used by the system.
 
 ##### Destination Sign Codes
- Relevant DSC files are determined by the {{DscManualUploadDateTimestampFilePicker}}. It looks for most recent file based on the timestamp file name inclusion.  Only files of the format dsc_YYYYMMDD.csv are considered; any other file will be ignored.
+ Relevant DSC files are determined by the _DscManualUploadDateTimestampFilePicker_. It looks for most recent file based on the timestamp file name inclusion.  Only files of the format dsc_YYYYMMDD.csv are considered; any other file will be ignored.
 
   
  
