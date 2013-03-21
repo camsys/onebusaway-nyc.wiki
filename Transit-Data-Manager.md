@@ -10,7 +10,7 @@ The TDM has several areas of responsibility:
 
 These are accessible via APIs described [here](https://github.com/camsys/onebusaway-nyc/wiki/Interface-Design).
 
-#### Design
+# Design
 Transit Data Manager component consists for four modules 
 * onebusaway-nyc-tdm-webapp - Web application serving as a single point for system configuration, transit bundle deployment etc.
 * onebusaway-nyc-tdm-adapters - Contains utility and other classes used by TDM web application.
@@ -18,7 +18,7 @@ Transit Data Manager component consists for four modules
 * onebusaway-nyc-tdm-util - A debug utility to help out with service alerts testing.
 
 First two modules are explained in brief detail.
-##### onebusaway-nyc-tdm-webapp
+## onebusaway-nyc-tdm-webapp
 This module contains classes that serve requests made to TDM web application. It offers web services for providing transit data such as vehicle pullout information, bundle data, crew assignments etc. Inference engine uses data provided by this module to come up with vehicle inference information. 
 
 The key classes/services are described below.
@@ -44,8 +44,8 @@ The key classes/services are described below.
 * *UTSDataPersistenceService* - Persists data such as vehicle pullout data and crew assignment data uploaded by transit agency. This service is used by a cron job to persist this data every day.
 * *ServiceAlertsResource* - Web service resource that lists service alerts of the system.
 
-##### onebusaway-nyc-tdm-adapters
-This module contains services required by TDM web application to return data in the required format. It mostly contains classes that perform data conversion. The data is uploaded as Comma Seperated Value (CSV) files by the transit agency which is converted into TCIP format. The data in TCIP format is then converted into the required output format. It also contains utility classes used by TDM web application.
+## onebusaway-nyc-tdm-adapters
+This module contains services required by TDM web application to return data in the required format. It mostly contains classes that perform data conversion. The data is uploaded in various formats including CSV and XML by the transit agency and is converted into open or well-documented formats such as TCIP. 
 
 The key classes/services are described below.
 
@@ -60,9 +60,21 @@ The key classes/services are described below.
 * *SignMessageFromTcip* - Converts TCIP destination code sign data to JSON model destination sign code objects. The converted JSON model objects are serialized to get response JSON.
 * *VehicleFromTcip* - Converts TCIP vehicle object to JSON model vehicle object. 
 * *SiriServicePersister* - Persists service alerts fed to the system in obanyc_servicealert_subscription table.
+* *NycSiriService* - Adapter for receiving service alerts from an external source and integrating them into the Bus CIS Server.
 * *DepotIdTranslator* - Maps datasource abbreviations for depots to a common TCIP abbreviation.  Essentially a hash map backed by a CSV file, with pass through methods should the CSV file not be needed/configured.
 
-##### Bundle Management
+## Service Alerts
+
+Service alerts are managed external to the Bus CIS Server.  However, their inclusion into the CIS Server is a critical function accomplished by the _NycSiriService_.  The process goes like this:
+1. _NycSiriServiceClient_ subscribes to service alerts via an externally provided interface.
+2. _NycSiriServiceClient_ processes the results of the _SituationExchangeRequest_ and injects the corresponding service alerts into the Bus CIS Server.  This response is authoritative, new service alerts are added, existing service alerts are updated, and missing service alerts are deleted.
+3. The new set of service alerts are distributed to front-end clients for display.
+
+The data model corresponding to service alerts functionaly is provided by OneBusAway application modules in the [org.onebusaway.transit_data.model.service_alerts](https://github.com/OneBusAway/onebusaway-application-modules/tree/master/onebusaway-transit-data/src/main/java/org/onebusaway/transit_data/model/service_alerts) package.
+
+
+
+# Bundle Management
 
 Bundles are staged on S3 in _&lt;bucket_name&gt;/activebundles/&lt;env&gt;_.  The Transit Data Utilty's Deploy Tab is then used to push them to the TDM for serving.
 
@@ -127,31 +139,31 @@ BuneldeMetaData.json is a JSON file of this format:
 Note that the property "applicable-agency-ids" is reserved for future use but not actually implemented by the bundle service.
 
 
-## Depot ID Translation
+# Depot ID Translation
 
-### Purpose
+## Purpose
 
 To unify the abbreviations used to represent Bus Depots across the system.  Each abbreviation is assocated with its source provider, and ultimately expressed as the abbreviation used by TCIP.
 
-### Design
+## Design
 
 A simple translation tool that uses a single CSV configuration file.  Each entry in the configuraiton file will relate a depot ID from one or more data sources to the reference TCIP depot ID.
 
 The tool amounts to a class instantiated by referencing the CSV configuration file, which is then queried by depot and data source name.  If no translation is found, the depot abbreviation is passed through unaltered.
 
-### API
+## API
 
-#### Constructor
+### Constructor
 
     DepotIdTranslator (File configFile)
 
-#### Methods
+### Methods
 
     String getMappedId (String dataSourceId, String fromId)
 
     boolean hasMappingForId(String dataSourceId, String fromId)
 
-#### Config file
+### Config file
 
 <table>
   <tr><th>DATASOURCE_NAME</th><th>FROM</th><th>TO</th></tr>
@@ -159,3 +171,12 @@ The tool amounts to a class instantiated by referencing the CSV configuration fi
   <tr><td>BCE</td><td>JG</td><td>JG</td></tr>
 </table>
 
+# Creating New Webservices
+
+An architectural requirement is the ability to add new webservices easily in order to handle new types of data; Spring and Jersey are used for this; An example webservice is [here|https://github.com/camsys/onebusaway-nyc/blob/master/onebusaway-nyc-transit-data-manager/onebusaway-nyc-tdm-webapp/src/main/java/org/onebusaway/nyc/transit_data_manager/api/DscResource.java], which listens for RESTful requests at /api/dsc/list (among others), loads data from disk, converts it to TCIP  via adapters (SignMessageFromTcip) , then outputs the results via JSON.
+
+In general, the steps to add a new webservice are
+* Obtain a data source, be it files copied onto disk, or a web request at some URL
+* (optionally) Code an adapter to convert non-standard data to a standards-based format such as TCIP
+# Serialize this data to JSON
+# Code a Resource file (like the one linked to above) that defines the endpoint and links the above steps together.
