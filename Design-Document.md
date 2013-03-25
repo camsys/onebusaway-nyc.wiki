@@ -8,6 +8,21 @@ This section describes architecture of the system.
 
 ![System Architecture](images/architecture-diagram-800.png)  
 
+Core to this architecture is the static data provided by the implementing agency.  This is captured in the Transit Data Bundle.
+
+### Transit Data Bundle
+The Transit Data Bundle aka "The Bundle" is an internal data representation of an agency's static transit data such as schedule data.  It consists of Java serialized objects of various data structures intended for high performance read-only indexing of static transit data backing the [NycTransitDataService interface](https://github.com/camsys/onebusaway-nyc/blob/master/onebusaway-nyc-transit-data/src/main/java/org/onebusaway/nyc/transit_data/services/NycTransitDataService.java).
+
+The core data model and infrastructure is provided by [OneBusAway application modules](http://developer.onebusaway.org/modules/onebusaway-application-modules/current/guides/transit-data-bundle-guide.html) with specific additions for the NYC application.  Specific enhancements include:
+* Non-revenue movement and location data
+* Not in service Destination Sign Codes
+* Destination to Sign Code and vice versa indicies
+* Locations of depots
+* Additional trip data
+ 
+Typically a bundle is built quarterly by agency operators via the Admin UI, with updates more frequently as necessary. Only one bundle can be in use by the Bus CIS server used at a time.  NYC specific improvements allow for the hot-swapping of bundles via the [BundleManagementService Client](https://github.com/camsys/onebusaway-nyc/blob/master/onebusaway-nyc-transit-data-federation/src/main/java/org/onebusaway/nyc/transit_data_federation/impl/bundle/BundleManagementServiceImpl.java) and [BundleServiceResource](https://github.com/camsys/onebusaway-nyc/blob/master/onebusaway-nyc-tdm-webapp/src/main/java/org/onebusaway/nyc/transit_data_manager/api/bundle/BundleServiceResource.java).
+
+
 The components outlined by the diagram above are described briefly below.
 
 ### [Queue Infrastructure](https://github.com/camsys/onebusaway-nyc/wiki/Queue)
@@ -87,7 +102,8 @@ JavaDoc for Onebusaway-NYC project can be found on [http://developer.onebusaway.
 
 ## Database
 Onebusaway-NYC system uses MySQL database hosted on Amazon's Relational Database Service (RDS) to persist data fetched from the queues. The database consists of a master database which supports both read and write operations as well as read replica which is kept in sync with the master. The read replica does not support write operation. There are two types of databases which differ in terms of information they store. These databases along with the tables are described in the [Database Schema](https://github.com/camsys/onebusaway-nyc/wiki/Database-Schema) page.  
-  
+ 
+
 ## User Interfaces
 
 Onebusaway-NYC System has two major types of users: 
