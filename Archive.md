@@ -32,8 +32,8 @@ Data not stored by the archiver:
 The reporting and archive component exists in a single module onebusaway-nyc-report-archive.  It contains classes for:
 * listening to the real-time and inference queues
 * [archiving real-time and inference data](https://github.com/camsys/onebusaway-nyc/wiki/Archive+Component/)
-* exposing the operational API
-* exposing the historical API
+* exposing the [operational API](https://github.com/camsys/onebusaway-nyc/wiki/Operational-API)
+* exposing the [historical API](https://github.com/camsys/onebusaway-nyc/wiki/Historical-API)
 * monitoring the emergency bus flag status and making notification on a change in status
 
 Below are some of the key classes of the onebusaway-nyc-report-archive module:

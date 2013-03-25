@@ -11,7 +11,7 @@ This section describes architecture of the system.
 Core to this architecture is the static data provided by the implementing agency.  This is captured in the Transit Data Bundle.
 
 ### Transit Data Bundle
-The Transit Data Bundle aka "The Bundle" is an internal data representation of an agency's static transit data such as schedule data.  It consists of Java serialized objects of various data structures intended for high performance read-only indexing of static transit data backing the [NycTransitDataService interface](https://github.com/camsys/onebusaway-nyc/blob/master/onebusaway-nyc-transit-data/src/main/java/org/onebusaway/nyc/transit_data/services/NycTransitDataService.java).
+The Transit Data Bundle aka "The Bundle" is an internal data representation of an agency's static transit data such as schedule data.  It consists of Java serialized objects of various data structures intended for high performance read-only indexing of static transit data backing the [NycTransitDataService interface](https://github.com/camsys/onebusaway-nyc/blob/master/onebusaway-nyc-transit-data/src/main/java/org/onebusaway/nyc/transit_data/services/NycTransitDataService.java).  Each bundle consists of a "transit graph" (loosely based on GTFS), calendar information about service dates and applicable schedules, and special indices keyed so as to allow fast lookup of specific information as provided by the Transit Data Service.
 
 The core data model and infrastructure is provided by [OneBusAway application modules](http://developer.onebusaway.org/modules/onebusaway-application-modules/current/guides/transit-data-bundle-guide.html) with specific additions for the NYC application.  Specific enhancements include:
 * Non-revenue movement and location data
@@ -19,9 +19,46 @@ The core data model and infrastructure is provided by [OneBusAway application mo
 * Destination to Sign Code and vice versa indicies
 * Locations of depots
 * Additional trip data
- 
-Typically a bundle is built quarterly by agency operators via the Admin UI, with updates more frequently as necessary. Only one bundle can be in use by the Bus CIS server used at a time.  NYC specific improvements allow for the hot-swapping of bundles via the [BundleManagementService Client](https://github.com/camsys/onebusaway-nyc/blob/master/onebusaway-nyc-transit-data-federation/src/main/java/org/onebusaway/nyc/transit_data_federation/impl/bundle/BundleManagementServiceImpl.java) and [BundleServiceResource](https://github.com/camsys/onebusaway-nyc/blob/master/onebusaway-nyc-tdm-webapp/src/main/java/org/onebusaway/nyc/transit_data_manager/api/bundle/BundleServiceResource.java).
 
+Typically a bundle is built quarterly by agency operators via the Admin UI, with updates more frequently as necessary. Only one bundle can be in use by a OneBusAway-NYC component at a time.  NYC specific improvements allow for the hot-swapping of bundles via the [BundleManagementService Client](https://github.com/camsys/onebusaway-nyc/blob/master/onebusaway-nyc-transit-data-federation/src/main/java/org/onebusaway/nyc/transit_data_federation/impl/bundle/BundleManagementServiceImpl.java) and [BundleServiceResource](https://github.com/camsys/onebusaway-nyc/blob/master/onebusaway-nyc-tdm-webapp/src/main/java/org/onebusaway/nyc/transit_data_manager/api/bundle/BundleServiceResource.java).
+ 
+#### Bundle Management
+OneBusAway-NYC componets are architected as long lived processes that may run for months at a time, and as such the current schedule data will expire or change with updates (pick changes/updates).  As such, components that load a bundle support dynamically querying the TDM for the active list of bundles, and downloading any new bundles not already cached on disk.  These rules apply to the process of changing bundles:
+* Only one bundle can be active at a given time.
+* We should always have bundles in the TDM that do not overlap in terms of service start/end dates. That is, one (and only one) should be active for any given day across picks. (Excepting bundle updates, see below)
+* If we do have overlapping bundles, they should be updates of the same pick/bundle. The one with the latest "updated" date will be used.
+* We should never have holes in bundle date ranges. e.g. we should not allow:
+```
+Bundle A: 1/1/2011 - 4/3/2011
+Bundle B: 4/5/2011 - 7/1/2011
+```
+This is not enforced by OneBusAway-NYC, so its important for operators to understand the potential for loss of service should holes exist.
+* It's important to make sure the TDM start/end service dates match the data in the GTFS / calendar.txt.  With that said, experienced operators may choose to reflect a bundle update by moving the start date forward so that is matches the deploy date, and not the date in the GTFS.
+* Sometimes an agency retroactively changes the end date of a pick prior to a new pick, but after the release of that pick. So:
+```
+Agency_X releases pick A, with 1/1/2011 - 4/3/2011
+...then releases pick A1 with 1/1/2011 - 4/1/2011
+...then releases pick B with 4/2/2011 - 7/1/2011
+```
+
+###### Multi-agency Requirement
+All values that are agency-specific will use the "AgencyAndId" class from OneBusAway in cases where data from different agencies can be mixed together. The "AgencyAndId" class allows the specification (or prefixing) of a value with an agency identifier.
+
+Currently, these agency-specific values are thought to include:
+
+* Stop IDs
+* Trip IDs
+* Block IDs
+* Run IDs
+* Route IDs
+* Vehicle IDs
+* Operator IDs
+* DSCs
+
+Transit data bundles can contain data from multiple agencies, and any additions to a bundle are prefixed with an agency ID, as above.  
+
+###### A Note about Stop IDs
+Consider agencies Y and Z that share stops 2 and 3.  Instead of creating stops Y_2, Y_3, Z_2 and Z_3, an umbrella agency can be created called X, and these stops can be associated with it.  Thus we end up with X_2 and X_3.  This is accomplished with the GTFS by specifying the defaultAgencyId of X during the bundle build process, and creating an empty GTFS with an entry for the umbrella agency.
 
 The components outlined by the diagram above are described briefly below.
 
@@ -33,33 +70,51 @@ The inference output queue is populated with inferred location messages by the i
 
 ### [Inference Engine](https://github.com/camsys/onebusaway-nyc/wiki/Inference-Engine)
 
-The Inference Engine consumes raw bus messages and produces (for each reasonably valid raw message) an inferred message, which it sends to the inference output queue.  An inferred message has been assigned to a block, run, phase, and trip, and has other attributes assigned as well, such as DSC, distance along trip/block, schedule deviation, etc.
+The Inference Engine consumes raw bus messages and produces (for each reasonably valid raw message) an inferred message, which it sends to the inference output queue.  A [raw bus message](https://github.com/camsys/onebusaway-nyc/wiki/Real-Time-Bus-Data) contains GPS co-ordinates, vehicle id, operator id, and a Destination Sign Code (DSC) corresponding to the head sign, but no other information linking this trip to a scheduled trip, such as a trip id that would be provided by a typical Auomatic Vehicle Locator (AVL) system.
 
-There are multiple inference engines in the OBANYC infrastructure; currently two partitioned by depot map.  They all consume messages from a single bhs_queue and write to a single output queue.
+An [inferred message](https://github.com/camsys/onebusaway-nyc/wiki/Inferred-Bus-Data) has been assigned to a block, run, phase, and trip, and has other attributes assigned as well, such as distance along trip/block, schedule deviation, etc.  Clearly, this is no small feat; the inference engine uses a particle filter to match the raw message against operator, depot, vehicle, and schedule data to provide results.
+
+When a bus message has been matched to a run and block, it is considered a [formal](https://github.com/camsys/onebusaway-nyc/wiki/UserInterfaceStringDisplayLogic#when-inference-is-formal) match. When only a trip/route can be inferred, it is considered [informal](https://github.com/camsys/onebusaway-nyc/wiki/UserInterfaceStringDisplayLogic#when-inference-is-informal).  
+
+There are multiple inference engines in the OBANYC infrastructure; currently two partitioned by depot map.  That is, instead of having a single instance try to serve all bus data, the data is sub-divided by buses belonging to ceratin depots.  They all consume messages from a single bhs_queue and write to a single output queue.
+
+TODOSAB primary vs secondary failover
 
 ### [Front-end CIS](https://github.com/camsys/onebusaway-nyc/wiki/Front-end)
 
-The Front-end CIS component consumes inferred messages, maintains current information on all known buses, and uses that information to answer queries from end users and render results, through various presentations.  There are multiple instances of front-end CIS servers in the OBANYC infrastructure, but they have identical responsibilities (with a minor caveat noted below).  The front-end CIS consists of several sub-components:
+The Front-end CIS component consumes inferred messages from the queue, maintains current information on all known buses, and uses that information to answer queries from end users and render results, through various presentations.  There are multiple instances of front-end CIS servers in the OBANYC infrastructure, but they have identical responsibilities (with a minor caveat noted below).  The front-end CIS consists of several sub-components:
+
+TODOSAB load-balance design for horizontal scaling and failover
 
 #### Transit data service
 
-Transit Data Service is the component which consumes inferred messages, maintains current information on all known buses, and uses that information to answer queries from end users (via the presentation components).
+The Transit Data Service is the component which consumes inferred messages, maintains current information on all known buses, and uses that information to answer queries from end users (via the presentation components listed below).
 
 #### Desktop web application
 
-This application provides desktop and mobile interfaces to NYC bus riders to track buses in real time. It serves as a primary interface through which users interact with the system. This is described in detail in User Interfaces section below. 
+This application provides desktop and mobile interfaces to NYC bus riders to track buses in real time. It serves as a primary interface through which users interact with the system. This is described in detail in User Interfaces section below.  This web applicaoitn also provides support for [Siri Stop and Vehicle Monitoring](http://bustime.mta.info/wiki/Developers/Index) aka the developer API.
 
 #### SMS web application
 
-The SMS web app handles and responds to incoming SMS requests (via Mobile Commons).  At the moment, this is the one component of the front-end that is assigned to a specific server.
+The SMS web app handles and responds to incoming SMS requests (via Mobile Commons). SMS requests need to be stateful to support paging and multi-request querying.  To support distributing this state across load-balanced servers [Memcached](http://memcached.org) is used.
 
 #### API web application
 
-The API web app receives and responds to API requests from third-party applications.
+The API web app provides the core OneBusAway API with NYC specific configuration.  The OneBusAway API includes:
+
+- [AgenciesWithCoverage](http://developer.onebusaway.org/modules/onebusaway-application-modules/current/api/where/methods/agencies-with-coverage.html): returns a list of all transit agencies currently supported
+- [ArrivalsAndDeparturesForStop](http://developer.onebusaway.org/modules/onebusaway-application-modules/current/api/where/methods/arrivals-and-departures-for-stop.html): current arrivals and departures for a given stop
+- [RoutesForAgency](http://developer.onebusaway.org/modules/onebusaway-application-modules/current/api/where/methods/routes-for-agency.html): routes for a given agency id
+- [RoutesForLocation](http://developer.onebusaway.org/modules/onebusaway-application-modules/current/api/where/methods/routes-for-location.html): routes near a specific location
+- [StopsForLocation](http://developer.onebusaway.org/modules/onebusaway-application-modules/current/api/where/methods/stops-for-location.html): stops near a specific location
+- [StopsForRoute](http://developer.onebusaway.org/modules/onebusaway-application-modules/current/api/where/methods/stops-for-route.html): a set of stops for a given route
+- [TripsForVehicle](http://developer.onebusaway.org/modules/onebusaway-application-modules/current/api/where/methods/trip-for-vehicle.html): trip details for a given vehicle
+- [TripsForLocation](http://developer.onebusaway.org/modules/onebusaway-application-modules/current/api/where/methods/trips-for-location.html): active trips near a specific location
+- [TripsForRoute](http://developer.onebusaway.org/modules/onebusaway-application-modules/current/api/where/methods/trips-for-route.html): active trips for a given route
 
 ### [Transit Data Manager](https://github.com/camsys/onebusaway-nyc/wiki/Transit-Data-Manager)
 
-Transit Data Manager contains configuration information for the entire system, and serves as a gateway between external data and the OBA system.  This includes things like schedule data, service alerts, crew and depot information, etc. It also provides APIs to query vehicle data. [Interface Design Document](https://github.com/camsys/onebusaway-nyc/wiki/Interface-Design) describes these APIs in detail
+The Transit Data Manager contains configuration information for the entire system, and serves as a gateway between external data and the OBA system.  This includes things like schedule data, service alerts, crew and depot information, etc. It also provides APIs to query vehicle data. [Interface Design Document](https://github.com/camsys/onebusaway-nyc/wiki/Interface-Design) describes these APIs in detail
 
 ### [Report And Archive](https://github.com/camsys/onebusaway-nyc/wiki/Archive)
 
@@ -67,7 +122,7 @@ The Reporting and Archiving server consumes messages from both the raw and infer
 
 ### [Admin](https://github.com/camsys/onebusaway-nyc/wiki/Admin)
 
-Admin component provides web interfaces for performing administrative tasks such as transit bundle building, vehicle status tracking, user management etc. The application can be accessed only by "admin" users having valid credentials in the system. 
+The Admin component provides web interfaces for performing administrative tasks such as transit bundle building, vehicle status tracking, user management etc. The application can be accessed only by "admin" users having valid credentials in the system. 
 
 ## Design
 
@@ -75,18 +130,18 @@ This section describes detailed design of Onebusaway-NYC project.
 
 ### External Interfaces
 
-At the core of the Bus CIS server project is a commitment to open standards.  In general, this means:
+At the core of the OneBusAway-NYC project is a commitment to open standards.  In general, this means:
 * Transit Communications Interface Profiles (TCIP) XML or JSON,;
 * Service Interface for Real Time Informaton (SIRI) XML; or
 * well-documented JSON web services.
 
-However, many of the Bus CIS Server services depend on other agencies/departments to provide data, which is often not in a standardized format. Bus CIS Server instead introduces conversion adapters to convert pre-formatted data into an open format.
+However, many of the OneBusAway-NYC services depend on other agencies/departments to provide data, which is often not in a standardized format. OneBusAway-NYC instead introduces conversion adapters to convert pre-formatted data into an open format.
 
-[Interface Design Document](https://github.com/camsys/onebusaway-nyc/wiki/Interface-Design) lists all the inbound and outbound interfaces to Onebusaway-NYC system. The detailed description of the interfaces are provided in the pages liked to this document.
+The [Interface Design Document](https://github.com/camsys/onebusaway-nyc/wiki/Interface-Design) lists all the inbound and outbound interfaces to Onebusaway-NYC system. The detailed description of the interfaces are provided in the pages liked to this document.
 
 ### Code Documentation
 
-JavaDoc for Onebusaway-NYC project can be found on [http://developer.onebusaway.org/javadoc/modules/](http://developer.onebusaway.org/javadoc/modules/). Architecture section above gives high level overview of the various components of the system. The key services that comprise each component are described below.
+JavaDoc for Onebusaway-NYC project can be found on [http://developer.onebusaway.org/javadoc/modules/](http://developer.onebusaway.org/javadoc/modules/). The architecture section above gives high level overview of the various components of the system. The key services that comprise each component are described below.
 
 #### [Queue Infrastructure](https://github.com/camsys/onebusaway-nyc/wiki/Queue) Details about the project usage of ZeroMQ and forward of real-time and inferred messages.
 

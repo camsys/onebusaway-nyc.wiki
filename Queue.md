@@ -42,10 +42,10 @@ Four modules make up the core queue infrastructure for the Bus CIS Server, each 
 
 Each module will be explained in brief detail.
 ##### onebusaway-nyc-queue-subscriber
-The module presents some classes that make working with a publisher-subscriber queue easier, they are core classes to the http-proxy and other components that publish and subscribe to as the vehicle-tracking-webapp
+The module presents some classes that provide convenience functions abstracting communication details about the publisher-subscriber queue, they are core classes to the http-proxy and other components that publish and subscribe to as the vehicle-tracking-webapp
 
 ##### onebusaway-nyc-queue-realtime
-This module exists to solve a circular dependency betwee the queue-http-proxy and the queue-subscriber.  Its only class is the RealtimeEnvelope class, which is the JSON envelope the real-time TCIP-JSON bus data is placed inside.
+This module exists to solve a circular dependency betwee the queue-http-proxy and the queue-subscriber.  Its only class is the RealtimeEnvelope class, which is the JSON envelope the real-time [TCIP-JSON](https://github.com/camsys/onebusaway-nyc/wiki/Real-Time-Bus-Data) bus data is placed inside.
 * *RealtimeEnvelope* - A wrapper around the CcLocationReport TCIP-JSON real-time message.  This wrapper provides storage for (1) a synthetic Id (UUID) that allows this message to be tracked throughout the system
 ,(2) a timestamp (timeReceived) as to when the realtime message was received and hence when this wrapper was created, and (3) the realtime message itself (ccLocationReport)
 

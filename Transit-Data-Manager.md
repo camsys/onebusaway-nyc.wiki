@@ -40,8 +40,8 @@ The key classes/services are described below.
 * *GoogleChartBarcodeGenerator* - Generates QR Codes using the Google Charts Infographics service.
 * *BundleDeployer* - Deploys bundles to TDM. 
 * *SystemLogResource* - Web service resource to provide logging messages to other components of the system. It writes the log messages to obanyc_systemlog table.
-* *SpearDataPersistenceService* - Persists depot data service that links buses to depots.. This service is used by a cron job to persist this data every day.
-* *UTSDataPersistenceService* - Persists data such as vehicle pullout data and crew assignment data uploaded by transit agency. This service is used by a cron job to persist this data every day.
+* *DepotAssignmentPersistenceService* - Persists depot data service that links buses to depots.. This service is used by a cron job to persist this data every day.
+* *DispatchPersistenceService* - Persists data such as vehicle pullout data and crew assignment data uploaded by transit agency. This service is used by a cron job to persist this data every day.
 * *ServiceAlertsResource* - Web service resource that lists service alerts of the system.
 
 ## onebusaway-nyc-tdm-adapters

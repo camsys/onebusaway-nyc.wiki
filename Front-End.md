@@ -67,6 +67,12 @@ This module provides the web application that includes the desktop web page, mob
 	
 The remainder of the web application files in src/main/webapp/ are standard Struts jsp files, decorators, and css.
 
+## Vehicle Positions
+The system exposes a vehicle's distance along trip to [Operational API](Operational-API) consumers who can use that information to calculate the vehicle's next stops and the distance away from each.
+
+Distance along trip is set when a trip can be inferred via any method (operator + run match or simple DSC trip matching; "informal" inference), while schedule deviation is populated only when a run-level inference can be made--i.e. when an operator ID and/or run match is possible ("formal" inference).
+
+
 ##### onebusaway-nyc-sms-webapp
 This module provides the SMS web application. Normally requests to this application will come from an SMS broker that relays messages between cellular users and this application.
 
@@ -138,7 +144,23 @@ Shared classes used in both onebusaway-nyc-webapp and onebusaway-nyc-sms-webapp.
 * *log4j-stdout.xml, log4j.xml* - Log4j configuration files
 
 ##### onebusaway-nyc-api-webapp
-A version of the onebusaway-api model/on-the-wire classes with the real time status information removed. In MTA Bus Time, the OneBusAway API is used for discovery of static/schedule data only, and realtime data comes from the standards-based SIRI APIs. This forked version of the model classes fulfills that vision. If other deployments would like real time data to be exported via the OneBusAway API, you can point the standard onebusaway-api-webapp to the OneBusAway NYC transit data service. 
+A version of the onebusaway-api model/on-the-wire classes with the real time status information removed. For OneBusAway-NYC by convention the OneBusAway API is used for discovery of static/schedule data only, and realtime data comes from the standards-based SIRI APIs. This forked version of the model classes fulfills that vision. If other deployments would like real time data to be exported via the OneBusAway API, you can point the standard onebusaway-api-webapp to the OneBusAway NYC transit data service. 
+
+The transit data service can reference the bundle to provide: 
+
+* Current phase of bus journey (phase above)
+* The trip being served (directly from above)
+* The block being served (directly from above)
+* The route being served (implied from trip)
+* Route direction being served (implied from trip)
+* Geographic path to be followed by the vehicle (implied from trip)
+* Snapped current location of the bus to its route's path or street geometry (latitude/longitude from above)
+* Schedule deviation (with schedule time above, calculated using data in transit graph)
+* Bus stops the bus is scheduled to serve in the future, in order (with trip and distance along trip, calculated using data in transit graph)
+* For each stop the bus is scheduled to serve:
+* Name and geographic location of the stop (from transit graph) 
+* Location of the bus relative to the stop, measured in stops away and linear distance along route (with trip and distance along trip, calculated using data in transit graph)
+
 
 ##### onebusaway-nyc-transit-data-federation-webapp
 The onebusaway-nyc-transit-data-federation is a collection of transit data services that are an overlay over the existing OBA core services. These are things that are imagined to be NYC specific, that may be merged into OBA core in the future depending on community appetite. 
