@@ -18,6 +18,8 @@ Destination Sign Code (DSC) or Headsign Data is TCIP-XML; it describes the heads
    < !-- dsc code-->
             <messageID>
                 <msgID>4630</msgID>
+                <agencyID>2008</agencyID>
+                <agencydesignator>MTA NYCT</agencydesignator>
             </messageID>
        < !-- required metadata -->
        <metadata>
@@ -33,7 +35,9 @@ Destination Sign Code (DSC) or Headsign Data is TCIP-XML; it describes the heads
      </destination>
      <destination>
       <messageID>
-       <msgID>4631</msgID>
+                <msgID>4631</msgID>
+                <agencyID>2008</agencyID>
+                <agencydesignator>MTA NYCT</agencydesignator>
       </messageID>
       <metadata>
        <updated>2011-07-05T16:56:06-04:00</updated>
@@ -46,7 +50,9 @@ Destination Sign Code (DSC) or Headsign Data is TCIP-XML; it describes the heads
      </destination>
      <destination>
       <messageID>
-       <msgID>12</msgID>
+                <msgID>12</msgID>
+                <agencyID>2008</agencyID>
+                <agencydesignator>MTA NYCT</agencydesignator>
       </messageID>
       <metadata>
        <updated>2011-07-05T16:56:06-04:00</updated>
