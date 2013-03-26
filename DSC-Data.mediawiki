@@ -53,6 +53,17 @@ Destination Sign Code (DSC) or Headsign Data is TCIP-XML; it describes the heads
       </metadata>
       <messageText>NOT IN SERVICE</messageText>
      </destination>
+        <destination>
+            <messageID>
+                <msgID>12</msgID>
+                <agencyID>2008</agencyID>
+                <agencydesignator>MTABC</agencydesignator>
+            </messageID>
+            <metadata>
+                <updated>2013-03-25T15:07:46.188-04:00</updated>
+            </metadata>
+            <messageText>NOT IN SERVICE</messageText>
+        </destination>
     </destinations>
     <defaults>
     <distance-before>
