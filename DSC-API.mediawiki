@@ -17,50 +17,70 @@ For all DSCs, the response will approximate:
   "signs": [
     {
       "message-id": 6,
-      "route-name": "",
+	  "agency-id-tcip": "2008",
+      "agency-id": "MTA NYCT",
       "message-text": "NOT IN SERVICE"
     },
     {
       "message-id": 7,
-      "route-name": "",
+      "agency-id-tcip": "2008",
+      "agency-id": "MTA NYCT",
       "message-text": "SUBWAY SHUTTLE"
     },
     {
       "message-id": 10,
-      "route-name": "",
+      "agency-id-tcip": "2008",
+      "agency-id": "MTA NYCT",
       "message-text": "SEE SIGN BELOW"
     },
     {
       "message-id": 11,
-      "route-name": "",
+      "agency-id-tcip": "2008",
+      "agency-id": "MTA NYCT",
       "message-text": "NEXT BUS PLEASE"
     },
     {
       "message-id": 12,
-      "route-name": "",
+      "agency-id-tcip": "2008",
+      "agency-id": "MTA NYCT",
       "message-text": "NOT IN SERVICE"
     },
     {
       "message-id": 13,
-      "route-name": "",
+      "agency-id-tcip": "2008",
+      "agency-id": "MTA NYCT",
       "message-text": "TRAINING BUS"
     },
     {
       "message-id": 22,
-      "route-name": "",
+      "agency-id-tcip": "2008",
+      "agency-id": "MTA NYCT",
       "message-text": "NYCT BUS"
     },
     {
       "message-id": 1010,
-      "route-name": "M1",
+      "agency-id-tcip": "2008",
+      "agency-id": "MTA NYCT",
       "message-text": "HARLEM 147 ST via MADISON AV"
+    },
+    {
+      "message-id": 12,
+      "agency-id-tcip": "2118",
+      "agency-id": "MTABC",
+      "message-text": "NOT IN SERVICE"
+    },	
+	{
+      "message-id": 5010,
+      "agency-id-tcip": "2118",
+      "agency-id": "MTABC",
+      "message-text": " RIVERDALE 263 ST via H. HUDSON PKY "
     }
   ],
   "status": "OK"
  }
 
 Alternatively, the API can return bus information for a single DSC:
- {"sign":{"message-id":6740,"route-name":"S74","message-text":"ST GEORGE FERRY"},"status":"OK"}
+ {"sign":{"message-id":6740,"agency-id-tcip": "2008","agency-id": "MTA NYCT","message-text":"ST GEORGE FERRY"},"status":"OK"}
 
 ===Data===
 The underlying data is documented [[DSC-Data|here]]
