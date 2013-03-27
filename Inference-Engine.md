@@ -92,7 +92,6 @@ Specifically, approximations are made regarding the non-revenue travel between t
 
 **One of the above states will always be assigned to a vehicle.**
 
-TODOSAB:draw with a tool!
 ![phases time space map](images/SpaceTimePhase.png)
 
 ### Bus/Block Space-Time Diagram
