@@ -1,4 +1,4 @@
-The inference engine provides/replaces the Automatic Vehicle Location (AVL) of a Bus Transit System.  Complex statistical algorthms combine a minimal set real-time data off the bus with static schedule data and match a given bus to a run, trip, and block.  This provides not only route information, but operational analytics like schedule deviation.  One side-effect of this implementation is inherent support for wildcat (unplanned) bus trips.
+The inference engine provides/replaces Automatic Vehicle Location (AVL) functionality in a Bus Transit System.  Complex statistical algorthms combine a minimal set real-time data off the bus with static schedule data and match a given bus to a run, trip, and block. This provides not only route information, but operational analytics like schedule deviation. 
 
 # Design
 The inference engine is comprised of several modules:
