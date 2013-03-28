@@ -30,7 +30,7 @@ One or more arguments may be passed in the URL to filter which buses are returne
 |records || 100 || max number of records to return. || N/A 
 |}
 
-===Response
+===Response===
 The API defaults to returning a JSON response of the data:
 
   {  "records": [    {
