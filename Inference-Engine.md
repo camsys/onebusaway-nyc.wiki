@@ -3,60 +3,64 @@ The inference engine provides functionality equivalent to a Automatic Vehicle Lo
 # Design
 The inference engine (IE) is comprised of several modules:
 
-* onebusaway-nyc-vehicle-tracking-webapp - provides the Spring configuration, controllers, and views to deploy the IE to a JEE web container as a Web Archive File (WAR). The webapp listens to the input queue which contains raw messages from buses, processes them in an individual thread run per vehicle, and puts the inference output result on the output queue. The data structures involved are covered in [Inferred-Bus-Data](https://github.com/camsys/onebusaway-nyc/wiki/Inferred-Bus-Data) (for processed output data) and [Real-time-bus-data](https://github.com/camsys/onebusaway-nyc/wiki/Real-time-bus-data) (for raw input data). 
+*onebusaway-nyc-vehicle-tracking-webapp* - provides the Spring configuration, controllers, and views to deploy the IE to a JEE web container as a Web Archive File (WAR). The webapp listens to the input queue which contains raw messages from buses, processes them in an individual thread run per vehicle, and puts the inference output result on the output queue. The data structures involved are covered in [Inferred-Bus-Data](https://github.com/camsys/onebusaway-nyc/wiki/Inferred-Bus-Data) (for processed output data) and [Real-time-bus-data](https://github.com/camsys/onebusaway-nyc/wiki/Real-time-bus-data) (for raw input data). 
 
 The Vehicle Tracking Webapp (VTW) also contains a simulator to simulate vehicles given the loaded static schedule data (aka "bundle"), a status screen to indicate the status of which buses the VTW is tracking (in real time or via the simulator), a page to manually change bundles upon request, and a "data debug" screen that lists likely problems with the loaded bundle (deprecated). This is available by navigating to the root page of the VTW (e.g. http://localhost:8080/onebusaway-nyc-vehicle-tracking-webapp/)
 
-* onebusaway-nyc-vehicle-tracking - the core inference engine module, containing queue listening logic, inference record model classes, inference logic and services, simulation services for playback, and queue output logic.
+*onebusaway-nyc-vehicle-tracking* - the core inference engine module, containing queue listening logic, inference record model classes, inference logic and services, simulation services for playback, and queue output logic.
 
 Package layout overview:
-** org.onebusaway.nyc.vehicle_tracking.impl.inference.likelihood: modules that are used to weight particles. Each has a likelihood() method that returns a conditional probability that is used to generate a final weight for the entire particle. Each weights a certain characteristic of the particle--e.g. DSC, whether the vehicle has moved or not, scheduled position vs. actual position along route, etc.
+org.onebusaway.nyc.vehicle_tracking.impl.inference.likelihood: modules that are used to weight particles. Each has a likelihood() method that returns a conditional probability that is used to generate a final weight for the entire particle. Each weights a certain characteristic of the particle--e.g. DSC, whether the vehicle has moved or not, scheduled position vs. actual position along route, etc.
 
 Some key services/implementations:
-*** EdgeLikelihood: Pertains to free movement and movement along edges (i.e. segments of the geometry of a trip).  Computations are based on estimated velocities; free movement assumes that the current average velocity is distributed normally around the previous observed average velocity, edge movement assumes that the average velocity along the edge is distributed normally around the average velocity per the surrounding stops and distance.  The variance is proportional to an acceleration error of 1 m/s.
+* EdgeLikelihood: Pertains to free movement and movement along edges (i.e. segments of the geometry of a trip).  Computations are based on estimated velocities; free movement assumes that the current average velocity is distributed normally around the previous observed average velocity, edge movement assumes that the average velocity along the edge is distributed normally around the average velocity per the surrounding stops and distance.  The variance is proportional to an acceleration error of 1 m/s.
 
-*** ScheduleLikelihood:  Schedule deviation is measured in minutes and modeled by a mixture of two [Student-T distributions](http://en.wikipedia.org/wiki/Student%27s_t-distribution): one for when run information does not match, another for when it does. Those distributions have parameters in [ScheduleLikelihood.java](https://github.com/camsys/onebusaway-nyc/blob/master/onebusaway-nyc-vehicle-tracking/src/main/java/org/onebusaway/nyc/vehicle_tracking/impl/inference/likelihood/ScheduleLikelihood.java#L39). 
+* ScheduleLikelihood:  Schedule deviation is measured in minutes and modeled by a mixture of two [Student-T distributions](http://en.wikipedia.org/wiki/Student%27s_t-distribution): one for when run information does not match, another for when it does. Those distributions have parameters in [ScheduleLikelihood.java](https://github.com/camsys/onebusaway-nyc/blob/master/onebusaway-nyc-vehicle-tracking/src/main/java/org/onebusaway/nyc/vehicle_tracking/impl/inference/likelihood/ScheduleLikelihood.java#L39). 
 
-** org.onebusaway.nyc.vehicle_tracking.impl.inference.state: states that are used as part of the particles generated by the system. States include block (assignment to a block, with trip implied), journey phase (operational phase: deadhead, in progress, etc.), motion (recent movement, time stationary, etc. used for layover detection) and vehicle (a collection of the previous states).
+org.onebusaway.nyc.vehicle_tracking.impl.inference.state: states that are used as part of the particles generated by the system. States include block (assignment to a block, with trip implied), journey phase (operational phase: deadhead, in progress, etc.), motion (recent movement, time stationary, etc. used for layover detection) and vehicle (a collection of the previous states).
 
-** org.onebusaway.nyc.vehicle_tracking.impl.inference: supporting services that make up the particle filter and models. 
+org.onebusaway.nyc.vehicle_tracking.impl.inference: supporting services that make up the particle filter and models. 
 
 Some key services/implementations:
-*** BlocksFromObservationService: generates a distribution of BlockStates given an observation input, based on proximity to routes, scheduled location vs. actual location and run information. These are not filtered or weighted--this method is deliberately exhaustive in its proposals, sampling is done by the class below.
+* BlocksFromObservationService: generates a distribution of BlockStates given an observation input, based on proximity to routes, scheduled location vs. actual location and run information. These are not filtered or weighted--this method is deliberately exhaustive in its proposals, sampling is done by the class below.
 
-*** BlockStateSamplingStrategy: a service to sample/weight BlockStates given observational inputs (e.g. DSC, location, movement compared to the last observation, scheduled position, etc.)
+* BlockStateSamplingStrategy: a service to sample/weight BlockStates given observational inputs (e.g. DSC, location, movement compared to the last observation, scheduled position, etc.)
 
-*** JourneyStateTransitionModel: based on likelihoods, assigns detour and stalled statuses:
+* JourneyStateTransitionModel: based on likelihoods, assigns detour and stalled statuses:
 
-**** Detour status is given when a vehicle previously in-progress, or already with a detour status, maintains movement in the general direction of a run and is not snapped to its trip's geometry.  A bus with observed GPS coordinates that is within (as of the date of this revision of the document) 60 meters of its route geometry will not be considered detoured, but rather IN_PROGRESS on that route.  The parameter determining the distance in which observations are snapped to a geometry is tripSearchRadius, defined in BlockStateService. These parameters are fully outlined at [here](https://github.com/camsys/onebusaway-nyc/wiki/Configurable-Values)
+** Detour status is given when a vehicle previously in-progress, or already with a detour status, maintains movement in the general direction of a run and is not snapped to its trip's geometry.  A bus with observed GPS coordinates that is within (as of the date of this revision of the document) 60 meters of its route geometry will not be considered detoured, but rather IN_PROGRESS on that route.  The parameter determining the distance in which observations are snapped to a geometry is tripSearchRadius, defined in BlockStateService. These parameters are fully outlined at [here](https://github.com/camsys/onebusaway-nyc/wiki/Configurable-Values)
 
-**** Stalled status is given when a vehicle is in-progress has not moved for more than a certain amount of time. The amount of time is defined by a parameter from the TDM's configuration API. These parameters are fully outlined at [here](https://github.com/camsys/onebusaway-nyc/wiki/Configurable-Values)  
+** Stalled status is given when a vehicle is in-progress has not moved for more than a certain amount of time. The amount of time is defined by a parameter from the TDM's configuration API. These parameters are fully outlined at [here](https://github.com/camsys/onebusaway-nyc/wiki/Configurable-Values)  
 
-*** VehicleInferenceInstance: an instance of a vehicle being tracked by the system. One of these is instantiated for each vehicle being tracked by the filter. This is also the module that translates internal data structures (e.g. BlockState) into the queued output that is exposed to the rest of the system. This is colloquially known as the "wrapper" for the inference engine. 
+* VehicleInferenceInstance: an instance of a vehicle being tracked by the system. One of these is instantiated for each vehicle being tracked by the filter. This is also the module that translates internal data structures (e.g. BlockState) into the queued output that is exposed to the rest of the system. This is colloquially known as the "wrapper" for the inference engine. 
 
 Key Methods:
-**** handleUpdate(): accepts a raw bus message and passes it through the inference engine, along with production-logic to match observations to crew dispatch records and other internal data references. This module also has methods to massage data in response to bus hardware anomalies, such as missing timestamps and timestamps with improbable dates due to misset clocks. This method is run within a new thread that is forked off from the message reception thread that is part of the InputQueueListener.
-**** handleBypassUpdate(): used by the simulator only, used to pass a previously generated inference output result through the inference engine straight into the TDS for simulating data on the front-ends.
-**** getCurrentStateAsNycQueuedInferredLocationBean(): fetches the current particle filter's state (i.e. the most likely/result of the process) as a model class suitable for queueing onto the inference output queue. 
-**** getCurrentManagementState(): called as part of getCurrentStateAsNycQueuedInferredLocationBean(), fetches current IE telemetry. 
-**** getMostRecentParticleAsNycTestInferredLocationRecord(): used by both the simulator to generate output, and getCurrentStateAsNycQueuedInferredLocationBean() as the basis of the latter's output to the inference queue. This method is the core of the inference engine wrapper, and the place where most of the translation between internal IE states and output classes takes place. 
+handleUpdate(): accepts a raw bus message and passes it through the inference engine, along with production-logic to match observations to crew dispatch records and other internal data references. This module also has methods to massage data in response to bus hardware anomalies, such as missing timestamps and timestamps with improbable dates due to misset clocks. This method is run within a new thread that is forked off from the message reception thread that is part of the InputQueueListener.
 
-*** VehicleLocationInferenceServiceImpl: the manager of VehicleInferenceInstances, forks off a new thread for each received message and passes it off to the VehicleInferenceInstance for that vehicle. Also maps data in the raw queue format to the proper input model classes, and manages message processing relative to bundle readiness and error logging. 
+handleBypassUpdate(): used by the simulator only, used to pass a previously generated inference output result through the inference engine straight into the TDS for simulating data on the front-ends.
 
-** org.onebusaway.nyc.vehicle_tracking.impl.particlefilter: supporting classes for a particle filter in Java. No system-specific logic is contained in this package.
+getCurrentStateAsNycQueuedInferredLocationBean(): fetches the current particle filter's state (i.e. the most likely/result of the process) as a model class suitable for queueing onto the inference output queue. 
 
-** org.onebusaway.nyc.vehicle_tracking.impl.queue: classes to read and write to the raw message input and output message queues. 
+getCurrentManagementState(): called as part of getCurrentStateAsNycQueuedInferredLocationBean(), fetches current IE telemetry. 
+
+getMostRecentParticleAsNycTestInferredLocationRecord(): used by both the simulator to generate output, and getCurrentStateAsNycQueuedInferredLocationBean() as the basis of the latter's output to the inference queue. This method is the core of the inference engine wrapper, and the place where most of the translation between internal IE states and output classes takes place. 
+
+* VehicleLocationInferenceServiceImpl: the manager of VehicleInferenceInstances, forks off a new thread for each received message and passes it off to the VehicleInferenceInstance for that vehicle. Also maps data in the raw queue format to the proper input model classes, and manages message processing relative to bundle readiness and error logging. 
+
+org.onebusaway.nyc.vehicle_tracking.impl.particlefilter: supporting classes for a particle filter in Java. No system-specific logic is contained in this package.
+
+org.onebusaway.nyc.vehicle_tracking.impl.queue: classes to read and write to the raw message input and output message queues. 
 
 Some key services/implementations:
-*** DummyOutputQueueSenderServiceImpl: a dummy output queue implementation that sends the output to the TDS embedded within the IE. Useful for running the entire system on one local machine.
-*** DummyPartitionedInputQueueListenerTask: a dummy input queue task. Generates no input. Useful for running the system with the simulator only, but not required to run the simulator.
-*** OutputQueueSenderServiceImpl: the output implementation used to send inference output to the message queue, where a remote TDS might pickup and ingest the input. (used as part of NYC project in production)
-*** PartitionedInputQueueListenerTask: the input implementation used to pull raw bus messages from the queue and process them. This listener uses a partitioned strategy where only vehicles assigned to the depot that the IE is configured to process messages for are processed; the rest are simply ignored. (used as part of NYC project in production)
-*** SingleVehicleInputQueueListenerTask: an input implementation used to pull the messages for a single bus only; the rest are ignored. Useful for debugging only.
+* DummyOutputQueueSenderServiceImpl: a dummy output queue implementation that sends the output to the TDS embedded within the IE. Useful for running the entire system on one local machine.
+* DummyPartitionedInputQueueListenerTask: a dummy input queue task. Generates no input. Useful for running the system with the simulator only, but not required to run the simulator.
+* OutputQueueSenderServiceImpl: the output implementation used to send inference output to the message queue, where a remote TDS might pickup and ingest the input. (used as part of NYC project in production)
+* PartitionedInputQueueListenerTask: the input implementation used to pull raw bus messages from the queue and process them. This listener uses a partitioned strategy where only vehicles assigned to the depot that the IE is configured to process messages for are processed; the rest are simply ignored. (used as part of NYC project in production)
+* SingleVehicleInputQueueListenerTask: an input implementation used to pull the messages for a single bus only; the rest are ignored. Useful for debugging only.
 
-** org.onebusaway.nyc.vehicle_tracking.impl.simulator: classes that make up the vehicle simulator, which can run logged raw input through the system, or generate simulated vehicles based on the static schedule only. 
+org.onebusaway.nyc.vehicle_tracking.impl.simulator: classes that make up the vehicle simulator, which can run logged raw input through the system, or generate simulated vehicles based on the static schedule only. 
 
-* onebusaway-nyc-transit-data-federation - aka the Transit Data Service (TDS) is embedded in the inference engine for querying of results by a local user interface. The IE's local TDS is not used as part of the production setup of an IE. 
+*onebusaway-nyc-transit-data-federation* - aka the Transit Data Service (TDS) is embedded in the inference engine for querying of results by a local user interface. The IE's local TDS is not used as part of the production setup of an IE. 
 
 
 # Bundles
