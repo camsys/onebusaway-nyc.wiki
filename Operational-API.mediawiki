@@ -1,6 +1,6 @@
 This API returns the last known information of a bus, including the TCIP-JSON [[real-time data|https://github.com/camsys/onebusaway-nyc/wiki/Real-time-bus-data]] directly from buses and corresponding [[inferred data|https://github.com/camsys/onebusaway-nyc/wiki/inference-data]] when it is available. Certain arguments to this API depend on post-inference values, as described below. If any of those arguments are used, only data that has both raw/real-time and corresponding inferred records will be returned. 
 
-===Call===
+===Call (multiple vehicles)===
 <code>(archive component URL)/api/record/last-known/list</code>
 
 ===Options===
@@ -25,6 +25,10 @@ This API returns the last known information of a bus, including the TCIP-JSON [[
 |74.16376,-74.16585,40.57280,40.574445
 |bounding box in lat/lon (min_lon, min_lat, max_lon, max_lat).  any bus whose lat/lon *or* inferred_lat_lon fall w/in that bbox should be returned.
 |}
+
+===Call (single vehicles)===
+<code>(archive component URL)/api/record/last-known/vehicle/<vehicle_id></code>
+
 
 ===Response===
 Returns JSON data similar to:
