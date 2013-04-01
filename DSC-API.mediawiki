@@ -69,7 +69,7 @@ For all DSCs, the response will approximate:
       "agency-id": "MTABC",
       "message-text": "NOT IN SERVICE"
     },	
-	{
+    {
       "message-id": 5010,
       "agency-id-tcip": "2118",
       "agency-id": "MTABC",
