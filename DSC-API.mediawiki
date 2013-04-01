@@ -17,7 +17,7 @@ For all DSCs, the response will approximate:
   "signs": [
     {
       "message-id": 6,
-	  "agency-id-tcip": "2008",
+      "agency-id-tcip": "2008",
       "agency-id": "MTA NYCT",
       "message-text": "NOT IN SERVICE"
     },
