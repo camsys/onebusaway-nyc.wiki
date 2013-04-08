@@ -78,13 +78,20 @@ When a bus message has been matched to a run and block, it is considered a [form
 
 There are multiple inference engines in the OBANYC infrastructure; currently two partitioned by depot map.  That is, instead of having a single instance try to serve all bus data, the data is sub-divided by buses belonging to ceratin depots.  They all consume messages from a single bhs_queue and write to a single output queue.
 
-TODOSAB primary vs secondary failover
+For each actively transmitting inference engine -- a primary, there is also a backup secondary for failover purposes.  The distinction is this:
+
+*Primary*: actively listening for realtime records, processing inference, output results onto queue
+*Seconday*: actively listening for realtime records, processing inference, not outputing results
+
+Primary vs Secondary is dynamically determined every 10 seconds based on a DNS convention.  If the IP of the configured primary DNS pointer resolvs to an IP present on the local interface, the machine is primary.  If no primary DNS pointer is configured, the machine is assumed to be primary.  Otherwise the machine is considered a secondary instance.  The status API at _/onebusaway-nyc-vehicle-tracing-webapp/status.do_ details the primary vs secondary status.
+
 
 ### [Front-end CIS](https://github.com/camsys/onebusaway-nyc/wiki/Front-end)
 
 The Front-end CIS component consumes inferred messages from the queue, maintains current information on all known buses, and uses that information to answer queries from end users and render results, through various presentations.  There are multiple instances of front-end CIS servers in the OBANYC infrastructure, but they have identical responsibilities (with a minor caveat noted below).  The front-end CIS consists of several sub-components:
 
-TODOSAB load-balance design for horizontal scaling and failover
+The front-end is designed to scale linearly by adding instances as user demand increases.  As such, it works nicely behind a load balancer, especially in auto-scaling situations.  The SMS session state provides a slight hiccup, being the exception to the otherwise stateless APIs that make up the front-end.  For this exception alone, [memcahced](http://memcached.rog/) is required to share session state across instances.  Sticky-session load-balancers can reduce the need for memcached
+
 
 #### Transit data service
 
