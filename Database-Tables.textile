@@ -2,6 +2,9 @@ h2. Overview
 
 This page describes "app" and "reporting" database tables. It also lists all the columns and explains the data in each table and column.
 
+h3. Timezones
+The app database dates are stored with respect to the local timezone.  All reporting database dates are stored in the UTC timezone.
+
 h2. App Database Tables
 
 This database consists of tables that store user information, API keys and service alerts. All the tables in this database are described below.
@@ -130,17 +133,17 @@ A brief description of the columns is as given below.
 | active_windows_json  |  |
 | all_affects_json | JSON of all the routes that are affected by this service alert  |
 | consequences_json | JSON indicating consequences due to this service alert such as Delayed service |
-| created_at |  |
+| created_at | db record creation date |
 | creation_time | Creation time of this service alert |
-| deleted | |
+| deleted | soft delete flag |
 | descriptions_json | JSON with service alert description |
 | publication_windows_json | JSON with time window in which this service alert should be effective |
-| reason |  |
+| reason | (not used) |
 | service_alert_id | Unique service alert id |
 | severity | Severity of the service alert |
 | summaries_json | JSON with service alert summary |
-| updated_at |  |
-| urls_json |  |
+| updated_at | db record update date |
+| urls_json | (not used) link to further information (_json implies multi-language support) |
 
 h4. obanyc_servicealert_subscription 
 
@@ -164,14 +167,14 @@ A brief description of the columns is as given below.
 
 {background:#ddd}. |_. Column |_. Description |
 | id | Unique row id |
-| address  |  |
-| consecutive_failures |  |
-| created_at |  |
-| identifier |  |
-| ref |  |
+| address  | subscribed host |
+| consecutive_failures | count of consecutive failure attempts to send updates to subscriber  |
+| created_at | record creation date  |
+| identifier | SIRI subscription disambiguator  |
+| ref | SIRI subscription disambiguator |
 
 
-h2. Reporting Database
+h2. Real-time Database
 
 This database consists of tables that store vehicle real time and inference data. It also persists UTS and SPEAR data uploaded by Transit Agency daily.
 
@@ -220,29 +223,29 @@ A brief description of the columns is as given below.
 
 {background:#ddd}. |_. Column |_. Description |
 | id | Unique row id |
-| archive_time_received | |
-| data_quality_qualitative_indicator |  |
+| archive_time_received | date when message was received by archive process |
+| data_quality_qualitative_indicator | An optional indicator for the "quality" of the location/speed data. 4 signifies data not available |
 | dest_sign_code | DSC entered on bus  |
 | direction_deg  | Direction, in compass degrees |
 | emergency_code | System has detected presence of emergency message from ODK on bus. Only present when “1” (activated). |
 | latitude | Latitude in decimal degrees  |
 | longitude | Longitude in decimal degrees  |
-| manufacturer_data | |
-| nmea_sentence_gpgga  | |
-| nmea_sentence_gprmc  | |
+| manufacturer_data | The "Terminal ID" with and assigned prefix |
+| nmea_sentence_gpgga  | NMEA GGA sentence |
+| nmea_sentence_gprmc  | NMEA RMC sentence |
 | operator_id_designator | Pass number entered on bus. Numeric due to constraints imposed by farebox.  |
 | raw_message | JSON of message as it is picked up from the real time queue |
-| request_id  | |
+| request_id  | an incremental counter starting at 1 when the terminal powers up |
 | route_id_designator | Route number entered on bus. Numeric due to constraints imposed by farebox.  |
 | run_id_designator | Run number entered on bus. Numeric due to constraints imposed by farebox. |
 | speed | Speed in MPH. Received instantaneously from GPS unit. |
 | time_received | Timestamp from report packet |
 | time_reported | Timestamp when packet received by server |
-| UUID | Generated hash to make this record unique |
+| UUID | Generated hash to make this record unique and to join against inferred data |
 | vehicle_agency_designator | Vehicle's agency id |
 | vehicle_agency_id | Agency ID per APTA TCIP |
 | vehicle_id | Unique id assigned to the vehicle |
-| time_received_index | |
+| time_received_index | index allowing efficient joins against inference data |
 
 h4. obanyc_inferredlocation
 
@@ -296,18 +299,18 @@ A brief description of the columns is as given below.
 {background:#ddd}. |_. Column |_. Description |
 | id | Unique row id |
 | agency_id | Vehicle's agency id |
-| archive_time_received | |
-| assigned_run_number | |
-| assigned_run_route | |
+| archive_time_received | date message received by archive process |
+| assigned_run_number | run number provided by the operator assignment service (first part of run ID) |
+| assigned_run_route | run route provided by the operator assignment service (last part of run ID)  |
 | depot_id | Depot to which this vehicle is assigned |
-| distance_along_block | |
-| distance_along_trip | |
+| distance_along_block | distance along block in meters |
+| distance_along_trip | distance along trip in meters |
 | emergency_flag | System has detected presence of emergency message from ODK on bus. Only present when “1” (activated). |
-| inference_is_formal | Boolean indicating confidence with vehicle inference. True signifies that there is a link between the run in UTS, to the pass number entered by the operator, and the behavior of the vehicle. If true, the returned record may include additional inferred trip and route information even if the vehicle is not in revenue service. |
+| inference_is_formal | Boolean indicating confidence with vehicle inference |
 | inferred_block_id | Block ID is created by CIS during post-processing GTFS and STIF schedule data. |
 | inferred_dest_sign_code | DSC inferred by CIS.  |
 | inferred_direction_id | Matches to GTFS. Boolean 0/1 representing two directions of route. |
-| inferred_latitude | Latitude in decimal degrees. Inferred coordinates are generated to match the vehicle’s last position to a position directly on the geometry of the trip (from HASTUS) that it is assumed to be servicing. It is originally intended for the UI, but can be used when post-processing data to smooth out the error involved in GPS positioning. |
+| inferred_latitude | Latitude in decimal degrees.  |
 | inferred_longitude | Inferred longitude in decimal degrees. |
 | inferred_operator_id | Operator Id inferred by CIS |
 | inferred_phase | Phase inferred by CIS such as IN_PROGRESS, DEADHEAD etc |
@@ -317,17 +320,17 @@ A brief description of the columns is as given below.
 DEVIATED: The vehicle has deviated significantly from its normal route.
 STALLED: The vehicle has not made any forward progress in a particular amount of time. |
 | inferred_trip_id | Trip ID, as presented in GTFS. For non-revenue trips or layovers, this may be the revenue following trip. |
-| last_location_update_time | |
-| last_update_time | |
+| last_location_update_time | last time valid co-ordinates were provided|
+| last_update_time | last update |
 | next_scheduled_stop_distance | Distance to the next scheduled stop in meters |
 | next_scheduled_stop_id | Stop ID (DOT provided Box ID) of next stop according to GTFS. |
 | schedule_deviation | Deviation from schedule, in seconds. Only present if inference is “formal.” Negative values indicate early, while positive values indicate delays. When Phase indicates a non-revenue move (e.g. “LAYOVER” or “DEADHEAD”) schedule deviation is the time until scheduled departure of the next revenue trip. |
 | service_date | Date which driver's run is assigned to. Only valid when inference-is-formal is set to FALSE and when bus is in revenue service. This field is formatted as a date and does not permit NULL or N/A values---1/1/1970 should be interpreted as NULL. |
 | time_reported | Timestamp from report packet |
-| UUID | Generated hash to make this record unique |
+| UUID | Generated hash to make this record unique and indexable against realtime records |
 | vehicle_id | Unique id assigned to the vehicle |
-| time_reported_index | |
-| assigned_run_id | |
+| time_reported_index | for effecient querying  |
+| assigned_run_id | (not used) the run route + run number |
 
 h4. obanyc_last_known_vehicle
 
@@ -516,3 +519,117 @@ A brief description of the columns is as given below.
 | message | The message that needs to be logged  |
 | message_date | Date at which the message is logged |
 | priority | Message priority such as ROUTINE, SEVERE etc |
+
+h2. Reporting Database
+
+The reporting database goes contains data from yesterday through two years back.
+
+h4. Reorting Schema
+
+Create Table: CREATE TABLE `obanyc_reporting` (
+  `data_quality_qualitative_indicator` tinyint(4) DEFAULT NULL,
+  `dest_sign_code` int(11) NOT NULL,
+  `direction_deg` decimal(5,2) NOT NULL,
+  `emergency_code` varchar(1) DEFAULT NULL,
+  `latitude` decimal(9,6) NOT NULL,
+  `longitude` decimal(9,6) NOT NULL,
+  `manufacturer_data` varchar(64) NOT NULL,
+  `operator_id_designator` varchar(16) NOT NULL,
+  `request_id` int(11) NOT NULL,
+  `route_id_designator` varchar(16) NOT NULL,
+  `run_id_designator` varchar(32) NOT NULL,
+  `speed` decimal(4,1) NOT NULL,
+  `time_received` datetime NOT NULL,
+  `time_reported` datetime NOT NULL,
+  `vehicle_agency_designator` varchar(64) NOT NULL,
+  `vehicle_agency_id` int(11) NOT NULL,
+  `vehicle_id` int(11) NOT NULL,
+  `time_received_index` datetime DEFAULT NULL,
+  `has_inference` tinyint(1) NOT NULL,
+  `agency_id` varchar(64) DEFAULT NULL,
+  `archive_time_received` datetime DEFAULT NULL,
+  `depot_id` varchar(16) DEFAULT NULL,
+  `distance_along_block` double DEFAULT NULL,
+  `distance_along_trip` double DEFAULT NULL,
+  `inference_is_formal` tinyint(1) DEFAULT NULL,
+  `inferred_block_id` varchar(64) DEFAULT NULL,
+  `inferred_dest_sign_code` int(11) DEFAULT NULL,
+  `inferred_direction_id` varchar(1) DEFAULT NULL,
+  `inferred_latitude` decimal(9,6) DEFAULT NULL,
+  `inferred_longitude` decimal(9,6) DEFAULT NULL,
+  `inferred_operator_id` varchar(16) DEFAULT NULL,
+  `inferred_phase` varchar(32) DEFAULT NULL,
+  `inferred_route_id` varchar(32) DEFAULT NULL,
+  `inferred_run_id` varchar(16) DEFAULT NULL,
+  `inferred_status` varchar(32) DEFAULT NULL,
+  `inferred_trip_id` varchar(64) DEFAULT NULL,
+  `next_scheduled_stop_distance` double DEFAULT NULL,
+  `next_scheduled_stop_id` varchar(32) DEFAULT NULL,
+  `schedule_deviation` int(11) DEFAULT NULL,
+  `service_date` datetime DEFAULT NULL,
+  `assigned_run_id` varchar(16) DEFAULT NULL,
+  PRIMARY KEY (`time_received`,`vehicle_id`),
+  KEY `inferred_route_id` (`inferred_route_id`,`time_reported`),
+  KEY `vehicle_id` (`vehicle_id`,`time_reported`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 ROW_FORMAT=COMPRESSED
+/*!50100 PARTITION BY RANGE (
+        TO_DAYS(time_received))
+(PARTITION P201201 VALUES LESS THAN (734899) ENGINE = InnoDB,
+...
+ PARTITION P201307 VALUES LESS THAN (735446) ENGINE = InnoDB,
+ PARTITION PMAX VALUES LESS THAN MAXVALUE ENGINE = InnoDB) */
+
+A brief description of the columns is as given below.
+
+{background:#ddd}. |_. Column |_. Description |
+| data_quality_qualitative_indicator | An optional indicator for the "quality" of the location/speed data. 4 signifies data not available |
+| dest_sign_code | DSC entered on bus |
+| direction_deg | Direction, in compass degrees |
+| emergency_code | System has detected presence of emergency message from ODK on bus. Only present when “1” (activated). |
+| latitude | Latitude in decimal degrees |
+| longitude | Longitude in decimal degrees |
+| manufacturer_data | The "Terminal ID" with and assigned prefix |
+| operator_id_designator | Pass number entered on bus. Numeric due to constraints imposed by farebox. |
+| request_id | an incremental counter starting at 1 when the terminal powers up |
+| route_id_designator | Route number entered on bus. Numeric due to constraints imposed by farebox. |
+| run_id_designator | Run number entered on bus. Numeric due to constraints imposed by farebox.  |
+| speed | Speed in MPH. Received instantaneously from GPS unit. |
+| time_received | Timestamp from report packet |
+| time_reported | Timestamp when packet received by server |
+| vehicle_agency_designator | Vehicle's agency id |
+| vehicle_agency_id | Agency ID per APTA TCIP |
+| vehicle_id | Unique id assigned to the vehicle |
+| time_received_index | index for efficient querying |
+| has_inference | TODO |
+| agency_id | Agency ID per APTA TCIP |
+| archive_time_received | date when message was received by archive process |
+| depot_id | Depot to which this vehicle is assigned |
+| distance_along_block | distance along block in meters |
+| distance_along_trip | distance along trip in meters |
+| inference_is_formal | Boolean indicating confidence with vehicle inference |
+| inferred_block_id | Block ID is created by CIS during post-processing GTFS and STIF schedule data. |
+| inferred_dest_sign_code | DSC inferred by CIS. |
+| inferred_direction_id | Matches to GTFS. Boolean 0/1 representing two directions of route. |
+| inferred_latitude | Latitude in decimal degrees. |
+| inferred_longitude | Inferred longitude in decimal degrees. |
+| inferred_operator_id | Operator Id inferred by CIS |
+| inferred_phase | Phase inferred by CIS such as IN_PROGRESS, DEADHEAD etc |
+| inferred_route_id | Concatenated GTFS Agency ID and Route ID |
+| inferred_run_id | Run ID (Run Route + Run Number) |
+| inferred_status | Statuses are: DEFAULT: The default, normal status.
+DEVIATED: The vehicle has deviated significantly from its normal route.
+STALLED: The vehicle has not made any forward progress in a particular amount of time. |
+| inferred_trip_id | Trip ID, as presented in GTFS. For non-revenue trips or layovers, this may be the revenue following trip. |
+| next_scheduled_stop_distance | Distance to the next scheduled stop in meters |
+| next_scheduled_stop_id | Stop ID (DOT provided Box ID) of next stop according to GTFS. |
+| schedule_deviation | Deviation from schedule, in seconds. Only present if inference is “formal.” Negative values indicate early, while positive values indicate delays. When Phase indicates a non-revenue move (e.g. “LAYOVER” or “DEADHEAD”) schedule deviation is the time until scheduled departure of the next revenue trip. |
+| service_date | Date which driver's run is assigned to. Only valid when inference-is-formal is set to FALSE and when bus is in revenue service. This field is formatted as a date and does not permit NULL or N/A values---1/1/1970 should be interpreted as NULL. |
+| assigned_run_id | (not used) the run route + run number |
+
+Colums truncated from source table tables:
+| nmea_sentence_gpgga  | NMEA GGA sentence |
+| nmea_sentence_gprmc  | NMEA RMC sentence |
+| raw_message | JSON of message as it is picked up from the real time queue |
+| UUID | Generated hash to make this record unique and to join against inferred data |
+| last_location_update_time | last time valid co-ordinates were provided |
+| last_update_time | last update |
