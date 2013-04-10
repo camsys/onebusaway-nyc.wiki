@@ -1,6 +1,17 @@
 h2. Overview
 
-This page outlines various configuration points, their location and a brief description of their usage in the system. All configuration points are listed by modules.
+{background:#ddd}. |_. Location Key |_. Meanding |_. To Change |
+| config service | Configurable Value in TDM configuration service _/api/config/list_ | Webservice call or via Admin UI |
+| application context | XML configured of Spring framework which manages dependencies | Edit file and start web container (i.e., Tomcat) |
+| code | A constant embedded in a Java file, often at the top of the file | Code change, rebuild deployment, release |
+
+*Key* denotes the constant name or configuration value reference.
+
+*Default Value* is the value as it exists if not changed or overridden.
+
+*Description* hints at the purpose of the configuration.
+
+All configuration points are listed by the modules they belong to.
 
 h2. Admin
 
@@ -146,7 +157,7 @@ h2. SMS
 | code | SESSION_RESET_WINDOW_IN_SECONDS | Time in seconds after which session is reset |
 
 
-h2. API
+h2. OneBusAway NYC API
 
 {background:#ddd}. |_. Location |_. Key |_. Description |
 | code | V1 | Version no. 1 of NYC API |
