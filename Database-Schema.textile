@@ -37,6 +37,9 @@ This database is called 'onebusaway_nyc' and stores real time as well as inferre
 The following diagram shows 'real-time' database design
 [[images/ReportingDB.png | alt=Reporting Database Design]]
 
+This diagram distinguishes the time frames of the various archival databases:
+[[images/archiving_timeframe.png | alt=Archiving Time Frames]]
+
 h2. Tables
 
 All the tables and their columns are described in detail in "Database Tables":https://github.com/camsys/onebusaway-nyc/wiki/Database-Tables page.
