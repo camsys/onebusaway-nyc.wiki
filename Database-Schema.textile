@@ -3,6 +3,7 @@ h2. Overview
 This page describes the database schema and all of the tables used by the system to persist Onebusaway-NYC data. The data is stored in two databases given below. This page briefly describes the purpose of each database and its tables. There is one master database for each environment. There is also a read only database which replicates the data in the master database.
 
 h3. Timezones
+
 Real-time, Inference, and archived data, data that is produced by the archiver, is stored in the UTC time zone.  All other data is stored in the locally configured time zone.
 
 h2. Archival Databases

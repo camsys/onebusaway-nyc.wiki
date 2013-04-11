@@ -3,6 +3,7 @@ h2. Overview
 This page describes "app" and "reporting" database tables. It also lists all the columns and explains the data in each table and column.
 
 h3. Timezones
+
 The app database dates are stored with respect to the local timezone.  All reporting database dates are stored in the UTC timezone.
 
 h2. App Database Tables
@@ -125,6 +126,7 @@ CREATE TABLE `obanyc_servicealerts` (
 ) ENGINE=InnoDB AUTO_INCREMENT=7563 DEFAULT CHARSET=latin1
   </code>
 </pre> 
+
 
 A brief description of the columns is as given below.
 
@@ -294,6 +296,7 @@ CREATE TABLE `obanyc_inferredlocation` (
   </code>
 </pre> 
 
+
 A brief description of the columns is as given below.
 
 {background:#ddd}. |_. Column |_. Description |
@@ -423,6 +426,7 @@ CREATE TABLE `obanyc_crewassignment` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1
   </code>
 </pre> 
+
 
 A brief description of the columns is as given below.
 
@@ -600,7 +604,7 @@ A brief description of the columns is as given below.
 | vehicle_agency_id | Agency ID per APTA TCIP |
 | vehicle_id | Unique id assigned to the vehicle |
 | time_received_index | index for efficient querying |
-| has_inference | TODO |
+| has_inference | true if an inference record was matched to the realtime record |
 | agency_id | Agency ID per APTA TCIP |
 | archive_time_received | date when message was received by archive process |
 | depot_id | Depot to which this vehicle is assigned |
