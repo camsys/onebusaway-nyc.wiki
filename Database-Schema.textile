@@ -47,12 +47,16 @@ This database is called 'onebusaway_nyc' and stores real time as well as inferre
 | obanyc_systemlog | Stores messages logged while performing actions such as user login by the system |
 
 The following diagram shows 'real-time' database design
-[[images/ReportingDB.png | alt=Reporting Database Design]]
+[[images/ReportingDB.png | alt=Real Time]]
 
 
 h2. Reporting Database
 
 The reporting database, onebusaway_nyc_reporting, consists of a single table, obanyc_reporting, that is updated daily via a dump of the last day of real-time database.  As part of the dump and load process, the real-time and inference tables are combined into a single table, and some unnecessary columns are dropped.  The reporting database contains data from yesterday through to two years back.
+
+
+The following diagram shows the 'reporting' database design
+[[images/reporting.png | alt=Reporting Database Design]]
 
 
 h2. Archive Database (off-line)
