@@ -1,10 +1,12 @@
 h2. Overview
 
-This page describes the database schema and all of the tables used by the system to persist Onebusaway-NYC data. The data is stored in three databases given below, and also offline on a file server. This page briefly describes the purpose of each database and its tables. There is one master database for each environment. There is also a read only database which replicates the data in the master database.
+This page describes the database schema and all of the tables used by the system to persist Onebusaway-NYC data. The data is stored in three databases given below, and also offline on a file server. This page briefly describes the purpose of each database and its tables. Typically there is one master database for each environment (production, staging, developement). There is optionally a read only database in each environment which replicates in real-time the data in the master database, provided for querying purposes without affecting write performance of the master.
+
+Also note that queue messaging is used to exchange real-time data for this application; the tables below represent ancillary purposes such as authentication, service alerts, and data archiving.
 
 h3. Timezones
 
-Real-time, Inference, and archived data, data that is produced by the archiver, is stored in the UTC time zone.  All other data is stored in the locally configured time zone.
+Real-time, Inference, and archived data (data that is produced by the archiver) is stored in the UTC time zone.  All other data is stored in the locally configured time zone.
 
 h2. Archival Databases
 
@@ -12,8 +14,8 @@ Three distinct reporting periods exist in OneBusAway as represented in the diagr
 This diagram distinguishes the time frames of the various archival databases:
 [[images/archiving_timeframe.png | alt=Archiving Time Frames]]
 
-*Real-Time* database stores from now to 30 days.  It does so by rolling partitions; adding a new partition for each day, and dropping partitions that are more than 30 days old.  The partition rolling is accomplished by a cron job that does not require the database to be taken off-line.
-*Reporting* database stores yesterday's data through two years back, dropping a few unnecessary fields along the way.  It is updated daily via  cron job.
+*Real-Time* database stores from now to 30 days. 
+*Reporting* database stores yesterday's data through two years back, dropping a few unnecessary fields along the way.  It is updated daily via cron job.
 *Archive* is permanent off-line storage of database dumps on a file server.
 
 
@@ -39,7 +41,11 @@ The following diagram shows 'App' database design
 
 h2. Real-time Database
 
-This database is called 'onebusaway_nyc' and stores real time as well as inferred vehicle data. It also stores depot, vehicle and crew assignment data that is uploaded by the transit agency daily. This database is used by archiver webapp to persist vehicle data and its APIs to retrieve it. It has following tables
+This database is called 'onebusaway_nyc' and stores real time as well as inferred vehicle data. It also stores depot, vehicle and crew assignment data that is uploaded by the transit agency daily. This database is used by archiver webapp to persist vehicle data and its APIs to retrieve it. 
+
+The obanyc_cclocationreport and obanyc_inferredlocation_record tables partition by day on the time_received and time_reported columns respectively.  In this manner, partitions older than 30 days can be dropped by an external cron job without taking the database off-line.
+
+The real-time database has following tables
 
 {background:#ddd}. |_.Table |_. Description |
 | obanyc_cclocationreport | Stores real time vehicle data |
@@ -57,7 +63,7 @@ The following diagram shows 'real-time' database design
 
 h2. Reporting Database
 
-The reporting database, onebusaway_nyc_reporting, consists of a single table, obanyc_reporting, that is updated daily via a dump of the last day of the real-time database.  As part of the dump and load process, the real-time and inference tables are combined into a single table, and some unnecessary columns are dropped.  The reporting database contains data from yesterday through to two years back.  Like the real-time database, each day is a partition; the partitions of data older than 2 years are simply dropped.
+The reporting database, onebusaway_nyc_reporting, consists of a single table, obanyc_reporting, that is updated daily via a dump of the last day of the real-time database.  As part of the dump and load process, the real-time and inference tables are combined into a single table, and some unnecessary columns are dropped.  The reporting database contains data from yesterday through to two years back.  Like the real-time database, each day is a partition use the time_received column; the partitions of data older than 2 years are simply dropped by an external cron job called daily.
 
 The following diagram shows the 'reporting' database design
 [[images/reporting.png | alt=Reporting Database Design]]
@@ -67,7 +73,13 @@ h2. Archive Database (off-line)
 
 The archive database consists of MySQL dumps of the real-time database used to copy data from the real-time to the reporting database.  These dump files are copied to a file server for permanent archival.
 
-The format of the dump is that of the real-time database.  The archive database contains data from yesterday through the beginning of the project.
+The format of the dump is that of the real-time database.  The archive database contains data from yesterday through the beginning of the project with the following filename convention:
+
+<pre>
+  <code>
+obanyc_reporting.YYYY-MM-DD.sql.gz
+  </code>
+</pre> 
 
 
 h2. Tables

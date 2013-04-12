@@ -217,7 +217,12 @@ This table stores the real time vehicle data received from the queue. The MySQL 
   KEY `vehicle_id_2` (`vehicle_id`,`time_received`),
   KEY `manufacturer_data` (`manufacturer_data`),
   KEY `UUID` (`UUID`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1<code>
+) ENGINE=InnoDB DEFAULT CHARSET=latin1
+/*!50100 PARTITION BY RANGE (
+        TO_DAYS(time_received))
+(PARTITION P20130313 VALUES LESS THAN (735306) ENGINE = InnoDB,
+...
+ PARTITION PMAX VALUES LESS THAN MAXVALUE ENGINE = InnoDB) */ |
   </code>
 </pre> 
 
@@ -293,6 +298,11 @@ CREATE TABLE `obanyc_inferredlocation` (
   KEY `vehicle_id` (`vehicle_id`,`time_reported`),
   KEY `UUID` (`UUID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1
+/*!50100 PARTITION BY RANGE (
+        TO_DAYS(time_reported))
+(PARTITION P20130313 VALUES LESS THAN (735306) ENGINE = InnoDB,
+...
+ PARTITION PMAX VALUES LESS THAN MAXVALUE ENGINE = InnoDB) */ |
   </code>
 </pre> 
 
