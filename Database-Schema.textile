@@ -1,6 +1,6 @@
 h2. Overview
 
-This page describes the database schema and all of the tables used by the system to persist Onebusaway-NYC data. The data is stored in two databases given below. This page briefly describes the purpose of each database and its tables. There is one master database for each environment. There is also a read only database which replicates the data in the master database.
+This page describes the database schema and all of the tables used by the system to persist Onebusaway-NYC data. The data is stored in three databases given below, and also offline on a file server. This page briefly describes the purpose of each database and its tables. There is one master database for each environment. There is also a read only database which replicates the data in the master database.
 
 h3. Timezones
 
@@ -12,14 +12,19 @@ Three distinct reporting periods exist in OneBusAway as represented in the diagr
 This diagram distinguishes the time frames of the various archival databases:
 [[images/archiving_timeframe.png | alt=Archiving Time Frames]]
 
-*Real-Time* database stores from now to 30 days.  It does so by rolling partitions; adding a new partition for each day, and dropping partitions that are more than 30 days old
-*Reporting* database stores yesterday's data through two years back, dropping a few unnecessary fields along the way.  It is updated daily.
+*Real-Time* database stores from now to 30 days.  It does so by rolling partitions; adding a new partition for each day, and dropping partitions that are more than 30 days old.  The partition rolling is accomplished by a cron job that does not require the database to be taken off-line.
+*Reporting* database stores yesterday's data through two years back, dropping a few unnecessary fields along the way.  It is updated daily via  cron job.
 *Archive* is permanent off-line storage of database dumps on a file server.
 
 
 h2. App Database
 
-This database is called 'onebusaway_nyc_app' and stores data about users, their roles and service alerts in the system. This database is used by admin web application to authenticate users in the system. It has following tables
+This database is called 'onebusaway_nyc_app' and stores data about users, their roles and service alerts in the system. This database is used for:
+* authenticating user to the admin web application;
+* authenticate API key requests to the front-end;
+* store active service alerts and service alerts subscriptions managed by the TDM;
+
+It has following tables:
 
 {background:#ddd}. |_. Table |_. Description |
 | oba_users | Stores users of the system |
@@ -52,8 +57,7 @@ The following diagram shows 'real-time' database design
 
 h2. Reporting Database
 
-The reporting database, onebusaway_nyc_reporting, consists of a single table, obanyc_reporting, that is updated daily via a dump of the last day of real-time database.  As part of the dump and load process, the real-time and inference tables are combined into a single table, and some unnecessary columns are dropped.  The reporting database contains data from yesterday through to two years back.
-
+The reporting database, onebusaway_nyc_reporting, consists of a single table, obanyc_reporting, that is updated daily via a dump of the last day of the real-time database.  As part of the dump and load process, the real-time and inference tables are combined into a single table, and some unnecessary columns are dropped.  The reporting database contains data from yesterday through to two years back.  Like the real-time database, each day is a partition; the partitions of data older than 2 years are simply dropped.
 
 The following diagram shows the 'reporting' database design
 [[images/reporting.png | alt=Reporting Database Design]]

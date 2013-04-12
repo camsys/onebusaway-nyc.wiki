@@ -337,7 +337,7 @@ STALLED: The vehicle has not made any forward progress in a particular amount of
 
 h4. obanyc_last_known_vehicle
 
-This table stores vehicle's last known location. Data persisted is a combination of real time and inference data to indicate vehicle's latest location. The MySQL DDL is as shown below
+This table stores vehicle's last known location supporting the "operation API":https://github.com/camsys/onebusaway-ny/cwiki/Operational-API. Data persisted is a combination of real time and inference data to indicate vehicle's latest location. The MySQL DDL is as shown below
 <pre>
   <code>
 CREATE TABLE `obanyc_last_known_vehicle` (
@@ -382,7 +382,7 @@ CREATE TABLE `obanyc_last_known_vehicle` (
   </code>
 </pre> 
 
-The columns are combination of real time and inferred table columns with their data and purpose is same as respective columns in other two tables. The column descriptions are intentionally omitted here.
+The columns are combination of real time and inferred table columns with their data and purpose the same as respective columns in source tables. The column descriptions are intentionally omitted here.
 
 h4. obanyc_invalidlocationreport
 
@@ -526,7 +526,7 @@ A brief description of the columns is as given below.
 
 h2. Reporting Database
 
-The reporting database goes contains data from yesterday through two years back.
+The reporting database goes contains data from yesterday through two years back.  It partitions data daily based on the time_received column.  For this reason, queries against the reporting database should include time_received in the where clause if at all possible.
 
 h4. Reorting Schema
 
@@ -630,7 +630,7 @@ STALLED: The vehicle has not made any forward progress in a particular amount of
 | service_date | Date which driver's run is assigned to. Only valid when inference-is-formal is set to FALSE and when bus is in revenue service. This field is formatted as a date and does not permit NULL or N/A values---1/1/1970 should be interpreted as NULL. |
 | assigned_run_id | (not used) the run route + run number |
 
-Colums truncated from source table tables:
+Colums truncated from source table table during the copy:
 | nmea_sentence_gpgga  | NMEA GGA sentence |
 | nmea_sentence_gprmc  | NMEA RMC sentence |
 | raw_message | JSON of message as it is picked up from the real time queue |
