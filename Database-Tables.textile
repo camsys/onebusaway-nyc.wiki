@@ -26,7 +26,7 @@ CREATE TABLE `oba_users` (
  </code>
 </pre> 
 
-A brief description of the columns is as given below.
+A brief description of the columns for _oba_users_ is as given below.
 
 {background:#ddd}. |_. Column |_. Description |
 | id | Unique row id |
@@ -53,7 +53,7 @@ CREATE TABLE `oba_user_indices` (
   </code>
 </pre> 
 
-A brief description of the columns is as given below.
+A brief description of the columns for _oba_user_indices_ is as given below.
 
 {background:#ddd}. |_. Column |_. Description |
 | type | Type of user record. Can be a user name or API key |
@@ -94,7 +94,7 @@ CREATE TABLE `oba_user_roles_mapping` (
   </code>
 </pre> 
 
-A brief description of the columns is as given below.
+A brief description of the columns for _oba_user_roles_mapping_ is as given below.
 
 {background:#ddd}. |_. Column |_. Description |
 | user_id | User record's unique id. Foreign key to oba_users id column |
@@ -128,7 +128,7 @@ CREATE TABLE `obanyc_servicealerts` (
 </pre> 
 
 
-A brief description of the columns is as given below.
+A brief description of the columns for _obanyc_servicealerts_ is as given below.
 
 {background:#ddd}. |_. Column |_. Description |
 | id | Unique row id |
@@ -165,7 +165,7 @@ CREATE TABLE `obanyc_servicealert_subscription` (
   </code>
 </pre> 
 
-A brief description of the columns is as given below.
+A brief description of the columns for _obanyc_servicealert_subscription_ is as given below.
 
 {background:#ddd}. |_. Column |_. Description |
 | id | Unique row id |
@@ -226,14 +226,14 @@ This table stores the real time vehicle data received from the queue. The MySQL 
   </code>
 </pre> 
 
-A brief description of the columns is as given below.
+A brief description of the columns for _obanyc_cclocationreport_ is as given below.
 
 {background:#ddd}. |_. Column |_. Description |
 | id | Unique row id |
 | archive_time_received | date when message was received by archive process |
 | data_quality_qualitative_indicator | An optional indicator for the "quality" of the location/speed data. 4 signifies data not available |
 | dest_sign_code | DSC entered on bus  |
-| direction_deg  | Direction, in compass degrees |
+| direction_deg  | Direction, in compass degrees (0 is north) |
 | emergency_code | System has detected presence of emergency message from ODK on bus. Only present when “1” (activated). |
 | latitude | Latitude in decimal degrees  |
 | longitude | Longitude in decimal degrees  |
@@ -307,29 +307,31 @@ CREATE TABLE `obanyc_inferredlocation` (
 </pre> 
 
 
-A brief description of the columns is as given below.
+A brief description of the columns for _obanyc_inferredlocation_ is as given below.  
+
+TODO Columns denoted with (agency_id_) are prefixed with the agency id of the source data. 
 
 {background:#ddd}. |_. Column |_. Description |
 | id | Unique row id |
 | agency_id | Vehicle's agency id |
 | archive_time_received | date message received by archive process |
-| assigned_run_number | run number provided by the operator assignment service (first part of run ID) |
-| assigned_run_route | run route provided by the operator assignment service (last part of run ID)  |
+| assigned_run_number | (deprecated) run number provided by the operator assignment service (first part of run ID) |
+| assigned_run_route | (deprecated) run route provided by the operator assignment service (last part of run ID)  |
 | depot_id | Depot to which this vehicle is assigned |
 | distance_along_block | distance along block in meters |
 | distance_along_trip | distance along trip in meters |
 | emergency_flag | System has detected presence of emergency message from ODK on bus. Only present when “1” (activated). |
-| inference_is_formal | Boolean indicating confidence with vehicle inference |
-| inferred_block_id | Block ID is created by CIS during post-processing GTFS and STIF schedule data. |
-| inferred_dest_sign_code | DSC inferred by CIS.  |
+| inference_is_formal | Boolean indicating confidence with vehicle inference (TODO link) |
+| inferred_block_id | Block ID |
+| inferred_dest_sign_code | DSC |
 | inferred_direction_id | Matches to GTFS. Boolean 0/1 representing two directions of route. |
 | inferred_latitude | Latitude in decimal degrees.  |
 | inferred_longitude | Inferred longitude in decimal degrees. |
 | inferred_operator_id | Operator Id inferred by CIS |
 | inferred_phase | Phase inferred by CIS such as IN_PROGRESS, DEADHEAD etc |
-| inferred_route_id | Concatenated GTFS Agency ID and Route ID |
+| inferred_route_id | Route ID |
 | inferred_run_id | Run ID (Run Route + Run Number) |
-| inferred_status | Statuses are: DEFAULT: The default, normal status.
+| inferred_status | (TODO link) Statuses are: DEFAULT: The default, normal status.
 DEVIATED: The vehicle has deviated significantly from its normal route.
 STALLED: The vehicle has not made any forward progress in a particular amount of time. |
 | inferred_trip_id | Trip ID, as presented in GTFS. For non-revenue trips or layovers, this may be the revenue following trip. |
@@ -339,11 +341,11 @@ STALLED: The vehicle has not made any forward progress in a particular amount of
 | next_scheduled_stop_id | Stop ID (DOT provided Box ID) of next stop according to GTFS. |
 | schedule_deviation | Deviation from schedule, in seconds. Only present if inference is “formal.” Negative values indicate early, while positive values indicate delays. When Phase indicates a non-revenue move (e.g. “LAYOVER” or “DEADHEAD”) schedule deviation is the time until scheduled departure of the next revenue trip. |
 | service_date | Date which driver's run is assigned to. Only valid when inference-is-formal is set to FALSE and when bus is in revenue service. This field is formatted as a date and does not permit NULL or N/A values---1/1/1970 should be interpreted as NULL. |
-| time_reported | Timestamp from report packet |
+| time_reported | Timestamp from the original real-time packet |
 | UUID | Generated hash to make this record unique and indexable against realtime records |
 | vehicle_id | Unique id assigned to the vehicle |
 | time_reported_index | for effecient querying  |
-| assigned_run_id | (not used) the run route + run number |
+| assigned_run_id | the run route + run number |
 
 h4. obanyc_last_known_vehicle
 
@@ -410,14 +412,14 @@ CREATE TABLE `obanyc_invalidlocationreport` (
   </code>
 </pre> 
 
-A brief description of the columns is as given below.
+A brief description of the columns for _obanyc_invalidlocationreport_ is as given below.
 
 {background:#ddd}. |_. Column |_. Description |
 | id | Unique row id |
 | archive_time_received | Time at which error message is logged |
 | exception_message | The error message logged explaining why exception occurred |
 | raw_message | JSON containing real time/inference data that failed to persist |
-| time_received | Time at which error message is logged |
+| time_received | Time at which error message is received at queue proxy |
 
 h4. obanyc_crewassignment
 
@@ -438,7 +440,7 @@ CREATE TABLE `obanyc_crewassignment` (
 </pre> 
 
 
-A brief description of the columns is as given below.
+A brief description of the columns for _obanyc_crewassignment_ is as given below.
 
 {background:#ddd}. |_. Column |_. Description |
 | id | Unique row id |
@@ -470,7 +472,7 @@ CREATE TABLE `obanyc_vehiclepullout` (
   </code>
 </pre> 
 
-A brief description of the columns is as given below.
+A brief description of the columns for _obanyc_vehiclepullout_ is as given below.
 
 {background:#ddd}. |_. Column |_. Description |
 | id | Unique row id |
@@ -500,7 +502,7 @@ CREATE TABLE `obanyc_depot` (
   </code>
 </pre> 
 
-A brief description of the columns is as given below.
+A brief description of the columns for _obanyc_depot_ is as given below.
 
 {background:#ddd}. |_. Column |_. Description |
 | id | Unique row id |
@@ -525,7 +527,7 @@ CREATE TABLE `obanyc_systemlog` (
   </code>
 </pre> 
 
-A brief description of the columns is as given below.
+A brief description of the columns for _obanyc_systemlog_ is as given below.
 
 {background:#ddd}. |_. Column |_. Description |
 | id | Unique row id |
@@ -593,20 +595,20 @@ Create Table: CREATE TABLE `obanyc_reporting` (
  PARTITION P201307 VALUES LESS THAN (735446) ENGINE = InnoDB,
  PARTITION PMAX VALUES LESS THAN MAXVALUE ENGINE = InnoDB) */
 
-A brief description of the columns is as given below.
+A brief description of the columns for _obanyc_reporting_ is as given below.
 
 {background:#ddd}. |_. Column |_. Description |
 | data_quality_qualitative_indicator | An optional indicator for the "quality" of the location/speed data. 4 signifies data not available |
 | dest_sign_code | DSC entered on bus |
-| direction_deg | Direction, in compass degrees |
+| direction_deg | Direction, in compass degrees (0 is north) TODO |
 | emergency_code | System has detected presence of emergency message from ODK on bus. Only present when “1” (activated). |
 | latitude | Latitude in decimal degrees |
 | longitude | Longitude in decimal degrees |
 | manufacturer_data | The "Terminal ID" with and assigned prefix |
 | operator_id_designator | Pass number entered on bus. Numeric due to constraints imposed by farebox. |
 | request_id | an incremental counter starting at 1 when the terminal powers up |
-| route_id_designator | Route number entered on bus. Numeric due to constraints imposed by farebox. |
-| run_id_designator | Run number entered on bus. Numeric due to constraints imposed by farebox.  |
+| route_id_designator | (deprecated) Route number entered on bus. Numeric due to constraints imposed by farebox. |
+| run_id_designator | (deprecated) Run number entered on bus. Numeric due to constraints imposed by farebox.  |
 | speed | Speed in MPH. Received instantaneously from GPS unit. |
 | time_received | Timestamp from report packet |
 | time_reported | Timestamp when packet received by server |
@@ -638,7 +640,7 @@ STALLED: The vehicle has not made any forward progress in a particular amount of
 | next_scheduled_stop_id | Stop ID (DOT provided Box ID) of next stop according to GTFS. |
 | schedule_deviation | Deviation from schedule, in seconds. Only present if inference is “formal.” Negative values indicate early, while positive values indicate delays. When Phase indicates a non-revenue move (e.g. “LAYOVER” or “DEADHEAD”) schedule deviation is the time until scheduled departure of the next revenue trip. |
 | service_date | Date which driver's run is assigned to. Only valid when inference-is-formal is set to FALSE and when bus is in revenue service. This field is formatted as a date and does not permit NULL or N/A values---1/1/1970 should be interpreted as NULL. |
-| assigned_run_id | (not used) the run route + run number |
+| assigned_run_id | the run route + run number |
 
 Colums truncated from source table table during the copy:
 | nmea_sentence_gpgga  | NMEA GGA sentence |
