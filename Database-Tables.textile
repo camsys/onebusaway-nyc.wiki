@@ -309,8 +309,6 @@ CREATE TABLE `obanyc_inferredlocation` (
 
 A brief description of the columns for _obanyc_inferredlocation_ is as given below.  
 
-TODO Columns denoted with (agency_id_) are prefixed with the agency id of the source data. 
-
 {background:#ddd}. |_. Column |_. Description |
 | id | Unique row id |
 | agency_id | Vehicle's agency id |
@@ -321,24 +319,22 @@ TODO Columns denoted with (agency_id_) are prefixed with the agency id of the so
 | distance_along_block | distance along block in meters |
 | distance_along_trip | distance along trip in meters |
 | emergency_flag | System has detected presence of emergency message from ODK on bus. Only present when “1” (activated). |
-| inference_is_formal | Boolean indicating confidence with vehicle inference (TODO link) |
-| inferred_block_id | Block ID |
+| inference_is_formal | Boolean indicating confidence with vehicle inference (see "formal vs informal":https://github.com/camsys/onebusaway-nyc/wiki/Inference-Engine#formal-vs-informal-inference) |
+| inferred_block_id | Block ID (agency_id_) |
 | inferred_dest_sign_code | DSC |
 | inferred_direction_id | Matches to GTFS. Boolean 0/1 representing two directions of route. |
 | inferred_latitude | Latitude in decimal degrees.  |
 | inferred_longitude | Inferred longitude in decimal degrees. |
-| inferred_operator_id | Operator Id inferred by CIS |
+| inferred_operator_id | (deprecated) Operator Id inferred by CIS (agency_id_) |
 | inferred_phase | Phase inferred by CIS such as IN_PROGRESS, DEADHEAD etc |
-| inferred_route_id | Route ID |
+| inferred_route_id | Route ID (agency_id_) |
 | inferred_run_id | Run ID (Run Route + Run Number) |
-| inferred_status | (TODO link) Statuses are: DEFAULT: The default, normal status.
-DEVIATED: The vehicle has deviated significantly from its normal route.
-STALLED: The vehicle has not made any forward progress in a particular amount of time. |
-| inferred_trip_id | Trip ID, as presented in GTFS. For non-revenue trips or layovers, this may be the revenue following trip. |
+| inferred_status | "Operational Statuses":https://github.com/camsys/onebusaway-nyc/wiki/Inference-Engine#operational-statuses |
+| inferred_trip_id | Trip ID, as presented in GTFS. For non-revenue trips or layovers, this may be the revenue following trip. (agency_id_) |
 | last_location_update_time | last time valid co-ordinates were provided|
 | last_update_time | last update |
 | next_scheduled_stop_distance | Distance to the next scheduled stop in meters |
-| next_scheduled_stop_id | Stop ID (DOT provided Box ID) of next stop according to GTFS. |
+| next_scheduled_stop_id | Stop ID (DOT provided Box ID) of next stop according to GTFS. (agency_id_) |
 | schedule_deviation | Deviation from schedule, in seconds. Only present if inference is “formal.” Negative values indicate early, while positive values indicate delays. When Phase indicates a non-revenue move (e.g. “LAYOVER” or “DEADHEAD”) schedule deviation is the time until scheduled departure of the next revenue trip. |
 | service_date | Date which driver's run is assigned to. Only valid when inference-is-formal is set to FALSE and when bus is in revenue service. This field is formatted as a date and does not permit NULL or N/A values---1/1/1970 should be interpreted as NULL. |
 | time_reported | Timestamp from the original real-time packet |
@@ -600,7 +596,7 @@ A brief description of the columns for _obanyc_reporting_ is as given below.
 {background:#ddd}. |_. Column |_. Description |
 | data_quality_qualitative_indicator | An optional indicator for the "quality" of the location/speed data. 4 signifies data not available |
 | dest_sign_code | DSC entered on bus |
-| direction_deg | Direction, in compass degrees (0 is north) TODO |
+| direction_deg | Direction, in compass degrees (0 is north) |
 | emergency_code | System has detected presence of emergency message from ODK on bus. Only present when “1” (activated). |
 | latitude | Latitude in decimal degrees |
 | longitude | Longitude in decimal degrees |
@@ -637,7 +633,7 @@ DEVIATED: The vehicle has deviated significantly from its normal route.
 STALLED: The vehicle has not made any forward progress in a particular amount of time. |
 | inferred_trip_id | Trip ID, as presented in GTFS. For non-revenue trips or layovers, this may be the revenue following trip. |
 | next_scheduled_stop_distance | Distance to the next scheduled stop in meters |
-| next_scheduled_stop_id | Stop ID (DOT provided Box ID) of next stop according to GTFS. |
+| next_scheduled_stop_id | Stop ID of next stop according to GTFS. |
 | schedule_deviation | Deviation from schedule, in seconds. Only present if inference is “formal.” Negative values indicate early, while positive values indicate delays. When Phase indicates a non-revenue move (e.g. “LAYOVER” or “DEADHEAD”) schedule deviation is the time until scheduled departure of the next revenue trip. |
 | service_date | Date which driver's run is assigned to. Only valid when inference-is-formal is set to FALSE and when bus is in revenue service. This field is formatted as a date and does not permit NULL or N/A values---1/1/1970 should be interpreted as NULL. |
 | assigned_run_id | the run route + run number |
