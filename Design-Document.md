@@ -88,10 +88,13 @@ Primary vs Secondary is dynamically determined every 10 seconds based on a DNS c
 
 ### [Front-end CIS](https://github.com/camsys/onebusaway-nyc/wiki/Front-end)
 
-The Front-end CIS component consumes inferred messages from the queue, maintains current information on all known buses, and uses that information to answer queries from end users and render results, through various presentations.  There are multiple instances of front-end CIS servers in the OBANYC infrastructure, but they have identical responsibilities (with a minor caveat noted below).  The front-end CIS consists of several sub-components:
+The Front-end CIS component consumes inferred messages from the queue, maintains current information on all known buses, and uses that information to answer queries from end users and render results, through various presentations.  The Front-end is a convenient operational term for the component that is responsible for answering:
 
-The front-end is designed to scale linearly by adding instances as user demand increases.  As such, it works nicely behind a load balancer, especially in auto-scaling situations.  The SMS session state provides a slight hiccup, being the exception to the otherwise stateless APIs that make up the front-end.  For this exception alone, [memcahced](http://memcached.rog/) is required to share session state across instances.  Sticky-session load-balancers can reduce the need for memcached
-
+1. Desktop UI requests
+1. Mobile UI requests
+1. SMS requests
+1. Developer API requests
+1. OBA API requests
 
 #### Transit data service
 
