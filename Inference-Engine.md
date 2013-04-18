@@ -234,3 +234,14 @@ High-Level Exception Condition Descriptions
  2. Vehicles can end service at any point in their operational cycle: while in layover, or even during service. When vehicles go out of service unexpectedly, DSC switches will almost always occur. A replacement vehicle may or may not be dispatched to finish the first vehicle's run.
  3. Extra service ("wildcat") runs are never present in the schedule. These trips can only be matched to an itinerary via the DSC, and are not entered in the crew assignment service at all. Extra trips may be part of an existing run, or a completely new "run". 
  4. Input data will be of varying quality, all with noise. Data, in order from most likely accurate to least likely accurate, might be: vehicle location, DSC, operator ID, operator run ID, with  DSC and operator ID being equally important.
+
+# High Availability
+
+For each actively transmitting inference engine -- a primary, there is also a backup secondary for failover purposes.  The distinction is this:
+
+*Primary*: actively listening for realtime records, processing inference, output results onto queue
+*Seconday*: actively listening for realtime records, processing inference, not outputing results
+
+Primary vs Secondary is dynamically determined every 10 seconds based on a DNS convention.  If the IP of the configured primary DNS pointer resolvs to an IP present on the local interface, the machine is primary.  If no primary DNS pointer is configured, the machine is assumed to be primary.  Otherwise the machine is considered a secondary instance.  The status API at _/onebusaway-nyc-vehicle-tracing-webapp/status.do_ details the primary vs secondary status.
+
+Monitoring code actively counts heartbeat messages, messages sent on the inference queue but on a separate topic, to determine if a primary is up and transmitting.  Should a failure be detected, the DNS pointer is changed to failover to the secondary in an automated fashion.  To keep things simple, this transition only happens once, from primary to secondary.  Resetting the primary is a manual procedure.  The monitoring code referenced here is currently held in a private repository due to security credentials embedded in the code.
