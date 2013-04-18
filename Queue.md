@@ -59,8 +59,4 @@ This module provides a proxy that takes the body of an HTTP POST and converts it
 
 # High Availability
 
-Having a single broker at the center of the queue infrastructure provides a single point of failure.  This is alleviated by providing primary and secondary queue servers.  Both primary and secondary servers are up and read to transmit, the only distinction is that the primary is actively handling queue messages as it is the endpoint of the queue server DNS specified by the configuration service.  
-
-To failover from primary to secondary the DNS changes to from the primary to the secondary, or in a cloud environment, the DNS stays consistent but an Elastic IP changes between primary and secondary.  Once detected, the failover can occur in less than a minute.
-
-Currently the failover process is manual, relying on monitoring to discover the queue infrastructure has failed.  This can be automated in a fashion similar to the [Inference Engine](https://github.com/camsys/onebusaway-nyc/wiki/Inference-Engine#high-availability).  In this case however, monitoring pings can provide the heartbeat to ensure queue transmission.
+Having a single broker at the center of the queue infrastructure provides a single point of failure.  This is alleviated by providing primary and secondary queue servers.  Both primary and secondary servers are up and read to transmit, the only distinction is that the primary is actively handling queue messages as it is the endpoint of the queue server DNS specified by the configuration service.  The secondary server is a hot spare available for immediate failover.
