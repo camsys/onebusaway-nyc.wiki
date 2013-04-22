@@ -5,9 +5,9 @@ SIRI is a large and complex standard described [[here|http://www.kizoom.com/stan
 == Example ==
 
 Service Alert Data is queried for on a scheduled interval via a webservice call.  The results of the call are expected to resemble the example below.
-
-    <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-    <Siri xmlns:ns2="http://www.ifopt.org.uk/acsb" xmlns="http://www.siri.org.uk/siri" xmlns:ns4="http://datex2.eu/schema/1_0/1_0" xmlns:ns3="http://www.ifopt.org.uk/ifopt">
+     
+     <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+     <Siri xmlns:ns2="http://www.ifopt.org.uk/acsb" xmlns="http://www.siri.org.uk/siri" xmlns:ns4="http://datex2.eu/schema/1_0/1_0" xmlns:ns3="http://www.ifopt.org.uk/ifopt">
         <ServiceDelivery>
             <ResponseTimestamp>2011-11-18T09:36:47.160-05:00</ResponseTimestamp>
             <SituationExchangeDelivery>
@@ -115,7 +115,7 @@ Service Alert Data is queried for on a scheduled interval via a webservice call.
                 </Situations>
             </SituationExchangeDelivery>
         </ServiceDelivery>
-    </Siri>
+     </Siri>
 
 == Explanation of Fields ==
 
