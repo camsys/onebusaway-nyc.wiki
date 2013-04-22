@@ -6,9 +6,9 @@ Start with a fresh Ubuntu 12.04 LTS instance, such as an Amazon EC2 instance.  O
 * install maven3 from source (ubuntu still favours maven2)
 
     $ cd ~/src
-    $ wget http://apache.cs.utah.edu/maven/maven-3/3.0.4/binaries/apache-maven-3.0.4-bin.tar.gz
-    $ cd /usr/share && sudo tar zxvf ~/src/apache-maven-3.0.4-bin.tar.gz
-    $ sudo mv apache-maven-3.0.4/ maven3
+    $ wget http://apache.cs.utah.edu/maven/maven-3/3.0.5/binaries/apache-maven-3.0.5-bin.tar.gz
+    $ cd /usr/share && sudo tar zxvf ~/src/apache-maven-3.0.5-bin.tar.gz
+    $ sudo mv apache-maven-3.0.5/ maven3
     $ sudo cp maven3/bin/mvn /usr/bin/mvn
     $ echo "M2_HOME=/usr/share/maven3" >/tmp/mavenrc && sudo cp /tmp/mavenrc /etc/mavenrc
 * install zeromq (queue-based messaging)
