@@ -11,3 +11,4 @@ Onebusaway-nyc is the implementation of [OneBusAway](https://github.com/OneBusAw
 * [Interface Design](https://github.com/camsys/onebusaway-nyc/wiki/Interface+Design/)
 * [Glossary of Terms](https://github.com/camsys/onebusaway-nyc/wiki/Glossary/)
 * [General User Interface](https://github.com/camsys/onebusaway-nyc/wiki/General+User+Interface/)
+* [Inference Engine Debugging](https://github.com/camsys/onebusaway-nyc/wiki/Inference Engine Debugging/)
