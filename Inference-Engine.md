@@ -240,6 +240,7 @@ High-Level Exception Condition Descriptions
 For each actively transmitting inference engine -- a primary, there is also a backup secondary for failover purposes.  The distinction is this:
 
 *Primary*: actively listening for realtime records, processing inference, output results onto queue
+
 *Seconday*: actively listening for realtime records, processing inference, not outputing results
 
 Primary vs Secondary is dynamically determined every 10 seconds based on a DNS convention.  If the IP of the configured primary DNS pointer resolves to an IP present on the local interface, the machine is primary.  If no primary DNS pointer is configured, the machine is assumed to be primary.  Otherwise the machine is considered a secondary instance.  The status API at _/onebusaway-nyc-vehicle-tracing-webapp/status.do_ details the primary vs secondary status.
