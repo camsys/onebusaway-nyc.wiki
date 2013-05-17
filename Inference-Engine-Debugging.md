@@ -10,7 +10,7 @@ The best examples of debugging exist in the integration tests, and the bundles a
 1. After the import and initial build complete, right-click on onebusaway-nyc-integration-tests, choose Run As, Run Configuration, double click Maven Build, set base directory to be ~/src/onebusaway-nyc/onebusaway-nyc-integration-tests, and Goals: "pre-integration-test", and select run
 1. The console should indicate bundles are building.  This will take some time
 1. Copy the built bundles to the location the vehicle-tracking-webapp expects them:
-    <pre>sudo mkdir -r /var/lib/obanyc/oba-bundle && sudo chown dev:dev /var/lib/obanyc/oba-bundle && cp -r ~/src/onebusaway-nyc/onebusaway-nyc-integration-tests/target/bundles/* /var/lib/obanyc/oba-bundle/</pre>
+    <pre>sudo mkdir -r /var/lib/obanyc/oba-bundle && sudo chown dev:dev /var/lib/obanyc/oba-bundle && cp -r ~/src/onebusaway-nyc/onebusaway-nyc-integration-tests/target/transit-data-bundle/* /var/lib/obanyc/oba-bundle/</pre>
 1. Right-click on onebusaway-nyc-vehicle-tracking-webapp, select Maven, and add the profile "local-ie-testing", click apply
 1. Right-click on onebusaway-nyc-vehicle-tracking-webapp, select Run-as, Run On Server (assuming you have tomcat installed, and configured with the proper memory args)
 
