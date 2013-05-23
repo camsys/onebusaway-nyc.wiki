@@ -1,5 +1,7 @@
 The inference engine provides functionality equivalent to a Automatic Vehicle Location (AVL) system, matching a vehicle to a trip/block in the schedule for use in providing customer information or operational performance data. This process is done with minimal data from the vehicle--complex statistical algorithms combine static schedule data, vehicle position data, bus operator-entered data (which may contain errors) and other data collected from the bus (e.g. from the bus headsign) to make a best "guess" as to what stopping pattern (expressed as any trip) the vehicle is serving. When the system has enough confidence in its inputs, it also generates a block assignment, allowing the transit agency to understand how the bus is performing in comparison to its schedule (and implying one trip of many potential equals) and also predict what the bus will do at the completion of its current trip. 
 
+At the core of the inference engine is a [particle filter](http://en.wikipedia.org/wiki/Particle_filter) which uses a particle to represent the probability of a bus being in a certain location and serving a certain trip via likelihood calculations.  A configurable number of particles represent the set of likely states, of which the most likely is returned after sampling all particles.
+
 # Design
 The inference engine (IE) is comprised of several modules:
 
@@ -49,14 +51,18 @@ Generates a distribution of BlockStates given an observation input, based on pro
 A service to sample/weight BlockStates given observational inputs (e.g. DSC, location, movement compared to the last observation, scheduled position, etc.)
 
 ##### JourneyStateTransitionModel
-Based on likelihoods, assigns detour and stalled statuses:
+Based on likelihoods, assigns detour status:
 
 * Detour status is given when a vehicle previously in-progress, or already with a detour status, maintains movement in the general direction of a run and is not snapped to its trip's geometry.  A bus with observed GPS coordinates that is within (as of the date of this revision of the document) 60 meters of its route geometry will not be considered detoured, but rather IN_PROGRESS on that route.  The parameter determining the distance in which observations are snapped to a geometry is tripSearchRadius, defined in BlockStateService. These parameters are fully outlined at [here](https://github.com/camsys/onebusaway-nyc/wiki/Configurable-Values)
 
-* Stalled status is given when a vehicle is in-progress has not moved for more than a certain amount of time. The amount of time is defined by a parameter from the TDM's configuration API. These parameters are fully outlined at [here](https://github.com/camsys/onebusaway-nyc/wiki/Configurable-Values)  
 
 #### VehicleInferenceInstance
-An instance of a vehicle being tracked by the system. One of these is instantiated for each vehicle being tracked by the filter. This is also the module that translates internal data structures (e.g. BlockState) into the queued output that is exposed to the rest of the system. This is colloquially known as the "wrapper" for the inference engine. 
+An instance of a vehicle being tracked by the system. One of these is instantiated for each vehicle being tracked by the core particle filter. This is also the module that translates internal data structures (e.g. BlockState) into the queued output that is exposed to the rest of the system. This is colloquially known as the "wrapper" for the inference engine. 
+
+VehicleInferenceInstance also assigns stalled status:
+
+* Stalled status is given when a vehicle is in-progress has not moved for more than a certain amount of time. The amount of time is defined by a parameter from the TDM's configuration API. These parameters are fully outlined at [here](https://github.com/camsys/onebusaway-nyc/wiki/Configurable-Values)  
+
 
 Key Methods:
 * handleUpdate(): accepts a raw bus message and passes it through the inference engine, along with production-logic to match observations to crew dispatch records and other internal data references. This module also has methods to massage data in response to bus hardware anomalies, such as missing timestamps and timestamps with improbable dates due to misset clocks. This method is run within a new thread that is forked off from the message reception thread that is part of the InputQueueListener.
@@ -65,7 +71,7 @@ Key Methods:
 
 * getCurrentStateAsNycQueuedInferredLocationBean(): fetches the current particle filter's state (i.e. the most likely/result of the process) as a model class suitable for queueing onto the inference output queue. 
 
-* getCurrentManagementState(): called as part of getCurrentStateAsNycQueuedInferredLocationBean(), fetches current IE telemetry. 
+* getCurrentManagementState(): called as part of getCurrentStateAsNycQueuedInferredLocationBean(), fetches current IE telemetry as represented by the NycVehicleManagementStatusBean.  It includes the last location update time, the lat/lon for that update, and the DSC and assigned run id.
 
 * getMostRecentParticleAsNycTestInferredLocationRecord(): used by both the simulator to generate output, and getCurrentStateAsNycQueuedInferredLocationBean() as the basis of the latter's output to the inference queue. This method is the core of the inference engine wrapper, and the place where most of the translation between internal IE states and output classes takes place. 
 
@@ -99,7 +105,7 @@ An input implementation used to pull the messages for a single bus only; the res
 Classes that make up the vehicle simulator, which can run logged raw input through the system, or generate simulated vehicles based on the static schedule only. 
 
 ## onebusaway-nyc-transit-data-federation 
-Also known as the Transit Data Service (TDS) is embedded in the inference engine for querying of results by a local user interface. The IE's local TDS is not used as part of the production setup of an IE. 
+Also known as the Transit Data Service (TDS) is embedded in the inference engine for querying static and realtime data associated with the bundle.  The TDS is internal to the vehicle tracking component; it is not shared with the front-ends which also embedd a TDS.  The front-ends and the vehicle tracking component embedd the TDS for performance and latency reasons, preferring local java calls to the Hessian binary webservice alternative.
 
 
 # Bundles
