@@ -95,7 +95,7 @@ The Front-end CIS component consumes inferred messages from the queue, maintains
 1. Desktop UI requests
 1. Mobile UI requests
 1. SMS requests
-1. Developer API requests
+1. SIRI Developer API requests
 1. OBA API requests
 
 #### Transit data service
