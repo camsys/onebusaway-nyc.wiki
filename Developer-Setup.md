@@ -16,8 +16,8 @@ Here are some detailed instructions on [Installing Project Dependencies](https:/
 There are several different deployment styles, as represented in Maven profiles. What you choose is largely based on on the component you are working on. "local-multi-port" works for all components so is the default recommended.  If you only plan to work on the Front-end however, stick with the "local-front-end" profile.  These have been tested on Ubuntu, but work on OSX as well.
 
 * local-front-end: run the front-end locally off of the TDF in the dev environment. This profile isn't applicable to other modules. Use this when you are only concerned with the HTML front end. (Essentially you plug your local HTML front end into a live OBA in the development environment)
-* local-single-port: run either the front-end/API/TDF or the inference engine on 8080, and optionally hook up the archiver as well. In either case, the modules listen to the dev queue. Use this when you only want to run the Front-end or the Inference engine, but not both. (You run OBA yourself, and subscribe to data from the development environment)
-* local-ie: run the front-end off of a local VTW, all on port 8080.  (This is for IE development)
+* local-single-port: run the front-end/API/TDF on 8080, and optionally hook up the archiver as well. In either case, the modules listen to the dev queue. Use this when you only want to run the Front-end or the Inference engine, but not both. (You run OBA yourself, and subscribe to data from the development environment)
+* local-ie: run the front-end off of a local VTW, all on port 8080.  (This is for IE development, and can be used to test bundles locally)
 * local-multi-port: run each module on a separate port and hence separate process. (Preferred method cause it just works)
 
 You can run this directly on the command line using Maven, or use the Maven Build run configurations in Eclipse to run it there, for example if you need to debug.
@@ -45,6 +45,41 @@ Update your configuration via _Servers/Tomcat v6.0 Server at localhost-config/co
         url="jdbc:mysql://localhost:3306/onebusaway_nyc" />
 
 Next Right click on onebusaway-nyc-acta-webapp and go _Run As->Run on Server_
+
+Go <http://localhost:8080/onebusaway-nyc-acta-webapp>
+
+## Run the front-end and Transit Data Service (TDS)
+Update your configuration via _Servers/Tomcat v6.0 Server at localhost-config/context.xml_
+
+      <WatchedResource>WEB-INF/web.xml</WatchedResource>
+           <Resource name="jdbc/appDB"
+        auth="Container"
+        type="javax.sql.DataSource"
+        maxActive="100"
+        maxIdle="30"
+        maxWait="10000"
+        username="root"
+        password="changeme"
+        driverClassName="com.mysql.jdbc.Driver"
+        url="jdbc:mysql://localhost:3306/onebusaway_nyc" />
+
+Right-click on onebusaway-nyc-transit-data-federation-webapp, Go _Properties->Maven_ and specify "local-single-port" as the profile
+
+Right-click on onebusaway-nyc-transit-data-federation-webapp, and go _Run As->Run on Server_
+
+Ensure http://localhost:8080/onebusaway-nyc-transit-data-federation-webapp/  renders "onebusaway-nyc-transit-data-federation-webapp"  Don't continue until it does.
+
+Right-click on onebusaway-nyc-api-webapp, Go _Properties->Maven_ and specify "local-single-port" as the profile
+
+Right-click on onebusaway-nyc-api-webapp, and go _Run As->Run on Server_
+
+Ensure http://localhost:8080/onebusaway-nyc-api-webapp/  renders "onebusaway-nyc-api-webapp"  Don't continue until it does.
+
+Right-click on onebusaway-nyc-webapp, Go _Properties->Maven_ and specify "local-single-port" as the profile.  *Note, do not deploy this webapp, deploy the overlay below*
+
+Right-click on onebusaway-nyc-acta-webapp, Go _Properties->Maven_ and specify "local-single-port,eclipse-only" as the profile.
+
+Right-click on onebusaway-nyc-acta-webapp, and go _Run As->Run on Server_
 
 Go <http://localhost:8080/onebusaway-nyc-acta-webapp>
 
@@ -113,6 +148,33 @@ Deploy to Tomcat and start
 
 Point your browser to <http://localhost:8080/>
 
+## Run the Front-end, API webapp, and TDS
+Edit _/var/lib/tomcat6/conf/context.xml_ and add:
+
+	   <Resource name="jdbc/appDB"
+        auth="Container"
+        type="javax.sql.DataSource"
+        maxActive="100"
+        maxIdle="30"
+        maxWait="10000"
+        username="root"
+        password="changeme"
+        driverClassName="com.mysql.jdbc.Driver"
+        url="jdbc:mysql://localhost:3306/onebusaway_nyc" />
+
+Execute the following commands:
+
+    user@localhost:src/onebusaway-nyc$ mvn clean install -Plocal-single-port,skip-integration-tests
+    user@localhost:src/onebusaway-nyc$ mkdir /tmp/bundle /tmp/oba-bundle
+    user@localhost:src/onebusaway-nyc$ sudo chown -R tomcat6:tomcat6 /tmp/bundle
+    user@localhost:src/onebusaway-nyc$ sudo chown -R tomcat6:tomcat6 /tmp/oba-bundle
+    user@localhost:src/onebusaway-nyc$ sudo cp onebusaway-nyc-transit-data-federation-webapp/target/onebusaway-nyc-transit-data-federation-webapp.war /var/lib/tomcat6/webapps/
+    user@localhost:src/onebusaway-nyc$ sudo cp onebusaway-nyc-api-webapp/target/onebusaway-nyc-api-webapp.war /var/lib/tomcat6/webapps/
+    user@localhost:src/onebusaway-nyc$ sudo cp onebusaway-nyc-acta-webapp/target/onebusaway-nyc-acta-webapp.war /var/lib/tomcat6/webapps/
+    user@localhost:src/onebusaway-nyc$ sudo /etc/init.d/tomcat6 start
+
+Go to <http://localhost:8080/onebusaway-nyc-acta-webapp>
+
 ## Run the Front-end and IE
 Edit _/var/lib/tomcat6/conf/context.xml_ and add:
 
@@ -129,7 +191,7 @@ Edit _/var/lib/tomcat6/conf/context.xml_ and add:
 
 Execute the following commands:
 
-    user@localhost:src/onebusaway-nyc$ mvn clean install -Plocal-single-port,depots-one,skip-integration-tests
+    user@localhost:src/onebusaway-nyc$ mvn clean install -Plocal-ie,depots-one,skip-integration-tests
     user@localhost:src/onebusaway-nyc$ mkdir /tmp/bundle /tmp/oba-bundle
     user@localhost:src/onebusaway-nyc$ sudo chown -R tomcat6:tomcat6 /tmp/bundle
     user@localhost:src/onebusaway-nyc$ sudo chown -R tomcat6:tomcat6 /tmp/oba-bundle

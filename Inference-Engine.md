@@ -1,4 +1,4 @@
-The inference engine provides functionality equivalent to a Automatic Vehicle Location (AVL) system, matching a vehicle to a trip/block in the schedule for use in providing customer information or operational performance data. This process is done with minimal data from the vehicle--complex statistical algorithms combine static schedule data, vehicle position data, bus operator-entered data (which may contain errors) and other data collected from the bus (e.g. from the bus headsign) to make a best "guess" as to what stopping pattern (expressed as any trip) the vehicle is serving. When the system has enough confidence in its inputs, it also generates a block assignment, allowing the transit agency to understand how the bus is performing in comparison to its schedule (and implying one trip of many potential equals). 
+The inference engine provides functionality equivalent to a Automatic Vehicle Location (AVL) system, matching a vehicle to a trip/block in the schedule for use in providing customer information or operational performance data. This process is done with minimal data from the vehicle--complex statistical algorithms combine static schedule data, vehicle position data, bus operator-entered data (which may contain errors) and other data collected from the bus (e.g. from the bus headsign) to make a best "guess" as to what stopping pattern (expressed as any trip) the vehicle is serving. When the system has enough confidence in its inputs, it also generates a block assignment, allowing the transit agency to understand how the bus is performing in comparison to its schedule (and implying one trip of many potential equals) and also predict what the bus will do at the completion of its current trip. 
 
 # Design
 The inference engine (IE) is comprised of several modules:
@@ -115,7 +115,7 @@ Other bundle considerations are common to all components and are summarized in t
 # Formal vs. Informal Inference
 Depending on the inputs received by the system, and the confidence with which the system thinks it can make a match to the schedule, two kinds of results can be produced--the difference is identified as part of the "status" output of the NycQueuedLocationBean:
 
-* Formal inference (status includes "blockInf"): the system is confident enough to assign the vehicle to a particular trip/block, which implies schedule deviation can be trusted. For the NYC project, formal inference requires a run ID match to be made between operator provided run information and reference data available via crew dispatch records. Distance along trip/block is calculated when in this mode, as is a route and direction. 
+* Formal inference (status includes "blockInf"): the system is confident enough to assign the vehicle to a particular trip/block, which implies schedule deviation can be trusted. For the NYC project, formal inference requires a run ID match to be made between the inferred run ID and either the operator provided run information or bus operator crew assignments available via crew dispatch records (see below in Data Integration). Distance along trip/block is calculated when in this mode, as is a route and direction. 
 
 * Informal inference (status does NOT include "blockInf"): the system is not confident enough to assign the vehicle to a particular trip/block, and so is using any trip as a model of a stopping pattern the system is confident of. For this reason, the schedule deviation cannot be trusted--the trip selected by the system may be many hours ahead or behind the current bus' actual in-service trip. Distance along trip/block is calculated when in this mode, as is a route and direction and schedule deviation. 
 
@@ -153,7 +153,7 @@ The inference engine assigns one (or many, except in the case of "DEFAULT" and "
 * DEFAULT: The default, normal status.
 * DEVIATED: The vehicle has deviated significantly from its normal route (threshold configurable).
 * STALLED: The vehicle has not made any forward progress in a particular amount of time (configurable).
-* BLOCKINF: A block-level inference has been made.
+* BLOCKINF: A "formal" block-level inference has been made.
 
 *At least one of these states will always be assigned to a vehicle.*
 
@@ -181,7 +181,7 @@ Operator IDs can be mis-entered, in such cases, leaving run ID available for use
 
 The Run ID is a combination of the "run route" and a run number. The run number is a completely numeric value, and should match the value in the schedule.
 
-The run route is typically the same as a bus route from that same depot, minus the "B", "M", "Q", etc. prefix, since the keyboards provided to operators do not have letters. The run-route is not necessarily the same route as any of the trips that may be part of the run. A wrinkle: for unscheduled trips, which do not have a run route, operator behavior is undefined. Some operators may log in with a run route that is all zeros, or ones, while other operators may choose a random number they like. The system uses a fuzzy matching algorithm (defined below) to handle for this variance in operator performance. 
+The run route is typically (but not always) the same as a bus route from that same depot, minus the "B", "M", "Q", etc. prefix, since the keyboards provided to operators do not have letters. The run-route is not necessarily the same route as any of the trips that may be part of the run. A wrinkle: for unscheduled trips, which do not have a run route, operator behavior is undefined. Some operators may log in with a run route that is all zeros, or ones, while other operators may choose a random number they like.  Moreover, some run routes have no numbers at all (e.g. "MISC") and have had numeric conventions defined for entry in the operator's login keyboard (e.g. 999). The system uses a fuzzy matching algorithm (defined below) to handle for this variance in operator performance. 
 
 ## Fuzzy Run-Id Matching
 *Parsed Input Formats*
@@ -240,6 +240,7 @@ High-Level Exception Condition Descriptions
 For each actively transmitting inference engine -- a primary, there is also a backup secondary for failover purposes.  The distinction is this:
 
 *Primary*: actively listening for realtime records, processing inference, output results onto queue
+
 *Seconday*: actively listening for realtime records, processing inference, not outputing results
 
 Primary vs Secondary is dynamically determined every 10 seconds based on a DNS convention.  If the IP of the configured primary DNS pointer resolves to an IP present on the local interface, the machine is primary.  If no primary DNS pointer is configured, the machine is assumed to be primary.  Otherwise the machine is considered a secondary instance.  The status API at _/onebusaway-nyc-vehicle-tracing-webapp/status.do_ details the primary vs secondary status.
