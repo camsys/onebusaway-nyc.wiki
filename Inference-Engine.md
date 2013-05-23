@@ -135,6 +135,12 @@ The system assigns one of the following operational phases to each vehicle:
 
 *At least one of these states will always be assigned to a vehicle.*
 
+
+## Bus/Block Space-Time Diagram
+This diagram illustrates the relationships between a bus block, trips within that block and driver runs that overlap the block. Time proceeds from left to right on the X axis. Space is collapsed into one distance dimension on the Y axis. Bus trips composing the block are dark blue lines. Driver run segments are the red, green and light blue lines. Grey callouts indicate places where non-GPS data in the Vehicle Location Message is expected to change. Specifically, Driver Login will update the operatorID and runID fields. Changes in DSC will update the destSignCode field.
+
+![Space Time](images/SpaceTimePhase.png)
+
 # Inferred Terminal Locations and Layover States
 Terminal locations are determined by searching a fixed radius around the current observation for a start or end stop of a trip.  The current implementation searches for start and end stops for trips within a 400m radius. (See VehicleStateLibrary)
 
