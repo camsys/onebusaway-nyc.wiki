@@ -1,5 +1,5 @@
 # Abstract
-The Transit Data Manager is the administrative and configuration center for all components. Its main task is to accept all data inputs (save for the Bus Location Data), post-process them as necessary to open formats where appropriate, and make them available to other components.
+The Transit Data Manager is the administrative and configuration center for all components. Its main task is to accept all data inputs (save for the real-time Bus Location Data), post-process them as necessary to open formats where appropriate, and make them available to other components.
 
 The TDM has several areas of responsibility:
 * Administrative API
@@ -66,8 +66,11 @@ The key classes/services are described below.
 ## Service Alerts
 
 Service alerts are managed external to the Bus CIS Server.  However, their inclusion into the CIS Server is a critical function accomplished by the _NycSiriService_.  The process goes like this:
+
 1. _NycSiriServiceClient_ subscribes to service alerts via an externally provided interface.
+
 2. _NycSiriServiceClient_ processes the results of the _SituationExchangeRequest_ and injects the corresponding service alerts into the Bus CIS Server.  This response is authoritative, new service alerts are added, existing service alerts are updated, and missing service alerts are deleted.
+
 3. The new set of service alerts are distributed to front-end clients for display.
 
 The data model corresponding to service alerts functionaly is provided by OneBusAway application modules in the [org.onebusaway.transit_data.model.service_alerts](https://github.com/OneBusAway/onebusaway-application-modules/tree/master/onebusaway-transit-data/src/main/java/org/onebusaway/transit_data/model/service_alerts) package.
@@ -173,10 +176,10 @@ The tool amounts to a class instantiated by referencing the CSV configuration fi
 
 # Creating New Webservices
 
-An architectural requirement is the ability to add new webservices easily in order to handle new types of data; Spring and Jersey are used for this; An example webservice is [here|https://github.com/camsys/onebusaway-nyc/blob/master/onebusaway-nyc-transit-data-manager/onebusaway-nyc-tdm-webapp/src/main/java/org/onebusaway/nyc/transit_data_manager/api/DscResource.java], which listens for RESTful requests at /api/dsc/list (among others), loads data from disk, converts it to TCIP  via adapters (SignMessageFromTcip) , then outputs the results via JSON.
+An architectural requirement is the ability to add new webservices easily in order to handle new types of data; Spring and Jersey are used for this; An example webservice is [here](https://github.com/camsys/onebusaway-nyc/blob/master/onebusaway-nyc-transit-data-manager/onebusaway-nyc-tdm-webapp/src/main/java/org/onebusaway/nyc/transit_data_manager/api/DscResource.java), which listens for RESTful requests at /api/dsc/list (among others), loads data from disk, converts it to TCIP  via adapters (SignMessageFromTcip) , then outputs the results via JSON.
 
 In general, the steps to add a new webservice are
 * Obtain a data source, be it files copied onto disk, or a web request at some URL
 * (optionally) Code an adapter to convert non-standard data to a standards-based format such as TCIP
-# Serialize this data to JSON
-# Code a Resource file (like the one linked to above) that defines the endpoint and links the above steps together.
+* Serialize this data to JSON
+* Code a Resource file (like the one linked to above) that defines the endpoint and links the above steps together.
