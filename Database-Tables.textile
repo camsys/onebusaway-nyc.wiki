@@ -37,7 +37,7 @@ A brief description of the columns for _oba_users_ is as given below.
 
 h4. oba_user_indices
 
-This table stores user credentials and is liked to oba_users table. The MySQL DDL is as shown below
+This table stores user credentials and is linked to the oba_users table. The MySQL DDL is as shown below
 
 <pre>
   <code>
