@@ -639,6 +639,8 @@ STALLED: The vehicle has not made any forward progress in a particular amount of
 | assigned_run_id | the run route + run number |
 
 Colums truncated from source table table during the copy:
+
+{background:#ddd}. |_. Excluded Column |_. Description |
 | nmea_sentence_gpgga  | NMEA GGA sentence |
 | nmea_sentence_gprmc  | NMEA RMC sentence |
 | raw_message | JSON of message as it is picked up from the real time queue |
