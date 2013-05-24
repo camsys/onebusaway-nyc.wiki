@@ -230,29 +230,29 @@ A brief description of the columns for _obanyc_cclocationreport_ is as given bel
 
 {background:#ddd}. |_. Column |_. Description |
 | id | Unique row id |
-| archive_time_received | date when message was received by archive process |
+| archive_time_received | date and time when message was received by archive process |
 | data_quality_qualitative_indicator | An optional indicator for the "quality" of the location/speed data. 4 signifies data not available |
 | dest_sign_code | DSC entered on bus  |
 | direction_deg  | Direction, in compass degrees (0 is north) |
 | emergency_code | System has detected presence of emergency message from ODK on bus. Only present when “1” (activated). |
 | latitude | Latitude in decimal degrees  |
 | longitude | Longitude in decimal degrees  |
-| manufacturer_data | The "Terminal ID" with and assigned prefix |
+| manufacturer_data | The "Terminal ID" with and assigned prefix of the on-bus computer sending the data |
 | nmea_sentence_gpgga  | NMEA GGA sentence |
 | nmea_sentence_gprmc  | NMEA RMC sentence |
-| operator_id_designator | Pass number entered on bus. Numeric due to constraints imposed by farebox.  |
+| operator_id_designator | Pass number (operator ID) entered on bus. |
 | raw_message | JSON of message as it is picked up from the real time queue |
-| request_id  | an incremental counter starting at 1 when the terminal powers up |
-| route_id_designator | Route number entered on bus. Numeric due to constraints imposed by farebox.  |
+| request_id  | an incremental counter starting at 1 when the on-bus computer powers up |
+| route_id_designator | "Run Route" entered on bus. Numeric due to constraints imposed by farebox.  |
 | run_id_designator | Run number entered on bus. Numeric due to constraints imposed by farebox. |
 | speed | Speed in MPH. Received instantaneously from GPS unit. |
-| time_received | Timestamp from report packet |
-| time_reported | Timestamp when packet received by server |
+| time_received | Timestamp when packet received by server |
+| time_reported | Timestamp from report packet, generated on the bus |
 | UUID | Generated hash to make this record unique and to join against inferred data |
 | vehicle_agency_designator | Vehicle's agency id |
 | vehicle_agency_id | Agency ID per APTA TCIP |
 | vehicle_id | Unique id assigned to the vehicle |
-| time_received_index | index allowing efficient joins against inference data |
+| time_received_index | index allowing efficient querying by time |
 
 h4. obanyc_inferredlocation
 
@@ -312,23 +312,23 @@ A brief description of the columns for _obanyc_inferredlocation_ is as given bel
 {background:#ddd}. |_. Column |_. Description |
 | id | Unique row id |
 | agency_id | Vehicle's agency id |
-| archive_time_received | date message received by archive process |
+| archive_time_received | date and time message received by archive process |
 | assigned_run_number | (deprecated) run number provided by the operator assignment service (first part of run ID) |
 | assigned_run_route | (deprecated) run route provided by the operator assignment service (last part of run ID)  |
-| depot_id | Depot to which this vehicle is assigned |
+| depot_id | Depot to which this vehicle is assigned at the time of inference |
 | distance_along_block | distance along block in meters |
 | distance_along_trip | distance along trip in meters |
 | emergency_flag | System has detected presence of emergency message from ODK on bus. Only present when “1” (activated). |
 | inference_is_formal | Boolean indicating confidence with vehicle inference (see "formal vs informal":https://github.com/camsys/onebusaway-nyc/wiki/Inference-Engine#formal-vs-informal-inference) |
 | inferred_block_id | Block ID (agency_id_) |
-| inferred_dest_sign_code | DSC |
-| inferred_direction_id | Matches to GTFS. Boolean 0/1 representing two directions of route. |
-| inferred_latitude | Latitude in decimal degrees.  |
-| inferred_longitude | Inferred longitude in decimal degrees. |
+| inferred_dest_sign_code | DSC associated with the inferred_trip_id |
+| inferred_direction_id | Direction associated with the inferred_trip_id, matches to GTFS. Boolean 0/1 representing two directions of route. |
+| inferred_latitude | Latitude in decimal degrees for location of bus snapped to its current trip.  |
+| inferred_longitude | Inferred longitude in decimal degrees for location of bus snapped to its current trip. |
 | inferred_operator_id | (deprecated) Operator Id inferred by CIS (agency_id_) |
-| inferred_phase | Phase inferred by CIS such as IN_PROGRESS, DEADHEAD etc |
-| inferred_route_id | Route ID (agency_id_) |
-| inferred_run_id | Run ID (Run Route + Run Number) |
+| inferred_phase | Phase inferred by inference engine such as IN_PROGRESS, DEADHEAD etc |
+| inferred_route_id | Route ID (agency_id_) associated with the inferred_trip_id. |
+| inferred_run_id | Run ID (Run Route + Run Number) associated with the inferred_trip_id. |
 | inferred_status | "Operational Statuses":https://github.com/camsys/onebusaway-nyc/wiki/Inference-Engine#operational-statuses |
 | inferred_trip_id | Trip ID, as presented in GTFS. For non-revenue trips or layovers, this may be the revenue following trip. (agency_id_) |
 | last_location_update_time | last time valid co-ordinates were provided|
@@ -336,12 +336,12 @@ A brief description of the columns for _obanyc_inferredlocation_ is as given bel
 | next_scheduled_stop_distance | Distance to the next scheduled stop in meters |
 | next_scheduled_stop_id | Stop ID (DOT provided Box ID) of next stop according to GTFS. (agency_id_) |
 | schedule_deviation | Deviation from schedule, in seconds. Only present if inference is “formal.” Negative values indicate early, while positive values indicate delays. When Phase indicates a non-revenue move (e.g. “LAYOVER” or “DEADHEAD”) schedule deviation is the time until scheduled departure of the next revenue trip. |
-| service_date | Date which driver's run is assigned to. Only valid when inference-is-formal is set to FALSE and when bus is in revenue service. This field is formatted as a date and does not permit NULL or N/A values---1/1/1970 should be interpreted as NULL. |
+| service_date | Date which the bus' inferred block is assigned to. Only valid when inference-is-formal is set to FALSE and when bus is in revenue service. This field is formatted as a date and does not permit NULL or N/A values---1/1/1970 should be interpreted as NULL. |
 | time_reported | Timestamp from the original real-time packet |
 | UUID | Generated hash to make this record unique and indexable against realtime records |
 | vehicle_id | Unique id assigned to the vehicle |
 | time_reported_index | for effecient querying  |
-| assigned_run_id | the run route + run number |
+| assigned_run_id | the run route + run number assigned to the logged in bus operator at the time of inference |
 
 h4. obanyc_last_known_vehicle
 
@@ -442,9 +442,9 @@ A brief description of the columns for _obanyc_crewassignment_ is as given below
 | id | Unique row id |
 | agency_id | Vehicle's agency id |
 | depot_id | Depot to which this vehicle is assigned |
-| operator_id | Pass number of operator of the vehicle |
-| run | Vehicle's assigned run. Includes vehicle's assigned route |
-| service_date | Date on which vehicle is in service |
+| operator_id | Pass number of operator. |
+| run | Bus operator's assigned run. |
+| service_date | Date on which the assignment applies. |
 | updated | Update timestamp of this record |
 
 h4. obanyc_vehiclepullout
@@ -474,11 +474,11 @@ A brief description of the columns for _obanyc_vehiclepullout_ is as given below
 | id | Unique row id |
 | agency_id | Vehicle's agency id |
 | agency_id_tcip | Vehicle's agency id obtained from TCIP translation |
-| depot_id | Depot to which this vehicle is assigned |
-| operator_id | Pass number of operator of the vehicle |
-| pullin_time | Time at which vehicle is pulled into the depot|
-| pullout_time | Time at which vehicle is pulled out of depot |
-| run | Vehicle's assigned run. Includes vehicle's assigned route |
+| depot_id | Depot from which the pullout occurs. |
+| operator_id | Pass number of operator who pulled the vehicle out. |
+| pullin_time | Time at which vehicle is scheduled to pull into the depot|
+| pullout_time | Time at which vehicle is scheduled to pull out of depot |
+| run | Run that is scheduled to pull the vehicle out.  |
 | service_date | Date on which vehicle is in service |
 | updated | Update timestamp of this record |
 
@@ -503,7 +503,7 @@ A brief description of the columns for _obanyc_depot_ is as given below.
 {background:#ddd}. |_. Column |_. Description |
 | id | Unique row id |
 | agency_id | Vehicle's agency id |
-| date | Date on which vehicle is in service |
+| date | Date for which the assignment applies. |
 | depot_id | Depot to which this vehicle is assigned |
 | vehicle_id | Unique id assigned to the vehicle |
 
