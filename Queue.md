@@ -1,6 +1,8 @@
-The Queue Infrastructure is designed to accept real-time bus messages via HTTP and place them on enterprise queues:
+The Queue Infrastructure comprises a series of message queues with an external HTTP endpoint for receiving messages from buses.  The message queues include:
+
 * A realtime queue that forwards the real-time messages to the Inference Engines
 * An inference queue that forwards inference messages to consumers such as the Transit Data Service
+* A time prediction queue that receives messages from an external source and forwards messages to the Transit Data Service.
 
 ## Why a Queue?
 Enterprise Queues:
@@ -19,19 +21,19 @@ At least three places in the architecture can benefit from the decoupling that a
 
 ![Queue Data Flow](images/queue_data_flow.png)
 
-The above diagram show the progress of the queue data throughout the system.
+The above diagram show the progress of the queue data throughout the system.  The Inference Output Queue and TDS Input Queue are two physical ports representing one logical queue.  The Inference Engines publish to the address of the queue broker, and the TDS instances subscribe to the queue broker, decoupling the Inference Engines from the TDS.
 
 ## Hamburger
 
 ![Hamburger](images/hamburger.jpg)
 
-A convenient way to visualize the publish-subscribe model works at each component.
+A convenient way to visualize the publish-subscribe model works at each component.  A proposal to make the Inference Engine stateless and load/balanced is included in this [Powerpoint document](images/MPQACurrentAndFuture.pptx).
 
 ## Networking Diagram
 
 ![Queue VPC](images/Queue_VPC.png)
 
-One possible implementation of the queue infrastructure using Amazon VPC.  This diagram provides for secure communications between the cellular provider and the HTTP Queue Proxy component.
+One possible implementation of the queue infrastructure using Amazon VPC.  This diagram provides for secure communications between the cellular provider and the HTTP Queue Proxy component.  This configuration has been partially tested but is not currently used in production.
 
 # Design
 Four modules make up the core queue infrastructure for the Bus CIS Server, each providing a utility on top of ZeroMQ's Java bindings found on [github.com](https://github.com/zeromq/jzmq)
