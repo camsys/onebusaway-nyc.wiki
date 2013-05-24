@@ -67,11 +67,6 @@ This module provides the web application that includes the desktop web page, mob
 	
 The remainder of the web application files in src/main/webapp/ are standard Struts jsp files, decorators, and css.
 
-## Vehicle Positions
-The system exposes a vehicle's distance along trip to [Operational API](Operational-API) consumers who can use that information to calculate the vehicle's next stops and the distance away from each.
-
-Distance along trip is set when a trip can be inferred via any method (operator + run match or simple DSC trip matching; "informal" inference), while schedule deviation is populated only when a run-level inference can be made--i.e. when an operator ID and/or run match is possible ("formal" inference).
-
 
 ##### onebusaway-nyc-sms-webapp
 This module provides the SMS web application. Normally requests to this application will come from an SMS broker that relays messages between cellular users and this application.
@@ -110,6 +105,10 @@ This module provides the SMS web application. Normally requests to this applicat
 * *exception.jspx* - A simple plain text error response
 * *web.xml* - Web context configuration file
 
+
+#### Shared Dependencies
+The following modules are shared across the front-end CIS as a maven dependency.
+
 ##### onebusaway-nyc-presentation
 Shared classes used in both onebusaway-nyc-webapp and onebusaway-nyc-sms-webapp. 
 
@@ -142,6 +141,10 @@ Shared classes used in both onebusaway-nyc-webapp and onebusaway-nyc-sms-webapp.
 ###### Configuration files
 * *application-context.xml* - Spring configuration that instantiates service implementations that are present in org.onebusaway.nyc.presentation.impl
 * *log4j-stdout.xml, log4j.xml* - Log4j configuration files
+
+
+#### OneBusAway API
+The module below comprise the set of webservices that is know as the OneBusAway API.
 
 ##### onebusaway-nyc-api-webapp
 A version of the onebusaway-api model/on-the-wire classes with the real time status information removed. For OneBusAway-NYC by convention the OneBusAway API is used for discovery of static/schedule data only, and realtime data comes from the standards-based SIRI APIs. This forked version of the model classes fulfills that vision. If other deployments would like real time data to be exported via the OneBusAway API, you can point the standard onebusaway-api-webapp to the OneBusAway NYC transit data service. 
