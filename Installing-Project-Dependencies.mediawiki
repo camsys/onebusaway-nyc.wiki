@@ -5,6 +5,7 @@ Start with a fresh Ubuntu 12.04 LTS instance, such as an Amazon EC2 instance.  O
     $ sudo apt-get install openjdk-6-jdk git tomcat6 mysql-server libtool autoconf automake uuid-dev g++
 * install maven3 from source (ubuntu still favours maven2)
 
+    $ mkdir ~/src
     $ cd ~/src
     $ wget http://apache.cs.utah.edu/maven/maven-3/3.0.5/binaries/apache-maven-3.0.5-bin.tar.gz
     $ cd /usr/share && sudo tar zxvf ~/src/apache-maven-3.0.5-bin.tar.gz
