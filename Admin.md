@@ -10,7 +10,6 @@ Below are some of the key classes of the onebusaway-nyc-admin-webapp module:
 * *BundleRequestService* - Provides methods related to bundle building such as validating a bundle, building a bundle etc. Makes request to a remote web resource to validate and build a bundle. Used by bundle building utility.
 * *EmailService* - Sends email to configured email address after bundle building process is complete. Used by bundle building utility.
 * *ParametersService* - Saves configuration parameters on TDM server. Retrieves configuration parameters to display on Configuration Parameters application. Used by Configuration Parameters utility.
-* *BarcodeService* - Gets QR Code images from the remote server. Used by QR Code generation utility.
 * *UserManagementService* - Performs read, write and update operations on users of the system. Used by User Management utility.
 * *VehicleStatusService* - Builds vehicle status data by retrieving vehicle pullout data from TDM and last known location data from archiver. Used by Vehicle Status Display utility.
 * *BarcodeResource* - Server resource used by QR code generation UI to generate QR codes.
