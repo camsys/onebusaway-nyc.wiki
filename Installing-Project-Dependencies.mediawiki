@@ -18,7 +18,7 @@ Start with a fresh Ubuntu 12.04 LTS instance, such as an Amazon EC2 instance.  O
     $ wget http://download.zeromq.org/zeromq-2.2.0.tar.gz
     $ tar zxf zeromq-2.2.0.tar.gz
     $ cd zeromq-2.2.0
-    $ sudo ln -s /usr/lib/jvm/java-6-openjdk-amd64 /usr/lib/jvm/default  # this depends on your java install
+    $ sudo ln -s /usr/lib/jvm/java-6-openjdk-amd64 /usr/lib/jvm/default-java  # this depends on your java install
     $ export JAVA_HOME=/usr/lib/jvm/default-java
     $ ./autogen.sh
     $ ./configure --prefix=/usr
