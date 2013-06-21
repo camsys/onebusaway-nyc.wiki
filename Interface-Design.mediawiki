@@ -15,8 +15,8 @@ The Inbound interfaces refer to inputs into the system. These include:
 
 The Outbound interfaces refer to RESTful-like services that allow data retrieval from the system, including both real-time and historical perspectives:
 # App Services
-## [[SIRI-API#SM|SIRI SM]] (RESTful service returns JSON or XML)
-## [[SIRI-API#VM|SIRI VM]] (RESTful service returns JSON or XML)
+## [[SIRI-API#sm|SIRI SM]] (RESTful service returns JSON or XML)
+## [[SIRI-API#vm|SIRI VM]] (RESTful service returns JSON or XML)
 ## SMS Interface (HTTP backing SMS messages returned directly to users)
 # [[Operational-API|Operational API]] (RESTful service returns JSON)
 # TDM services:  [TDM Services |https://wiki.camsys.com/display/obanyc/TDM+Services]
