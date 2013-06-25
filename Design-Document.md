@@ -10,7 +10,7 @@ This section describes architecture of the system.
 
 The OneBusAway-NYC platform consists of the following components. All components are implemented in Java unless otherwise noted.
 * *Queue Infrastructure* including HTTP proxy.  Receives HTTP messages from buses and inserts them into a ZeroMQ queue. Also provides the platform for the ZeroMQ queue into which the inference engine inserts messages containing inferred bus information.
-* *Inference engine* Consumes raw bus messages and produces (for each reasonably valid raw message) an inferred message, which it sends to the inference output queue. An inferred message has been assigned to a block, run, phase, and trip, and has other attributes assigned as well, such as DSC, distance along trip/block, schedule deviation, etc.  See [Inferred Bus Data|https://github.com/camsys/onebusaway-nyc/wiki/Inferred-bus-data].
+* *Inference engine* Consumes raw bus messages and produces (for each reasonably valid raw message) an inferred message, which it sends to the inference output queue. An inferred message has been assigned to a block, run, phase, and trip, and has other attributes assigned as well, such as DSC, distance along trip/block, schedule deviation, etc.  See the page on [Inferred Bus Data](https://github.com/camsys/onebusaway-nyc/wiki/Inferred-bus-data). 
 * *Front-end CIS: Transit data service* consumes data from the inference data queue and provides an API that allows the current state of the buses to be interrogated.
 * *Front-end CIS: Desktop & mobile web applications*  provides the UI for the Bus CIS Server.
 * *Front-end CIS: SMS web application* provides web services that integrate with [Mobile Commons|http://www.mobilecommons.com/] to provide a queryable SMS interface.
