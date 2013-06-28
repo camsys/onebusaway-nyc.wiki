@@ -153,7 +153,7 @@ QR codes can also be generated in batch using this tool. The generated QR codes 
 
 ![QR Code Batch page](images/screenshots/admin/qrcode-batch.png)
 
-A Comma Separated (CSV) file needs to be uploaded to generate QR codes in batch.  A sample file ![is attached](images/qrcode-batch.csv).  The first column is expected to be STOP_ID.  A User can upload this file using 'Browse' button. This opens a file browser dialog which can be used to select the required file. Once a file is selected, user needs to enter edge dimensions for the images. Entered edge dimensions are applied to all the generated QR codes. Once user hits the 'Generate' button, the system parses the uploaded CSV file and generates a QR code image for every stop id specified in the file. User is then prompted with a dialog to save the generated zip file.
+A Comma Separated (CSV) file needs to be uploaded to generate QR codes in batch.  A sample file [is attached](images/qrcode-batch.csv).  The first column is expected to be STOP_ID.  A User can upload this file using 'Browse' button. This opens a file browser dialog which can be used to select the required file. Once a file is selected, user needs to enter edge dimensions for the images. Entered edge dimensions are applied to all the generated QR codes. Once user hits the 'Generate' button, the system parses the uploaded CSV file and generates a QR code image for every stop id specified in the file. User is then prompted with a dialog to save the generated zip file.
  
 ### API key creation
 
