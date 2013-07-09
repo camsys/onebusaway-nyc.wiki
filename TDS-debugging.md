@@ -5,7 +5,9 @@ A [simple spring task](https://github.com/camsys/onebusaway-nyc/blob/master/oneb
 (TODO: include link to script source here)
 
 Here is what the resulting JSON is expected to look like:
+    
     {'status': 'default', 'distanceAlongBlock': None, 'tripId': None, 'vehicleId': 'ACTA_XXX', 'blockId': None, 'recordTimestamp': 1372455001000L, 'inferredLatitude': '40.652985', 'serviceDate': 0L, 'phase': 'DEADHEAD_BEFORE', 'inferredLongitude': '-73.999039'} {'status': 'default', 'distanceAlongBlock': 22472.939858083413, 'tripId': 'ACTA_1', 'vehicleId': 'ACTA_1234', 'blockId': 'ACTA_2', 'recordTimestamp': 1372455001000L, 'inferredLatitude': '40.858017', 'serviceDate': 1372392000000L, 'phase': 'DEADHEAD_DURING', 'inferredLongitude': '-73.826607'}
+    
 
 Currently this file is loaded upon context initialization, but it would be a fairly trivial change to split this off into a background thread and then respect the timestamps of the JSON data.
 
