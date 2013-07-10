@@ -8,6 +8,7 @@ Start with a fresh Ubuntu 12.04 LTS instance, such as an Amazon EC2 instance.  O
 
     $ vim /etc/default/tomcat6
     > JAVA_OPTS="-Djava.awt.headless=true -Xmx1g -XX:MaxPermSize=512m -XX:+UseConcMarkSweepGC"
+    $ sudo /etc/init.d/tomcat6 restart
 
 * install maven3 from source (ubuntu still favours maven2)
 
