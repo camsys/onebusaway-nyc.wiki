@@ -1,4 +1,4 @@
-Start with a fresh Ubuntu 12.04 LTS instance, such as an Amazon EC2 instance.  OneBusAway works with other environments as well, but Ubuntu is friendliest to the beginner.
+Start with a fresh Ubuntu 12.04.02 LTS instance, such as an Amazon EC2 instance.  OneBusAway works with other environments as well, but Ubuntu is friendliest to the beginner.
 
 * install the following packages
 
