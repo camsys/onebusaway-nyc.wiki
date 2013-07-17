@@ -48,9 +48,8 @@ To generate a trace from an existing OBA-NYC system, the easiest way to start is
 
 Given a trace file that has been populated from the OBA-NYC databases, the trace file is typically modified using Microsoft Excel according to the following procedures.
 
-1. Ensure that the timestamp column is the correct format (which it typically will not be after Excel reads the CSV file).  Change it to a Custom format, with format string 'yyyy-mm-dd hh:mm:ss'.
-1. If the file has column names of 'inferred_*' (e.g. 'infered_run_id'), change them (e.g. using Find/Replace) to 'actual_*' (e.g. 'actual_run_id')
-1. Remove any 'actual_*' columns that are not accepted in the trace format described above
-1. If missing, add the 'actual_is_run_formal' column, as it is required.
-1. Remove, add, or modify the 'actual_*' columns according to what is actually being tested by this particular trace, as discussed below.
-
+# Ensure that the timestamp column is the correct format (which it typically will not be after Excel reads the CSV file).  Change it to a Custom format, with format string 'yyyy-mm-dd hh:mm:ss'.
+# If the file has column names of 'inferred_*' (e.g. 'infered_run_id'), change them (e.g. using Find/Replace) to 'actual_*' (e.g. 'actual_run_id')
+# Remove any 'actual_*' columns that are not accepted in the trace format described above
+# If missing, add the 'actual_is_run_formal' column, as it is required.
+# Remove, add, or modify the 'actual_*' columns according to what is actually being tested by this particular trace, as discussed below.
