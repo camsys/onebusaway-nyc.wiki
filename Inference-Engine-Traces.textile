@@ -10,6 +10,8 @@ Each trace is embodied by a single plain text CSV file, with the columns describ
 
 **Input Columns:**
 
+These are the columns that define the inputs to the Inference Engine.
+
 {background:#ddd}. |_. Column |_. Description  |_. Required |_. Example | Notes |
 |  vid | Vehicle ID, fully qualified with agency ID | Required | MTA NYCT_7564 | |
 | lat | Latitude | Required | 40.553357 | |
@@ -24,6 +26,8 @@ Each trace is embodied by a single plain text CSV file, with the columns describ
 
 
 **Output Columns (aka "labels"):**
+
+These are the columns that define the expected outputs of the Inference Engine.  Integration tests only tests the inferred outputs against those columns that are provided in the trace.
 
 {background:#ddd}. |_. Column |_. Description  |_. Required |_. Example | Notes |
 | actual_is_run_formal | Boolean indicator for formal inference: TRUE or FALSE | Required | FALSE | |
