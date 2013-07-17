@@ -10,6 +10,14 @@ Each trace is embodied by a single plain text CSV file, with the columns describ
 
 **Input Columns:**
 
+{background:#ddd}. |_. Column |_. Description  |_. Required |_. Example | Notes |
+|  vid | Vehicle ID, fully qualified with agency ID | Required | MTA NYCT_7564 |
+| lat | Latitude | Required | 40.553357 |
+| lon | Longitude | Required | -74.117308 |
+| operator_id | Numeric employee ID | Required | 123456 | Actual value is irrelevant, can use arbitrary value. |
+| reported_run_id | Run ID transmitted from the bus. Not agency-qualified. | Optional? | 63-101 | This column is not expected to match directly to run ID's in the bundle; it is fuzzy-matched. |
+| assigned_run_id | Run ID assigned to the operator whose ID was received from the bus.  Not agency-qualified. | Optional | B63-101 | This column must match exactly a run in the bundle. |
+
 
 **Output Columns (aka "labels"):**
 
