@@ -39,3 +39,18 @@ These are the columns that define the expected outputs of the Inference Engine. 
 | actual_status | Operational Status (see "Inference Engine page":Inference Engine) | Optional | default | Also supports multiple values separated by '+' character (e.g. "default+stalled") |
 
 h1. Creating Traces
+
+Since traces are CSV files, there are any number of ways to create them.  They can be synthesized completely from scratch, for example if there no actual vehicles installed with tracking equipment.  More commonly, traces are created because a OBA-NYC system is up and running, but some bug or erroneous behavior in the Inference Engine needs to be investigated or changed.
+
+To generate a trace from an existing OBA-NYC system, the easiest way to start is to create the trace from the database.  This usually includes both the input fields and output columns described above.  Typically the results that were inferred in actual operation are the starting point for creating the desired/actual results.
+
+*TODO: Document which columns from the OBA-NYC databases are typically used to populate the input and (initial) output/actual columns.*
+
+Given a trace file that has been populated from the OBA-NYC databases, the trace file is typically modified using Microsoft Excel according to the following procedures.
+
+1. Ensure that the timestamp column is the correct format (which it typically will not be after Excel reads the CSV file).  Change it to a Custom format, with format string 'yyyy-mm-dd hh:mm:ss'.
+1. If the file has column names of 'inferred_*' (e.g. 'infered_run_id'), change them (e.g. using Find/Replace) to 'actual_*' (e.g. 'actual_run_id')
+1. Remove any 'actual_*' columns that are not accepted in the trace format described above
+1. If missing, add the 'actual_is_run_formal' column, as it is required.
+1. Remove, add, or modify the 'actual_*' columns according to what is actually being tested by this particular trace, as discussed below.
+
