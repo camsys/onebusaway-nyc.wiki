@@ -44,7 +44,7 @@ Since traces are CSV files, there are any number of ways to create them.  They c
 
 To generate a trace from an existing OBA-NYC system, the easiest way to start is to create the trace from the database.  This usually includes both the input fields and output columns described above.  Typically the results that were inferred in actual operation are the starting point for creating the desired/actual results.
 
-*TODO: Document which columns from the OBA-NYC databases are typically used to populate the input and (initial) output/actual columns.*
+*TODO: Document which columns from the OBA-NYC databases (obanyc_cclocationreport + obanyc_inferredlocation, or obanyc_reporting) are typically used to populate the input and (initial) output/actual columns.*
 
 Given a trace file that has been populated from the OBA-NYC databases, the trace file is typically modified using Microsoft Excel according to the following procedures.
 
