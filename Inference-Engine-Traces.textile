@@ -4,7 +4,7 @@ As described on the "Inference Engine Debugging":Inference Engine Debugging page
 
 This page describes the format of trace files, and the process/guidelines by which to create a trace file.
 
-h2. Trace File Format
+h1. Trace File Format
 
 Each trace is embodied by a single plain text CSV file, with the columns described below.
 
@@ -13,4 +13,4 @@ Each trace is embodied by a single plain text CSV file, with the columns describ
 
 **Output Columns (aka "labels"):**
 
-h3. Creating Traces
+h1. Creating Traces
