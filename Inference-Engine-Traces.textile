@@ -25,4 +25,14 @@ Each trace is embodied by a single plain text CSV file, with the columns describ
 
 **Output Columns (aka "labels"):**
 
+{background:#ddd}. |_. Column |_. Description  |_. Required |_. Example | Notes |
+| actual_is_run_formal | Boolean indicator for formal inference: TRUE or FALSE | Required | FALSE | |
+| actual_run_id | Run ID, not agency-qualified | Required only if is_run_formal = TRUE | B63-101 | |
+| actual_trip_id | Trip ID, fully agency-qualified | Optional | MTA NYCT_JG_C3-Weekday-SDon-080200_B35_27 | |
+| actual_block_id | Block ID, fully agency-qualified | Optional | MTA NYCT_JG_C3-Weekday-SDon_E_JG_46920_B35-27  | |
+| actual_dsc | Destination Sign Code | Optional | 4630 | |
+| actual_phase | Inference Phase
+
+
+
 h1. Creating Traces
