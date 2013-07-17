@@ -55,3 +55,7 @@ Given a trace file that has been populated from the OBA-NYC databases, the trace
 # Remove, add, or modify the 'actual_*' columns according to what is actually being tested by this particular trace, as discussed below.
 
 h2. Labeling Traces
+Deciding (a) which 'actual_*' columns should be in the trace, and (b) the values of those columns, is the most subtle part of this process.  It depends on understanding exactly what the trace is attempting to accomplish in terms of constraining the behavior of the Inference Engine in a desired yet feasible manner.  As such, it is not possible to thoroughly document all ways in which the output/actual columns would be populated.
+
+Nevertheless, this section describes some of the common guidelines for populating the output/actual columns of a trace file given experience to date.
+
