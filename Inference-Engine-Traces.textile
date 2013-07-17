@@ -11,16 +11,16 @@ Each trace is embodied by a single plain text CSV file, with the columns describ
 **Input Columns:**
 
 {background:#ddd}. |_. Column |_. Description  |_. Required |_. Example | Notes |
-|  vid | Vehicle ID, fully qualified with agency ID | Required | MTA NYCT_7564 |
-| lat | Latitude | Required | 40.553357 |
-| lon | Longitude | Required | -74.117308 |
+|  vid | Vehicle ID, fully qualified with agency ID | Required | MTA NYCT_7564 | |
+| lat | Latitude | Required | 40.553357 | |
+| lon | Longitude | Required | -74.117308 | |
 | operator_id | Numeric employee ID | Required | 123456 | Actual value is irrelevant, can use arbitrary value. |
 | reported_run_id | Run ID transmitted from the bus. Not agency-qualified. | Optional? | 63-101 | This column is not expected to match directly to run ID's in the bundle; it is fuzzy-matched. |
 | assigned_run_id | Run ID assigned to the operator whose ID was received from the bus.  Not agency-qualified. | Optional | B63-101 | This column must match exactly a run in the bundle. |
-| timestamp | Timestamp, in YYYY-MM-DD HH:MM:SS | Required | 2012-01-11 09:13:52 |
-| dsc | Desgination Sign Code, numeric | Optional | 4630 |
-| direction_deg | Bearing of the bus, decimal | Optional | 80.28 | North is... 0? |
-| speed | Speed, in integer MPH | Optional | 35 |
+| timestamp | Timestamp, in YYYY-MM-DD HH:MM:SS | Required | 2012-01-11 09:13:52 | This is assumed to be in the same timezone as the location of the bundle. |
+| dsc | Desgination Sign Code, numeric | Optional | 4630 | |
+| direction_deg | Bearing of the bus, decimal | Optional | 80.28 | North is... 0? | |
+| speed | Speed, in integer MPH | Optional | 35 | |
 
 
 **Output Columns (aka "labels"):**
