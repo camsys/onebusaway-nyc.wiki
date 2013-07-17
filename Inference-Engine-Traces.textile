@@ -19,7 +19,7 @@ Each trace is embodied by a single plain text CSV file, with the columns describ
 | assigned_run_id | Run ID assigned to the operator whose ID was received from the bus.  Not agency-qualified. | Optional | B63-101 | This column must match exactly a run in the bundle. |
 | timestamp | Timestamp, in YYYY-MM-DD HH:MM:SS | Required | 2012-01-11 09:13:52 | This is assumed to be in the same timezone as the location of the bundle. |
 | dsc | Desgination Sign Code, numeric | Optional | 4630 | |
-| direction_deg | Bearing of the bus, decimal | Optional | 80.28 | North is... 0? | |
+| direction_deg | Bearing of the bus, decimal | Optional | 80.28 | North is... 0? |
 | speed | Speed, in integer MPH | Optional | 35 | |
 
 
