@@ -55,7 +55,16 @@ Given a trace file that has been populated from the OBA-NYC databases, the trace
 # Remove, add, or modify the 'actual_*' columns according to what is actually being tested by this particular trace, as discussed below.
 
 h2. Labeling Traces
+
 Deciding (a) which 'actual_*' columns should be in the trace, and (b) the values of those columns, is the most subtle part of this process.  It depends on understanding exactly what the trace is attempting to accomplish in terms of constraining the behavior of the Inference Engine in a desired yet feasible manner.  As such, it is not possible to thoroughly document all ways in which the output/actual columns would be populated.
 
-Nevertheless, this section describes some of the common guidelines for populating the output/actual columns of a trace file given experience to date.
+Nevertheless, below are some of the common guidelines for populating the output/actual columns of a trace file given experience to date.
 
+* Typically the first 2-3 rows of a trace do not have any actual_* values (except actual_is_run_formal=FALSE).  This is to give the Inference Engine time to 'warm up' when it starts the trace.
+* With the exception of the first 2-3 rows, it is good practice to always specify actual_phase and actual_status.
+* It is typical to insert some amount of 'slop' in the actual_phase column during transitions to/from LAYOVER_ states, unless the point of the trace is to specifically enforce the timing of those transitions down to the single-update level.   This 'slop' consists of having the actual_phase be a combined value of DEADHEAD_+LAYOVER_ for a couple of updates surrounding the transition between a deadhead and a layover state (or vice versa).  Likewise for LAYOVER_+IN_PROGRESS surrounding the transition between a layover and an in progress state (or vice versa).
+* Actual_block_id or actual_run_id should only be specified if actual_is_run_formal is TRUE.
+* Actual_run_id and actual_block_id are typically not both required, as there is a certain equivalency between blocks and runs.  Beware however of scheduled mid-route and terminal reliefs, during which a run would change but a block would not.
+* Actual_trip_id is rarely used.  Either it is implied by the run or block id in a formal inference case, or is overly specific for informal inference (in which case actual_dsc is preferable, see below).
+* For informal inference, actual_dsc is typically used to constrain the inference to a certain route and direction (since the traces do not explicitly accommodate route_id or direction).
+* Actual_dsc (or trip_id) is typically specified only for trace rows with actual_phase of IN_PROGRESS.  The exception to this would be a trace that specifically enforces when during a layover the Inference Engine changes the inferred trip.
