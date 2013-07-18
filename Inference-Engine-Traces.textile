@@ -4,6 +4,8 @@ As described on the "Inference Engine Debugging":Inference Engine Debugging page
 
 This page describes the format of trace files, and the process/guidelines by which to create a trace file.
 
+There are many examples of traces created according to the format and conventions described in this page already in the onebusaway-nyc repository: "https://github.com/camsys/onebusaway-nyc/tree/master/onebusaway-nyc-integration-tests/src/integration-test/resources/traces":https://github.com/camsys/onebusaway-nyc/tree/master/onebusaway-nyc-integration-tests/src/integration-test/resources/traces
+
 h1. Trace File Format
 
 Each trace is embodied by a single plain text CSV file, with the columns described below.
