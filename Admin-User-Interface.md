@@ -52,7 +52,9 @@ A user is deactivated 'OK' button is clicked. This operation can also be cancell
   
 ### Bundle Building
 
-This tool allows an admin user to build and deploy transit bundle to Transit Data Manager (TDM). The deployed bundle is then used by Inference Engine to provide vehicle inference data. This utility can be accessed by clicking **Transit Data Bundle Utility** link on the welcome page. Building and deploying a bundle is a five step process. These steps are shown below
+This tool allows an admin user to build and deploy a 'transit bundle,' or an optimized collection of route and schedule data, to the Transit Data Manager (TDM). The deployed bundle is then used by Inference Engine to provide vehicle inference data, as well as by the Front Ends for display. 
+
+This utility can be accessed by clicking **Transit Data Bundle Utility** link on the welcome page. Building and deploying a bundle is a five step process. These steps are shown below
 
 #### Create/Select Bundle Directory
 
@@ -70,7 +72,7 @@ User can choose 'Select Directory' radio button to select an existing directory.
 
 #### Upload Files
 
-This is a manual step in which a user has to upload bundle files to the created/selected directory in S3. Following image shows the UI for this
+This is a manual step in which a user has to upload bundle files to the created/selected directory in S3, using either the S3 console or another method. Any pre-processing that will affect the schedule data in the bundle needs to happen before uploading to the listed directories. Following image shows the UI for this
 
 ![Upload Files page](images/screenshots/admin/bundle-upload-files.png)
 
@@ -78,7 +80,9 @@ As shown in the screen shot, the tool displays exact S3 location for uploading G
 
 #### Pre Validate Inputs
 
-This step runs validation process on the files uploaded on S3. The user interface for validating bundle looks like this 
+This step runs a pre-validation process on the files uploaded on S3. Currently, this step uses the [GTFS Feed Validator]{https://code.google.com/p/googletransitdatafeed/} from the Google Transit Data Feed toolset. 
+
+The user interface for validating bundle looks like this 
 
 ![Validate Bundle page](images/screenshots/admin/bundle-validate.png)
 
@@ -86,11 +90,11 @@ Validation process can be started by entering bundle name in the text box and th
 
 #### Build Bundle
 
-This step actually builds a bundle once it is validated and uploads it to the required directories in S3. The user interface for building a bundle looks like this
+This step actually builds a bundle and uploads it to the required directories in S3. The user interface for building a bundle looks like this
 
 ![Build Bundle page](images/screenshots/admin/bundle-build.png)
 
-Bundle name is auto populated from the previous step. The Bundle 'Start Date' and 'End Date' fields are the period of the validity of the bundle. As a bundle may be comprised of several different data sets, Start date will be a range from either the minimum of the dates in the calendar.txt of all included GTFS feeds or the current date. End date will usually be the maximum date in the calendar.txt of all included GTFS feeds.
+Bundle name is auto populated from the previous step. Note that the Bundle 'Start Date' and 'End Date' fields are the period of the validity of the bundle. As a bundle may be comprised of several different data sets, the start will be either the minimum of the dates in the calendar.txt of all included GTFS feeds or the current date. The end will usually be the maximum date in the calendar.txt of all included GTFS feeds.
 
 The bundle building process begins when start and end dates are entered and 'Build Bundle' button is clicked. Optionally, user can enter an email address on the left, which will result in an email sent once the bundle is built. The UI also displays 'Result Link' which shows the location of bundle build results. A more verbose bundle build progress can be viewed by expanding the 'Bundle Build Progress' field. The output files generated can be downloaded using 'Download as Zip' button on the UI and reviewed locally.
 
@@ -100,11 +104,11 @@ The bundle building process begins when start and end dates are entered and 'Bui
 
 This display shows the bundles available to push to TDM. The bundle built using previous steps needs to be copied to the location specified on this page. Once the bundle is copied it can be deployed to TDM by clicking 'Deploy Bundle' button.  
 
-Note that clients of the TDM's bundle management service are configured to swap bundles on the hour to reduce syncrhonization issues.  With that in mind, it is recommend to deploy bundles at least 20 minutes prior to the hour to allow for detection, downloading, and validation by clients.
+Note that clients of the TDM's bundle management service are configured to swap bundles on the hour to reduce synchronization issues. These clients check for bundles at 15 minutes before the hour. With that in mind, it is recommend to deploy bundles at least 20 minutes prior to the hour to allow for detection, downloading, and validation by clients.
 
 ### Vehicle Status Display
 
-This tool displays current status of vehicles that transmit data to the Bus CIS server. It provides an ability to monitor vehicles in service by displaying a snapshot of most recent data on the UI. This utility can be accessed by clicking on **Vehicle Status Display Utility** link on the welcome page. The user interface looks like this 
+This tool displays current status of vehicles that transmit data to the OBANYC Server. It provides an ability to monitor vehicles in service by displaying a snapshot of most recent data on the UI. This utility can be accessed by clicking on **Vehicle Status Display Utility** link on the welcome page. The user interface looks like this 
 
 ![Vehicle Status page](images/screenshots/admin/vehicle-status.png)
 
@@ -113,7 +117,7 @@ As shown in the screen shot, a grid displays vehicle data with useful informatio
 Grid data can be auto refreshed by checking auto refresh check box. The auto refresh duration can be changed by clicking on the hyper link next to auto refresh check box. Clicking the link opens a dialog to set the refresh interval. Grid data can also be refreshed on demand by clicking 'Refresh' button. The page also displays last data update time on the left corner.
 
 Several filters are provided on the left pane to filter grid data as required. These filters can either be used individually or with one another to filter grid data.  Some notes about the filters:
-* The DSC f looks for matches starting with the input digits; the remaining filters look for exact match and do not return partially matched results. 
+* The DSC filter looks for matches starting with the input digits; the remaining filters look for exact match and do not return partially matched results. 
 * The Pullout Status filter defines an active pullout as a pullout record with a pullout time before the current time.
 
 Filters can be used by entering values and clicking 'Apply' button. Clicking on 'Reset' button resets filter values only. 'Refresh' button needs to be used if it is required to reset both grid data and filters. Filters panel can be collapsed to get a better view of the results on the grid. 
