@@ -90,7 +90,9 @@ This step actually builds a bundle once it is validated and uploads it to the re
 
 ![Build Bundle page](images/screenshots/admin/bundle-build.png)
 
-Bundle name is auto populated from the previous step. Bundle building process begins when start and end dates are entered and 'Build Bundle' button is clicked. Optionally, user can enter an email address on the left. The process sends an email to this email address once the bundle is built. The UI also displays 'Result Link' which shows the location of bundle build results. Bundle build progress can be viewed by expanding 'Bundle Build Progress' list. The output files generated can be downloaded using 'Download as Zip' button on the UI.
+Bundle name is auto populated from the previous step. The Bundle 'Start Date' and 'End Date' fields are the period of the validity of the bundle. As a bundle may be comprised of several different data sets, Start date will be a range from either the minimum of the dates in the calendar.txt of all included GTFS feeds or the current date. End date will usually be the maximum date in the calendar.txt of all included GTFS feeds.
+
+The bundle building process begins when start and end dates are entered and 'Build Bundle' button is clicked. Optionally, user can enter an email address on the left, which will result in an email sent once the bundle is built. The UI also displays 'Result Link' which shows the location of bundle build results. A more verbose bundle build progress can be viewed by expanding the 'Bundle Build Progress' field. The output files generated can be downloaded using 'Download as Zip' button on the UI and reviewed locally.
 
 #### Deploy Bundle
 
