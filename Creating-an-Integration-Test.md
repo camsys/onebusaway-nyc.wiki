@@ -22,6 +22,118 @@ Occasionally other source data is combined with the GTFS to aid in inference.  I
 
 Again, name the directory based on the name of the bundle.
 
+# Configure Bundle Build
+If this trace uses a bundle not already configured by the build, add the configuration to
+<pre>onebusaway-nyc/onebusaway-nyc-integration-tests/pom.xml</pre>
+
+In Executions, add an execution as in this example:
+```xml
+                    <execution>
+                        <id>graph-builder-execution-{BUNDLE_NAME}</id>
+                        <phase>pre-integration-test</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <configuration>
+                            <executable>java</executable>
+                            <arguments>
+                                <argument>-Xmx1500m</argument>
+                                <argument>-classpath</argument>
+                                <classpath />
+                                <argument>-Dlog4j.configuration=log4j-stdout.xml</argument>
+                                <argument>-Donebusaway_prefix=${basedir}</argument>
+                                <argument>org.onebusaway.transit_data_federation.bundle.FederatedTransitDataBundleCreatorMain</argument>
+                                <argument>-onlyIfDoesNotExist</argument>
+                                <argument>-additionalResourcesDirectory</argument>
+                                <argument>${basedir}/src/integration-test/resources/bundle</argument>
+                                <argument>${basedir}/src/integration-test/resources/{BUNDLE_NAME}.xml</argument>
+                                <argument>${project.build.directory}/transit-data-bundle/{BUNDLE_NAME}</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+```
+Note that the above references a bundle description file that needs to be created:{BUNDLE_NAME}.xml
+
+Its syntax is below:
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:context="http://www.springframework.org/schema/context"
+    xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd
+        http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-2.5.xsd">
+
+    <!-- Provides support for specifying "${some.java.system.property}" for bean values -->
+    <bean class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer" />
+
+    <bean id="bundle" class="org.onebusaway.transit_data_federation.services.FederatedTransitDataBundle">
+      <property name="path" value="${bundlePath}" />
+    </bean>
+
+    <bean id="nycBundle" class="org.onebusaway.nyc.transit_data_federation.bundle.model.NycFederatedTransitDataBundle">
+      <property name="path" value="${bundlePath}" />
+    </bean>
+
+    <bean id="gtfs-bundles" class="org.onebusaway.transit_data_federation.bundle.model.GtfsBundles">
+        <property name="bundles">
+            <list>
+                <ref bean="gtfs_1" />
+                <ref bean="gtfs_2" />
+            </list>
+        </property>
+    </bean>
+
+    <bean id="gtfs_1" class="org.onebusaway.transit_data_federation.bundle.model.GtfsBundle">
+		<property name="defaultAgencyId" value="MTA" /> 
+        <property name="path" 
+        	value="${onebusaway_prefix}/src/integration-test/resources/bundle/gtfs/{BUNDLE_NAME}/gtfs_1.zip" />
+    </bean>
+    <bean id="gtfs_2" class="org.onebusaway.transit_data_federation.bundle.model.GtfsBundle">
+		<property name="defaultAgencyId" value="MTA" /> 
+        <property name="path" 
+        	value="${onebusaway_prefix}/src/integration-test/resources/bundle/gtfs/{BUNDLE_NAME}/gtfs_2.zip" />
+    </bean>
+
+    <bean id="multiCSVLogger" class="org.onebusaway.nyc.transit_data_federation.bundle.tasks.MultiCSVLogger"/>
+
+    <bean id="clearCSVsTask" class="org.onebusaway.nyc.transit_data_federation.bundle.tasks.ClearCSVTask">
+        <property name="logger" ref="multiCSVLogger"/>
+    </bean>
+    <bean class="org.onebusaway.transit_data_federation.bundle.model.TaskDefinition">
+        <property name="taskName" value="clearCSVsTask" />
+        <property name="afterTaskName" value="gtfs" />
+ 	    <property name="beforeTaskName" value="transit_graph" />
+        <property name="task" ref="clearCSVsTask" />
+    </bean>
+
+    <bean id="checkShapesTask" class="org.onebusaway.nyc.transit_data_federation.bundle.tasks.CheckShapeIdTask">
+        <property name="logger" ref="multiCSVLogger"/>
+    </bean>
+    <bean class="org.onebusaway.transit_data_federation.bundle.model.TaskDefinition">
+        <property name="taskName" value="checkShapesTask" />
+        <property name="afterTaskName" value="clearCSVsTask" />
+ 	    <property name="beforeTaskName" value="transit_graph" />
+        <property name="task" ref="checkShapesTask" />
+    </bean>
+
+<!-- add any external data source integration tasks here -->
+
+<!-- now create a CSV logger to track statistics -->
+    <bean id="summarizeCSVTask" class="org.onebusaway.nyc.transit_data_federation.bundle.tasks.SummarizeCSVTask">
+        <property name="logger" ref="multiCSVLogger"/>
+    </bean>
+    <bean class="org.onebusaway.transit_data_federation.bundle.model.TaskDefinition">
+        <property name="taskName" value="summarizeCSVTask" />
+        <property name="afterTaskName" value="stifLoaderTask" />
+ 	    <property name="beforeTaskName" value="transit_graph" />
+        <property name="task" ref="summarizeCSVTask" />
+    </bean>
+
+</beans>
+
+```
+
+
 # Create test file in location
 Create a Java file that extends AbstractTraceRunner in the following location:
 <pre>onebusaway-nyc/onebusaway-nyc-integration-tests/src/test/java/org/onebusaway/nyc/integration_tests/vehicle_tracking_webapp/cases</pre>
