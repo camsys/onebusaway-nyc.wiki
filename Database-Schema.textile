@@ -81,6 +81,13 @@ obanyc_reporting.YYYY-MM-DD.sql.gz
   </code>
 </pre> 
 
+As part of this process, CSV is generated representing the same dataset.  It follows a similar convention as above:
+<pre>
+  <code>
+obanyc_reporting.YYYY-MM-DD.csv.gz
+  </code>
+</pre> 
+The format of the CSV is a simple enumeration of the database columns in a tab delimited manner.  Here is an example:
 
 h2. Tables
 
