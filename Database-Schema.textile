@@ -89,6 +89,14 @@ obanyc_reporting.YYYY-MM-DD.csv.gz
 </pre> 
 The format of the CSV is a simple enumeration of the database columns in a tab delimited manner.  Here is an example:
 
+<pre>
+  <code>
+data_quality_qualitative_indicator      dest_sign_code  direction_deg   emergency_code  latitude        longitude       manufacturer_data       operator_id_designator  request_id      route_id_designator     run_id_designator       speed   time_received   time_reported   vehicle_agency_designator       vehicle_agency_id       vehicle_id      time_received_index     has_inference   agency_id       archive_time_received   depot_id        distance_along_block    distance_along_trip     inference_is_formal     inferred_block_id       inferred_dest_sign_code inferred_direction_id   inferred_latitude       inferred_longitude      inferred_operator_id    inferred_phase  inferred_route_id       inferred_run_id inferred_status inferred_trip_id        next_scheduled_stop_distance    next_scheduled_stop_id  schedule_deviation      service_date    assigned_run_id
+NULL    6       175.77  NULL    40.632810       -74.127648      XYZ155-600-599 0       498     000     000     -15.0   2012-01-01 05:00:00     2012-01-01 04:59:56     MTA NYCT        2008    4000    NULL    0       NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL
+NULL    4630    128.77  NULL    40.684688       -73.978993      XYZ123456789           4992772                 -30.0   2012-01-01 05:00:00     2012-01-01 04:59:56     MTA NYCT        2008    7572    NULL    0       NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL
+  </code>
+</pre> 
+
 h2. Tables
 
 All the tables and their columns are described in detail in "Database Tables":https://github.com/camsys/onebusaway-nyc/wiki/Database-Tables page.
