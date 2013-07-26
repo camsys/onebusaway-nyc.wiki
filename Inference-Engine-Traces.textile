@@ -6,6 +6,8 @@ This page describes the format of trace files, and the process/guidelines by whi
 
 There are many examples of traces created according to the format and conventions described in this page already in the onebusaway-nyc repository: "https://github.com/camsys/onebusaway-nyc/tree/master/onebusaway-nyc-integration-tests/src/integration-test/resources/traces":https://github.com/camsys/onebusaway-nyc/tree/master/onebusaway-nyc-integration-tests/src/integration-test/resources/traces
 
+To create an integration tests from the trace file, see "Creating an Integration Test":https://github.com/camsys/onebusaway-nyc/wiki/Creating-an-Integration-Test
+
 h1. Trace File Format
 
 Each trace is embodied by a single plain text CSV file, with the columns described below.
@@ -70,3 +72,7 @@ Nevertheless, below are some of the common guidelines for populating the output/
 * Actual_trip_id is rarely used.  Either it is implied by the run or block id in a formal inference case, or is overly specific for informal inference (in which case actual_dsc is preferable, see below).
 * For informal inference, actual_dsc is typically used to constrain the inference to a certain route and direction (since the traces do not explicitly accommodate route_id or direction).
 * Actual_dsc (or trip_id) is typically specified only for trace rows with actual_phase of IN_PROGRESS.  The exception to this would be a trace that specifically enforces when during a layover the Inference Engine changes the inferred trip.
+
+h2. Integration Tests
+
+With a trace created, consider adding it to an integration test to continuously verify the intended behaviour.  See "Creating an Integration Test":https://github.com/camsys/onebusaway-nyc/wiki/Creating-an-Integration-Test
