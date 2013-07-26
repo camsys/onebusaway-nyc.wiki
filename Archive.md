@@ -3,7 +3,8 @@ The archiver's main responsibility is archiving both real time and inference mes
 - The archiver picks up messages on both the Real-Time Queue and the Inference Queue.
 - The archiver queries the TDS for some additional records
 - The archiver does a minimal amount of data manipulation and, using Hibernate, inserts location and inference messages into their respective databases.
-- The archiver hosts an Internal Operational Developer API to the most recent vehicle locations.
+- The archiver hosts an Internal Operational Developer API to the most recent vehicle locations and other operational data (operator ID, etc).
+- The archiver hosts a historical API of similar format to the Internal Operational API, that allows query-able access to the last 30 days of data.
 
 # Time Frames
 
