@@ -50,7 +50,9 @@ public class Trace_{TRACE_NAME}_IntegrationTest extends AbstractTraceRunner {
 For performance reasons, the integration tests are run in a set order.  This minimizes the number of bundle swaps necessary.  Due to this however, new integration tests need to be manually added to the TestSuite. they are not discovered automatically.
 
 To add a new integration tests to the TestSuite, edit 
-<pre>onebusaway-nyc/onebusaway-nyc-integration-tests/src/test/java/org/onebusaway/nyc/integration_tests/TestSuite.java<pre> and add the class to the list of _SuiteClasses_ in the appropriate location.
+<pre>onebusaway-nyc/onebusaway-nyc-integration-tests/src/test/java/org/onebusaway/nyc/integration_tests/TestSuite.java</pre> 
+
+and add the class to the list of _SuiteClasses_ in the appropriate location.
 
 # Run integration tests
 Test that the work you did above passes:
