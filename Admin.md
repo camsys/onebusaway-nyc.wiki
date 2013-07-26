@@ -288,3 +288,40 @@ Again, the above apply _only_ to that first early Sunday morning when the new pi
 
 ## Configurable Values
 Onebusaway-NYC system provides various configuration points that can be set with custom values. These configuration points exist in external configuration files, application contexts as well as Java code. The [Configurable Values](https://github.com/camsys/onebusaway-nyc/wiki/Configurable Values) provides a list of configuration values along with a brief description about them.
+
+## QR Codes
+The admin webapp also provides a convenient user interface for generating QR codes representing a stop code in the onebusaway-nyc-webapp.  Note that this is merely the UI, the QR code functionality is actually provided by TDM webservices.
+
+The user interface provides for:
+
+1. generating a QR code for a single stop
+1. generating a zip file of QR codes based on an input CSV file of stop codes.
+
+1) is simply a convenient way of calling: http://<tdm_url>/api/barcode/getByStopId/<stop-id>
+
+2) POSTs a CSV file to http://<tdm_url>/api/barcode/batchGen.  The CSV format is this:
+
+<pre>
+STOP_ID
+12345
+12346
+</pre>
+
+This results are in a zip file called qrBatch.zip which is of this format:
+<pre>
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+     3354  2013-07-26 13:50   12346.bmp
+     3354  2013-07-26 13:50   12345.bmp
+       98  2013-07-26 13:50   datafile.txt
+---------                     -------
+     6806                     3 files
+</pre>
+
+With datafile.txt looking like this:
+<pre>
+stpattach;12346;12346.bmp;QR Code for stop 12346
+stpattach;12345;12345.bmp;QR Code for stop 12345
+</pre>
+
+
