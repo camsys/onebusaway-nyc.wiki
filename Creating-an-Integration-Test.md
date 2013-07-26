@@ -37,7 +37,7 @@ In Executions, add an execution as in this example:
                         <configuration>
                             <executable>java</executable>
                             <arguments>
-                                <argument>-Xmx1500m</argument>
+                                <argument>-Xmx1500m</argument><!-- larger than this may fail on 32-bit machines -->
                                 <argument>-classpath</argument>
                                 <classpath />
                                 <argument>-Dlog4j.configuration=log4j-stdout.xml</argument>
@@ -46,13 +46,13 @@ In Executions, add an execution as in this example:
                                 <argument>-onlyIfDoesNotExist</argument>
                                 <argument>-additionalResourcesDirectory</argument>
                                 <argument>${basedir}/src/integration-test/resources/bundle</argument>
-                                <argument>${basedir}/src/integration-test/resources/{BUNDLE_NAME}.xml</argument>
+                                <argument>${basedir}/src/integration-test/resources/bundle-{BUNDLE_NAME}.xml</argument>
                                 <argument>${project.build.directory}/transit-data-bundle/{BUNDLE_NAME}</argument>
                             </arguments>
                         </configuration>
                     </execution>
 ```
-Note that the above references a bundle description file that needs to be created:{BUNDLE_NAME}.xml
+Note that the above references a bundle description file that needs to be created:bundle-{BUNDLE_NAME}.xml
 
 Its syntax is below:
 ```xml
