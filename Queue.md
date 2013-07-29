@@ -27,7 +27,7 @@ The above diagram show the progress of the queue data throughout the system.  Th
 
 ![Hamburger](images/hamburger.jpg)
 
-A convenient way to visualize the publish-subscribe model works at each component.  A proposal to make the Inference Engine stateless and load/balanced is included in this [Powerpoint document](images/MPQACurrentAndFuture.pptx).
+A convenient way to visualize the publish-subscribe model works at each component.  A proposal to make the Inference Engine stateless and load/balanced is included in this [Powerpoint PDF document](images/MPQA.pdf).
 
 ## Networking Diagram
 
