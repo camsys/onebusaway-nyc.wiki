@@ -336,7 +336,7 @@ A brief description of the columns for _obanyc_inferredlocation_ is as given bel
 | next_scheduled_stop_distance | Distance to the next scheduled stop in meters |
 | next_scheduled_stop_id | Stop ID (DOT provided Box ID) of next stop according to GTFS. (agency_id_) |
 | schedule_deviation | Deviation from schedule, in seconds. Only present if inference is “formal.” Negative values indicate early, while positive values indicate delays. When Phase indicates a non-revenue move (e.g. “LAYOVER” or “DEADHEAD”) schedule deviation is the time until scheduled departure of the next revenue trip. |
-| service_date | Date which the bus' inferred block is assigned to. Only valid when inference-is-formal is set to FALSE and when bus is in revenue service. This field is formatted as a date and does not permit NULL or N/A values---1/1/1970 should be interpreted as NULL. |
+| service_date | Date which the bus' inferred block is assigned to. This field is formatted as a date and does not permit NULL or N/A values---1/1/1970 should be interpreted as NULL. |
 | time_reported | Timestamp from the original real-time packet |
 | UUID | Generated hash to make this record unique and indexable against realtime records |
 | vehicle_id | Unique id assigned to the vehicle |
@@ -594,49 +594,47 @@ Create Table: CREATE TABLE `obanyc_reporting` (
 A brief description of the columns for _obanyc_reporting_ is as given below.
 
 {background:#ddd}. |_. Column |_. Description |
-| data_quality_qualitative_indicator | An optional indicator for the "quality" of the location/speed data. 4 signifies data not available |
-| dest_sign_code | DSC entered on bus |
-| direction_deg | Direction, in compass degrees (0 is north) |
-| emergency_code | System has detected presence of emergency message from ODK on bus. Only present when “1” (activated). |
-| latitude | Latitude in decimal degrees |
-| longitude | Longitude in decimal degrees |
-| manufacturer_data | The "Terminal ID" with and assigned prefix |
-| operator_id_designator | Pass number entered on bus. Numeric due to constraints imposed by farebox. |
-| request_id | an incremental counter starting at 1 when the terminal powers up |
-| route_id_designator | (deprecated) Route number entered on bus. Numeric due to constraints imposed by farebox. |
-| run_id_designator | (deprecated) Run number entered on bus. Numeric due to constraints imposed by farebox.  |
-| speed | Speed in MPH. Received instantaneously from GPS unit. |
-| time_received | Timestamp from report packet |
-| time_reported | Timestamp when packet received by server |
-| vehicle_agency_designator | Vehicle's agency id |
-| vehicle_agency_id | Agency ID per APTA TCIP |
-| vehicle_id | Unique id assigned to the vehicle |
-| time_received_index | index for efficient querying |
+| data_quality_qualitative_indicator | See "obanyc_cclocationreport":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_cclocationreport |
+| dest_sign_code | See "obanyc_cclocationreport":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_cclocationreport |
+| direction_deg | See "obanyc_cclocationreport":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_cclocationreport |
+| emergency_code | See "obanyc_cclocationreport":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_cclocationreport |
+| latitude | See "obanyc_cclocationreport":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_cclocationreport |
+| longitude | See "obanyc_cclocationreport":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_cclocationreport |
+| manufacturer_data | See "obanyc_cclocationreport":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_cclocationreport |
+| operator_id_designator | See "obanyc_cclocationreport":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_cclocationreport |
+| request_id | See "obanyc_cclocationreport":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_cclocationreport |
+| route_id_designator | See "obanyc_cclocationreport":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_cclocationreport |
+| run_id_designator | See "obanyc_cclocationreport":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_cclocationreport  |
+| speed | See "obanyc_cclocationreport":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_cclocationreport |
+| time_received | See "obanyc_cclocationreport":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_cclocationreport |
+| time_reported | See "obanyc_cclocationreport":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_cclocationreport |
+| vehicle_agency_designator | See "obanyc_cclocationreport":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_cclocationreport |
+| vehicle_agency_id | See "obanyc_cclocationreport":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_cclocationreport |
+| vehicle_id | See "obanyc_cclocationreport":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_cclocationreport |
+| time_received_index | See "obanyc_cclocationreport":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_cclocationreport |
 | has_inference | true if an inference record was matched to the realtime record |
-| agency_id | Agency ID per APTA TCIP |
-| archive_time_received | date when message was received by archive process |
-| depot_id | Depot to which this vehicle is assigned |
-| distance_along_block | distance along block in meters |
-| distance_along_trip | distance along trip in meters |
-| inference_is_formal | Boolean indicating confidence with vehicle inference |
-| inferred_block_id | Block ID is created by CIS during post-processing GTFS and STIF schedule data. |
-| inferred_dest_sign_code | DSC inferred by CIS. |
-| inferred_direction_id | Matches to GTFS. Boolean 0/1 representing two directions of route. |
-| inferred_latitude | Latitude in decimal degrees. |
-| inferred_longitude | Inferred longitude in decimal degrees. |
-| inferred_operator_id | Operator Id inferred by CIS |
-| inferred_phase | Phase inferred by CIS such as IN_PROGRESS, DEADHEAD etc |
-| inferred_route_id | Concatenated GTFS Agency ID and Route ID |
-| inferred_run_id | Run ID (Run Route + Run Number) |
-| inferred_status | Statuses are: DEFAULT: The default, normal status.
-DEVIATED: The vehicle has deviated significantly from its normal route.
-STALLED: The vehicle has not made any forward progress in a particular amount of time. |
-| inferred_trip_id | Trip ID, as presented in GTFS. For non-revenue trips or layovers, this may be the revenue following trip. |
-| next_scheduled_stop_distance | Distance to the next scheduled stop in meters |
-| next_scheduled_stop_id | Stop ID of next stop according to GTFS. |
-| schedule_deviation | Deviation from schedule, in seconds. Only present if inference is “formal.” Negative values indicate early, while positive values indicate delays. When Phase indicates a non-revenue move (e.g. “LAYOVER” or “DEADHEAD”) schedule deviation is the time until scheduled departure of the next revenue trip. |
-| service_date | Date which driver's run is assigned to. Only valid when inference-is-formal is set to FALSE and when bus is in revenue service. This field is formatted as a date and does not permit NULL or N/A values---1/1/1970 should be interpreted as NULL. |
-| assigned_run_id | the run route + run number |
+| agency_id | "obanyc_inferredlocation":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_inferredlocation |
+| archive_time_received | "obanyc_inferredlocation":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_inferredlocation |
+| depot_id | "obanyc_inferredlocation":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_inferredlocation |
+| distance_along_block | "obanyc_inferredlocation":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_inferredlocation |
+| distance_along_trip | "obanyc_inferredlocation":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_inferredlocation |
+| inference_is_formal | "obanyc_inferredlocation":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_inferredlocation |
+| inferred_block_id | "obanyc_inferredlocation":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_inferredlocation |
+| inferred_dest_sign_code | "obanyc_inferredlocation":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_inferredlocation |
+| inferred_direction_id | "obanyc_inferredlocation":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_inferredlocation |
+| inferred_latitude | "obanyc_inferredlocation":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_inferredlocation |
+| inferred_longitude | "obanyc_inferredlocation":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_inferredlocation |
+| inferred_operator_id | "obanyc_inferredlocation":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_inferredlocation |
+| inferred_phase | "obanyc_inferredlocation":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_inferredlocation |
+| inferred_route_id | "obanyc_inferredlocation":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_inferredlocation |
+| inferred_run_id | "obanyc_inferredlocation":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_inferredlocation |
+| inferred_status | "obanyc_inferredlocation":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_inferredlocation |
+| inferred_trip_id | "obanyc_inferredlocation":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_inferredlocation |
+| next_scheduled_stop_distance | "obanyc_inferredlocation":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_inferredlocation |
+| next_scheduled_stop_id | "obanyc_inferredlocation":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_inferredlocation |
+| schedule_deviation | "obanyc_inferredlocation":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_inferredlocation |
+| service_date | "obanyc_inferredlocation":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_inferredlocation |
+| assigned_run_id | "obanyc_inferredlocation":https://github.com/camsys/onebusaway-nyc/wiki/Database%20Tables#obanyc_inferredlocation |
 
 Colums truncated from source table table during the copy:
 
