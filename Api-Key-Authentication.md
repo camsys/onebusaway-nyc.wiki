@@ -5,7 +5,7 @@ At a high level it works like this:
 1. A user requests an API key from the specific agency
 1. An administrator from the agency generates and stores an API key in the OneBusAway user database (via the [API Key Webservice](https://github.com/camsys/onebusaway-nyc/wiki/API-Key-API) ).  The administrator delivers this API key to the user
 1. A user makes an HTTP request using this API key
-1. The system intercepts the request and verifies the API key is valid
+1. The system intercepts the request and verifies the API key is valid (if configured for this resource)
 1. The system ensures this key was not seen since a configurable interval
 1. This system processes the corresponding URL and returns the results
 
