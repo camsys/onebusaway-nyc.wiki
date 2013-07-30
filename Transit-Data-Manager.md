@@ -2,11 +2,11 @@
 The Transit Data Manager is the administrative and configuration center for all components. Its main task is to accept all data inputs (save for the real-time Bus Location Data), post-process them as necessary to open formats where appropriate, and make them available to other components.
 
 The TDM has several areas of responsibility:
-* Administrative API
-* Internal API
-* Bundle building
-* Configuration
-* Service Alert Persistence
+* API key management
+* Centralized Logging
+* Bundle Distribution
+* Centralized Configuration
+* Service Alert Distribution and Persistence
 
 These are accessible via APIs described [here](https://github.com/camsys/onebusaway-nyc/wiki/Interface-Design).
 
@@ -79,7 +79,7 @@ The data model corresponding to service alerts functionaly is provided by OneBus
 
 # Bundle Management
 
-Bundles are staged on S3 in _&lt;bucket_name&gt;/activebundles/&lt;env&gt;_.  The Transit Data Utilty's Deploy Tab is then used to push them to the TDM for serving.
+Bundles are staged on S3 in _&lt;bucket_name&gt;/activebundles/&lt;env&gt;_.  The Administrative User Interface features The Transit Data Bundle Utility's Deploy Tab which is used to push bundles to the TDM for serving.
 
 The TDM places the bundles in _/var/lib/obanyc/bundleservice/activebundles_; this directory is polled for updates.
 
