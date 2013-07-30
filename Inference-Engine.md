@@ -105,7 +105,7 @@ An input implementation used to pull the messages for a single bus only; the res
 Classes that make up the vehicle simulator, which can run logged raw input through the system, or generate simulated vehicles based on the static schedule only. 
 
 ## onebusaway-nyc-transit-data-federation 
-Also known as the Transit Data Service (TDS) is embedded in the inference engine for querying static and realtime data associated with the bundle.  The TDS is internal to the vehicle tracking component; it is not shared with the front-ends which also embedd a TDS.  The front-ends and the vehicle tracking component embedd the TDS for performance and latency reasons, preferring local java calls to the Hessian binary webservice alternative.
+The Transit Data Federation module provides the Java interface known as the Transit Data Service (TDS), which is embedded in the inference engine for querying static and realtime data associated with the bundle.  The TDS is internal to the vehicle tracking component; it is not shared with the front-ends which also embedd a TDS.  The front-ends and the vehicle tracking component embed the TDS for performance and latency reasons, preferring local Java calls to the Hessian binary webservice alternative.
 
 
 # Bundles
