@@ -15,172 +15,169 @@ All configuration points are listed by the modules they belong to.
 
 h2. Admin
 
-{background:#ddd}. |_. Location |_. Key |_. Description |
-| configuration file | admin.senderEmailAddress | Send email address of bundle build results |
-| configuration file | admin.instanceId | Instance id (for eg AWS instance id) of the server instance running admin server |
-| application context | admin.chefRole | Chef role identifier for admin module |
-| application context | bucketName | Directory name having bundle building files |
-| application context | gtfsPath | GTFS files location |
-| application context | stifPath | STIF files location |
-| application context | configPath | Configuration directory |
-| application context | buildPath | The directory where a built bundle is stored |
-| code | WAIT_SECONDS | Time to wait for a response when proxying a request to admin server |
-| code | MAX_PING_COUNT | Number of 5 second pings to wait for admin server to boot |
-| code | MAX_ERRORS | Number of consecutive pings that fail to consider server dead |
-| code | DEFAULT_TDM_URL | Default TDM url to use if url is not injected or configured |
-| code | BUNDLE_RESOURCE | Application context creating 'OneBusAway' services required for bundle building |
-| code | DEFAULT_STIF_CLEANUP_URL | Script location to clean up STIF data |
-| code | DEFAULT_AGENCY | Default agency to use for bundle building |
-| code | DATA_DIR | Directory that stores bundles to be built |
-| code | OUTPUT_DIR | Directory that holds built bundles |
-| code | INPUTS_DIR | Directory that provides GTFS and STIF files to bundle build process |
-| code | DEFAULT_TRIP_TO_DSC_FILE | File providing trip to DSC mappings |
-| code | BUILD_DIR | Directory under output directory that holds built bundles |
-| code | CHUNK_SIZE | Buffer size used when writing files to output stream |
-| code | TRANSIT_FEED | Version of google transit data to download |
-| code | MAX_COUNT | Number of seconds in 5 second increment to poll for bundle build timeout |
-| code | DEFAULT_OPERATIONAL_API_HOST | Default host name to use for operational API if host name is not configured in configuration service on TDM |
-| code | PING_API | API url for remote instance for bundle building |
-| code | LOCAL_HOST | instance id for running admin server locally |
-| code | DEPOT_ID_PATH | Directory that stores depot files |
-| code | DSC_PATH | Directory that stores DSC files |
+{background:#ddd}. |_. Location |_. Key |_. Description |_. Default Value |
+| configuration file | admin.senderEmailAddress | Send email address of bundle build results | |
+| configuration file | admin.instanceId | Instance id (for eg AWS instance id) of the server instance running admin server | |
+| application context | admin.chefRole | Chef role identifier for admin module | |
+| application context | bucketName | Directory name having bundle building files | |
+| application context | gtfsPath | GTFS files location | |
+| application context | stifPath | STIF files location | |
+| application context | configPath | Configuration directory | |
+| application context | buildPath | The directory where a built bundle is stored | |
+| code | WAIT_SECONDS | Time to wait for a response when proxying a request to admin server | 120 |
+| code | MAX_PING_COUNT | Number of 5 second pings to wait for admin server to boot | 60 |
+| code | MAX_ERRORS | Number of consecutive pings that fail to consider server dead | 20 |
+| code | DEFAULT_TDM_URL | Default TDM url to use if url is not injected or configured | http://tdm |
+| code | BUNDLE_RESOURCE | Application context creating 'OneBusAway' services required for bundle building | classpath:org/onebusaway/transit_data_federation/bundle/application-context-bundle-admin.xml |
+| code | DEFAULT_STIF_CLEANUP_URL | Script location to clean up STIF data | https://github.com/camsys/onebusaway-nyc/raw/master/onebusaway-nyc-stif-loader/fix-stif-date-codes.py |
+| code | DEFAULT_AGENCY | Default agency to use for bundle building | MTA |
+| code | DATA_DIR | Directory that stores bundles to be built | data |
+| code | OUTPUT_DIR | Directory that holds built bundles | outputs |
+| code | INPUTS_DIR | Directory that provides GTFS and STIF files to bundle build process | inputs |
+| code | DEFAULT_TRIP_TO_DSC_FILE | File providing trip to DSC mappings | tripToDSCMap.txt |
+| code | BUILD_DIR | Directory under output directory that holds built bundles | builds |
+| code | CHUNK_SIZE | Buffer size used when writing files to output stream | 1024 |
+| code | TRANSIT_FEED | Version of google transit data to download | transitfeed-1.2.11 |
+| code | MAX_COUNT | Number of seconds in 5 second increment to poll for bundle build timeout | 3600 |
+| code | DEFAULT_OPERATIONAL_API_HOST | Default host name to use for operational API if host name is not configured in configuration service on TDM | archive |
+| code | PING_API | API url for remote instance for bundle building | /ping/remote |
+| code | LOCAL_HOST | instance id for running admin server locally | localhost |
+| code | DEPOT_ID_PATH | Directory that stores depot files | depot_id_map |
+| code | DSC_PATH | Directory that stores DSC files | destination_sign_codes |
 
 
 h2. Transit Data Manager (TDM)
 
-{background:#ddd}. |_. Location |_. Key |_. Description |
-| configuration file | tdm.crewAssignmentRefreshInterval | Time in minutes after which crew assignments are refreshed |
-| configuration file | tdm.vehicleAssignmentRefreshInterval | Time in minutes after which vehicle assignments are refreshed |
-| application context | tdm.chefRole | Chef role identifier for TDM module |
-| data sources | cronExpression | Cron expression for persisting UTS and SPEAR data everyday |
-| code | ROUTE | Column index for route column in DSC CSV File |
-| code | DSC | Column index for dsc column in DSC CSV File |
-| code | MESSAGE | Column index for message column in DSC CSV File |
-| code | DIRECTION | Column index for direction column in DSC CSV File |
-| code | DEPOT | Column index for depot column in DSC CSV File |
-| code | TEST_ROUTE_ID | Test route id for service alerts test support |
-| code | ALL_OPERATORS | Constant to add all operators to service alerts list |
-| code | ENVIRONMENT_UNKNOWN | Constant for unknown environment if environment is not configured |
-| code | DEFAULT_BUNDLE_STAGING_DIRECTORY | Default bundle staging directory to use if it is not configured in configuration file |
-| code | DEFAULT_CONFIG_DIRECTORY | Default configuration directory to use if not configured in configuration service when deploying bundles to TDM |
-| code | DEPOT_PATH | Directory of depot id maps on S3. This directory contains depot files |
-| code | DSC_PATH | Directory of destination sign code CSV files on S3 |
-| code | STATUS_STARTED | Constant to indicate bundle deploy start status |
-| code | STATUS_COMPLETE | Constant to indicate bundle deploy complete status |
-| code | STATUS_ERROR | Constant to indicate bundle deploy error status |
-| code | STATUS_STAGING_COMPLETE | Constant to indicate bundle staging complete status |
-| code | DEFAULT_DSC_DIRECTORY | Default DSC directory to use if not configured in configuration file |
-| code | DEFAULT_DEPOT_ID_DIRECTORY | Default depot directory to use if not configured in configuration file |
+{background:#ddd}. |_. Location |_. Key |_. Description |_. Default Value |
+| configuration file | tdm.crewAssignmentRefreshInterval | Time in minutes after which crew assignments are refreshed | |
+| configuration file | tdm.vehicleAssignmentRefreshInterval | Time in minutes after which vehicle assignments are refreshed | |
+| application context | tdm.chefRole | Chef role identifier for TDM module | |
+| data sources | cronExpression | Cron expression for persisting UTS and SPEAR data everyday | |
+| code | ROUTE | Column index for route column in DSC CSV File | 1 |
+| code | DSC | Column index for dsc column in DSC CSV File | 2 |
+| code | MESSAGE | Column index for message column in DSC CSV File | 3 |
+| code | TEST_ROUTE_ID | Test route id for service alerts test support | test route id |
+| code | ALL_OPERATORS | Constant to add all operators to service alerts list | __ALL_OPERATORS__ |
+| code | DEFAULT_BUNDLE_STAGING_DIRECTORY | Default bundle staging directory to use if it is not configured in configuration file | activebundles |
+| code | DEFAULT_CONFIG_DIRECTORY | Default configuration directory to use if not configured in configuration service when deploying bundles to TDM | "" |
+| code | DEPOT_PATH | Directory of depot id maps on S3. This directory contains depot files | depot_id_map |
+| code | DSC_PATH | Directory of destination sign code CSV files on S3 | destination_sign_codes |
+| code | STATUS_STARTED | Constant to indicate bundle deploy start status | in_progress |
+| code | STATUS_COMPLETE | Constant to indicate bundle deploy complete status | complete |
+| code | STATUS_ERROR | Constant to indicate bundle deploy error status | error |
+| code | STATUS_STAGING_COMPLETE | Constant to indicate bundle staging complete status | staging_complete |
+| code | DEFAULT_DSC_DIRECTORY | Default DSC directory to use if not configured in configuration file | destination_sign_codes |
+| code | DEFAULT_DEPOT_ID_DIRECTORY | Default depot directory to use if not configured in configuration file | depot_id_map |
 
 
 h2. Reporting Archiver
 
-{background:#ddd}. |_. Location |_. Key |_. Description |
-| configuration file | operational-api.host | Server name that hosts operational API |
-| configuration file | operational-api.historicalRecordLimit | Maximum number of records returned by operational API |
-| code | MAX_RECORD_LIMIT | Default number of records returned by operational API if not configured in configuration service |
-| code | LOAD_FACTOR | Percentage of maximum capacity after which cache holding real time records expands its size |
-| code | DELAY_THRESHOLD | Maximum delay in milliseconds after which inference queue is considered behind when listening messages |
+{background:#ddd}. |_. Location |_. Key |_. Description |_. Default Value |
+| configuration file | operational-api.host | Server name that hosts operational API | |
+| configuration file | operational-api.historicalRecordLimit | Maximum number of records returned by operational API | |
+| code | MAX_RECORD_LIMIT | Default number of records returned by operational API if not configured in configuration service | 3000 |
+| code | DEFAULT_QUERY_TIMEOUT | Default number of seconds to allow query to process before killing | 600 |
+| code | LOAD_FACTOR | Percentage of maximum capacity after which cache holding real time records expands its size | 0.75 |
+| code | DELAY_THRESHOLD | Maximum delay in milliseconds after which inference queue is considered behind when listening messages | 10000 |
 
 h2. Front End
 
-{background:#ddd}. |_. Location |_. Key |_. Description |
-| configuration file??? | front-end.version | Used for JS and CSS cache breaking |
-| configuration file | display.hideTimeout | Number of seconds after which a bus is hidden from users because of not sending messages |
-| configuration file | display.previousTripFilterDistance | The distance beyond which a bus will be filtered out of SIRI SM calls, when on the previous trip, that the monitored call is on |
-| configuration file | display.googleAnalyticsSiteId | The google analytics site ID used for tracking visits to all interfaces |
-| configuration file | display.googleAdsClientId | The google ads site ID used for ads on the we page |
-| configuration file | display.googleMapsClientId | The google maps site ID used when using the google maps enterprise geocoder and styled maps |
-| configuration file | display.staleTimeout | Number of seconds after which data is considered "stale" because the bus is not sending messages |
-| configuration file | display.googleMapsSecretKey | The google maps secret key used when using the google maps enterprise geocoder and styled maps |
-| configuration file | display.stalledTimeout | Number of minutes after which a bus, if it does not move, is considered to not be making progress |
-| config service | display.mapCenterLat | The center latitude for the map when the page first loads. Must also provide display.mapCenterLon and display.mapZoom |
-| configuration file | display.mapCenterLon | The center longitude for the map when the page first loads. Must also provide display.mapCenterLat and display.mapZoom |
-| configuration file | display.mapZoom | The zoom level for the map when the page first loads. Must also provide display.mapCenterLon and display.mapCenterLat |
-| ??? | createAPIKey | A boolean indicating whether or not to create an 'OBANYC' API key on context initialization |
+{background:#ddd}. |_. Location |_. Key |_. Description |_. Default Value |
+| provided by build | front-end.version | Used for JS and CSS cache breaking | |
+| configuration file | display.hideTimeout | Number of seconds after which a bus is hidden from users because of not sending messages | |
+| configuration file | display.previousTripFilterDistance | The distance beyond which a bus will be filtered out of SIRI SM calls, when on the previous trip, that the monitored call is on | |
+| configuration file | display.googleAnalyticsSiteId | The google analytics site ID used for tracking visits to all interfaces | |
+| configuration file | display.googleAdsClientId | The google ads site ID used for ads on the we page | |
+| configuration file | display.googleMapsClientId | The google maps site ID used when using the google maps enterprise geocoder and styled maps | |
+| configuration file | display.staleTimeout | Number of seconds after which data is considered "stale" because the bus is not sending messages | |
+| configuration file | display.googleMapsSecretKey | The google maps secret key used when using the google maps enterprise geocoder and styled maps | |
+| configuration file | display.stalledTimeout | Number of minutes after which a bus, if it does not move, is considered to not be making progress | |
+| config service | display.mapCenterLat | The center latitude for the map when the page first loads. Must also provide display.mapCenterLon and display.mapZoom | |
+| configuration file | display.mapCenterLon | The center longitude for the map when the page first loads. Must also provide display.mapCenterLat and display.mapZoom | |
+| configuration file | display.mapZoom | The zoom level for the map when the page first loads. Must also provide display.mapCenterLon and display.mapCenterLat | |
+| configuration file | createAPIKey | A boolean indicating whether or not to create an 'OBANYC' API key on context initialization | |
 
 h2. Inference Engine (IE)
 
-{background:#ddd}. |_. Location |_. Key |_. Description |
-| configuration file | inference-engine.outputQueuePort | Port number on which, inference engine connects with output queue for putting processed messages |
-| configuration file | inference-engine.inputQueuePort | Port number on which, inference engine connects to input queue for processing inbound messages |
-| configuration file | inference-engine.inputQueueName | Name of the queue from which, inference engine reads inbound messages |
-| configuration file | inference-engine.outputQueueHost | Server that hosts output queue for inference engine |
-| configuration file | inference-engine.inputQueueHost | Server that hosts input queue for inference engine |
-| configuration file | inference-engine.outputQueueName | Name of the queue on which, inference engine puts processed messages |
-| code | VehicleStateLibrary._layoverStopDistance | How close a bus needs to be to the layover location to be eligible for layover status. (Subject to other layover constraints--e.g. last stop of assigned trip) |
-| code | VehicleStateLibrary._offBlockDistance | How close a bus needs to be to the block to be considered serving that block. |
-| code | VehicleStateLibrary._terminalSearchRadius | Distance from first/last stop to be considered at a terminal. Checks all trips first/last stops. |
-| code | VehicleInferenceInstance._automaticResetWindow | When updates between records exceed this time, the inference process is reset automatically. |
-| code | ParticleFactoryImpl._initialNumberOfParticles | The number of particles that should be proposed initially. |
-| code | MotionModelImpl._motionThreshold | Meters the bus needs to move to be considered in motion. |
-| code | MotionModelImpl._essNoRunInfoTransitionThreshold | The effective sample size below which resampling will occur when no run info is available. |
-| code | MotionModelImpl._essRunInfoTransitionThreshold | The effective sample size below which resampling will occur when run information is available. |
-| code | JourneyStateTransitionModel._remainingTripDistanceDetourCutoff | The minimum-required distance left on the trip to be eligible for detour state. |
-| code | JourneyStateTransitionModel.LAYOVER_WAIT_TIME | The number of seconds which a vehicle cannot move to be eligible for layover status. |
-| code | BlockStateTransitionModel._blockDistanceTravelScale | Given a potential distance to travel in physical / street-network space, a fudge factor that determines how far ahead we will look along the block of trips in distance to travel. |
-| code | BlockStateTransitionModel.distanceToTravel | The minimum distance to look ahead along the blocks when generating block state proposals. |
-| code | BlockStateService._tripSearchRadius | Distance in meters to search around the current lat/long for blocks. |
-| code | BlockStateService._tripSearchTimeAfterLastStop | Time in ms to search after the last stop time on the trip, compared against the search time, to determine whether the trip is active. |
-| code | BlockStateService._tripSearchTimeBeforeFirstStop | Time in ms to search before the first stop time on the trip, compared against the search time, to determine whether the trip is active. |
-| code | BlockStateService._oppositeDirMoveCutoff | If the distance moved backwards exceeds this number, the bus is not considered to have moved backwards (i.e. no check is made against orientation to verify). |
-| code | BlockStateService._requireDSCImpliedRoutes | Set this field to true if you want to require snapped states match the DSC implied Route. |
-| code | BlockStateService._requireRunMatchesForNullDSC | Set this field to true if you want to only allow snapping to best fuzzy or operator assigned runs, when no valid DSC is available. |
-| code | BlockStateSamplingStrategyImpl._nearbyTripSigma | Scoring of trips given distance away (meters). |
-| code | BlockStateSamplingStrategyImpl._scheduleDeviationSigma | Scoring of trips based on schedule deviation (seconds) |
-| code | BlocksFromObservationServiceImpl._tripSearchTimeBeforeFirstStop | Search window for active trips: slop before the start of the trip (ms). |
-| code | BlocksFromObservationServiceImpl._tripSearchTimeAfterLastStop | Search window for active trips: slop after the end of the trip (ms). |
-| code | ParticleFilter._resampleThreshold | Effective sample size, below which resampling will occur. |
-| code | ParticleFilter._debugEnabled | Keeps debugging information in memory. |
-| code | ParticleFilter._maxLikelihoodParticle | Flag for option to use the maximum likelihood particle as reported result. (as opposed to the most likely particle within the most likely phase/trip pair) |
+{background:#ddd}. |_. Location |_. Key |_. Description |_. Default Value |
+| configuration file | inference-engine.outputQueuePort | Port number on which, inference engine connects with output queue for putting processed messages | |
+| configuration file | inference-engine.inputQueuePort | Port number on which, inference engine connects to input queue for processing inbound messages | |
+| configuration file | inference-engine.inputQueueName | Name of the queue from which, inference engine reads inbound messages | |
+| configuration file | inference-engine.outputQueueHost | Server that hosts output queue for inference engine | |
+| configuration file | inference-engine.inputQueueHost | Server that hosts input queue for inference engine | |
+| configuration file | inference-engine.outputQueueName | Name of the queue on which, inference engine puts processed messages | |
+| code | VehicleStateLibrary._layoverStopDistance | How close a bus needs to be to the layover location to be eligible for layover status. (Subject to other layover constraints--e.g. last stop of assigned trip) | 400 |
+| code | VehicleStateLibrary._offBlockDistance | How close a bus needs to be to the block to be considered serving that block. | 1000 |
+| code | VehicleStateLibrary._terminalSearchRadius | Distance from first/last stop to be considered at a terminal. Checks all trips first/last stops. | 150 |
+| code | VehicleInferenceInstance._automaticResetWindow | When updates between records exceed this time, the inference process is reset automatically. (milliseconds) |  20 minutes |
+| code | ParticleFactoryImpl._initialNumberOfParticles | The number of particles that should be proposed initially. | 200 |
+| code | MotionModelImpl._motionThreshold | Meters the bus needs to move to be considered in motion. | 20 |
+| code | MotionModelImpl._essNoRunInfoTransitionThreshold | The effective sample size below which resampling will occur when no run info is available. | 0.60 |
+| code | MotionModelImpl._essRunInfoTransitionThreshold | The effective sample size below which resampling will occur when run information is available. | 0.65 |
+| code | JourneyStateTransitionModel._remainingTripDistanceDetourCutoff | The minimum-required distance left on the trip to be eligible for detour state. | 280 |
+| code | JourneyStateTransitionModel.LAYOVER_WAIT_TIME | The number of seconds which a vehicle cannot move to be eligible for layover status. | 120 |
+| code | BlockStateService._tripSearchRadius | Distance in meters to search around the current lat/long for blocks. | 60 |
+| code | BlockStateService._tripSearchTimeAfterLastStop | Time in ms to search after the last stop time on the trip, compared against the search time, to determine whether the trip is active. | 5 hours |
+| code | BlockStateService._tripSearchTimeBeforeFirstStop | Time in ms to search before the first stop time on the trip, compared against the search time, to determine whether the trip is active. | 5 hours |
+| code | BlockStateService._oppositeDirMoveCutoff | If the distance moved backwards exceeds this number, the bus is not considered to have moved backwards (i.e. no check is made against orientation to verify). | 10 |
+| code | BlockStateService._requireDSCImpliedRoutes | Set this field to true if you want to require snapped states match the DSC implied Route. | true |
+| code | BlockStateService._requireRunMatchesForNullDSC | Set this field to true if you want to only allow snapping to best fuzzy or operator assigned runs, when no valid DSC is available. | true |
+| code | BlockStateService._maximumDetourDistanceInMeters | Maximum distance in meters a bus can be away from a  route geometry and still be eligible for detour status | 600 |
+| code | BlocksFromObservationServiceImpl._tripSearchTimeBeforeFirstStop | Search window for active trips: slop before the start of the trip (ms). | 60 minutes |
+| code | BlocksFromObservationServiceImpl._tripSearchTimeAfterLastStop | Search window for active trips: slop after the end of the trip (ms). | 30 minutes |
+| code | ParticleFilter._resampleThreshold | Effective sample size, below which resampling will occur. | 0.75 |
+| code | ParticleFilter._debugEnabled | Keeps debugging information in memory. | false |
+| code | ParticleFilter._maxLikelihoodParticle | Flag for option to use the maximum likelihood particle as reported result. (as opposed to the most likely particle within the most likely phase/trip pair) | false |
 
 h2. Transit Data Service (TDS)
 
-{background:#ddd}. |_. Location |_. Key |_. Description |
-| configuration file | tds.inputQueueName | Name of the queue, from which transit data service reads inbound messages |
-| configuration file | tds.inputQueuePort | Port number on which, transit data service connects to input queue for processing messages |
-| configuration file | tds.inputQueueHost | Server that hosts input queue for transit data service |
-| code | BUFFER_SIZE | Buffer size when reading records from STIF file |
-| code | INFERENCE_PROCESSING_THREAD_WAIT_TIMEOUT_IN_SECONDS | Time in seconds to wait for inference threads to exit |
-| code | _fileDownloadRetries | Number of retries for downloading a file from TDM |
-| code | SCHEDULE_WINDOW_BEFORE | Lower bound in milliseconds of schedule window for schedule service |
-| code | SCHEDULE_WINDOW_AFTER | Upper bound in milliseconds of schedule window for schedule service |
-| code | DESTINATION_SIGN_CODE_DATA | Constant for refreshing dsc data when changing bundle on TDM |
-| code | TERMINAL_DATA | Constant for refreshing terminal data when changing bundle on TDM |
-| code | RUN_DATA | Constant for refreshing dsc data when changing bundle on TDM |
+{background:#ddd}. |_. Location |_. Key |_. Description |_. Default Value |
+| configuration file | tds.inputQueueName | Name of the queue, from which transit data service reads inbound messages | |
+| configuration file | tds.inputQueuePort | Port number on which, transit data service connects to input queue for processing messages | |
+| configuration file | tds.inputQueueHost | Server that hosts input queue for transit data service | |
+| code | BUFFER_SIZE | Buffer size when reading records from STIF file | 4096 |
+| code | INFERENCE_PROCESSING_THREAD_WAIT_TIMEOUT_IN_SECONDS | Time in seconds to wait for inference threads to exit | 60 |
+| code | _fileDownloadRetries | Number of retries for downloading a file from TDM | 2 |
+| code | SCHEDULE_WINDOW_BEFORE | Lower bound in milliseconds of schedule window for schedule service (milliseconds) | 15 minutes |
+| code | SCHEDULE_WINDOW_AFTER | Upper bound in milliseconds of schedule window for schedule service (milliseconds) | 60 minutes |
+| code | NON_REVENUE_MOVE_DATA | Constant for refreshing non revenue moves data when changing bundle on TDM | __non_revenue_moves_data |
+| code | NON_REVENUE_STOP_DATA | Constant for refreshing non revenue stop data when changing bundle on TDM | __non_revenue_stop_data |
+| code | DESTINATION_SIGN_CODE_DATA | Constant for refreshing dsc data when changing bundle on TDM | __dsc_data |
+| code | TERMINAL_DATA | Constant for refreshing terminal data when changing bundle on TDM | __terminal_data |
+| code | RUN_DATA | Constant for refreshing dsc data when changing bundle on TDM | __run_data |
 
 h2. SMS
 
-{background:#ddd}. |_. Location |_. Key |_. Description |
-| code | MAX_SMS_CHARACTER_COUNT | Maximum number of characters allowed in a SMS |
-| code | HTMLIZE_NEWLINES | Indicates whether service alert message descriptions should have html line breaks |
-| code | SESSION_RESET_WINDOW_IN_SECONDS | Time in seconds after which session is reset |
+{background:#ddd}. |_. Location |_. Key |_. Description |_. Default Value |
+| code | MAX_SMS_CHARACTER_COUNT | Maximum number of characters allowed in a SMS | 160 |
+| code | HTMLIZE_NEWLINES | Indicates whether service alert message descriptions should have html line breaks | false |
+| code | SESSION_RESET_WINDOW_IN_SECONDS | Time in seconds after which session is reset | 20 minutes |
 
 
 h2. OneBusAway NYC API
 
-{background:#ddd}. |_. Location |_. Key |_. Description |
-| code | V1 | Version no. 1 of NYC API |
-| code | V2 | Version no. 2 of NYC API |
-| code | NO_VERSION | Constant to indicate no version is specified for API |
-| code | DEFAULT_SEARCH_RADIUS_WITH_QUERY | Default search radius if radius is not present in the client request |
-| code | DEFAULT_SEARCH_RADIUS_WITHOUT_QUERY | Default search radius when radius and query fields are not present in the client request |
-| code | MAX_BOUNDS_RADIUS | Maximum search radius when searching trips for location |
-| code | MISSING_REQUIRED_FIELD | Message given by Struts validator if a required field is missing |
-| code | INVALID_FIELD_VALUE | Error message given by Struts validator if a field has invalid value |
-| code | RESPONSE_OK | Response code if request is executed successfully by the server |
-| code | RESPONSE_INVALID_ARGUMENT | Response code if there are validation errors when processing the request |
-| code | RESPONSE_UNAUTHORIZED | Response code if the user is not authorized to use the API |
-| code | RESPONSE_RESOURCE_NOT_FOUND | Response code when resource is not found on the server |
-| code | RESPONSE_OUT_OF_SERVICE_AREA | Response code for out of service area |
-| code | RESPONSE_SERVICE_EXCEPTION | Response code if there is an internal server error when processing the request |
+{background:#ddd}. |_. Location |_. Key |_. Description |_. Default Value |
+| code | V1 | Version no. 1 of NYC API | 1 |
+| code | V2 | Version no. 2 of NYC API | 2 |
+| code | NO_VERSION | Constant to indicate no version is specified for API | -999 |
+| code | DEFAULT_SEARCH_RADIUS_WITH_QUERY | Default search radius if radius is not present in the client request | 10000 |
+| code | DEFAULT_SEARCH_RADIUS_WITHOUT_QUERY | Default search radius when radius and query fields are not present in the client request | 500 |
+| code | MAX_BOUNDS_RADIUS | Maximum search radius when searching trips for location | 20000 |
+| code | MISSING_REQUIRED_FIELD | Message given by Struts validator if a required field is missing | missingRequireField |
+| code | INVALID_FIELD_VALUE | Error message given by Struts validator if a field has invalid value | invalidFieldValue |
+| code | RESPONSE_OK | Response code if request is executed successfully by the server | 200 |
+| code | RESPONSE_INVALID_ARGUMENT | Response code if there are validation errors when processing the request | 400 |
+| code | RESPONSE_UNAUTHORIZED | Response code if the user is not authorized to use the API | 401 |
+| code | RESPONSE_RESOURCE_NOT_FOUND | Response code when resource is not found on the server | 404 |
+| code | RESPONSE_OUT_OF_SERVICE_AREA | Response code for out of service area | 440 |
+| code | RESPONSE_SERVICE_EXCEPTION | Response code if there is an internal server error when processing the request | 500 |
 
 
 h2. Queue Manager
 
-{background:#ddd}. |_. Location |_. Key |_. Description |
-| code | PUBLISHER_KEY | Publisher key of bhs queue |
-| code | DEFAULT_BHS_QUEUE | Default queue topic if none configured |
-| code | DEFAULT_PROTOCOL | Default queue protocol if none configured |
-| code | DEFAULT_HOST | Default queue host if none configured |
-| code | DEFAULT_PORT | Default queue port if none configured |
+{background:#ddd}. |_. Location |_. Key |_. Description |_. Default Value |
+| code | PUBLISHER_KEY | Publisher key of bhs queue | bhs_publisher |
+| code | DEFAULT_BHS_QUEUE | Default queue topic if none configured | bhs_queue |
+| code | DEFAULT_PROTOCOL | Default queue protocol if none configured | tcp |
+| code | DEFAULT_HOST | Default queue host if none configured | * |
+| code | DEFAULT_PORT | Default queue port if none configured | 5563 |
