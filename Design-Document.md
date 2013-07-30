@@ -112,7 +112,7 @@ The Front-end CIS component consumes inferred messages from the queue, maintains
 
 #### Transit data service
 
-The Transit Data Service is the component which consumes inferred messages, maintains current information on all known buses, and uses that information to answer queries from end users (via the presentation components listed below).
+The Transit Data Service is the component which consumes inferred messages, maintains current information on all known buses, and uses that information to answer queries from end users (via the presentation components listed below).  The Transit Data Service refers to the Java interface that provides the API.  This API is part of the Transit Data Federation module, which has a broader concern of providing data in a federated nature, potentially answering from multiple data sources across geographic boundaries.  The Transit Data Federation Webapp is the module that deploys to a web application to exposes these web services.
 
 #### Desktop web application
 
