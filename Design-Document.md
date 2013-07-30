@@ -110,6 +110,8 @@ The Front-end CIS component consumes inferred messages from the queue, maintains
 1. SIRI Developer API requests
 1. OBA API requests
 
+All API requests require API keys for access, as described in [API Key Authentication].
+
 #### Transit Data Federation
 
 The Transit Data Federation module provides the Java API known as the Transit Data Service which consumes inferred messages, maintains current information on all known buses, and uses that information to answer queries from end users (via the presentation components listed below).  The Transit Data Federation module has a broader concern of providing data in a federated nature, potentially answering from multiple data sources across geographic boundaries.  The Transit Data Federation Webapp provides a thin wrapper that deploys to a web application to expose these web services.  The Transit Data Federation need not be deployed as a web application however, it can be embedded in another module as it is with the Inference Engine.
