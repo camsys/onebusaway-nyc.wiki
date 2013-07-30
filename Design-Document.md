@@ -110,7 +110,7 @@ The Front-end CIS component consumes inferred messages from the queue, maintains
 1. SIRI Developer API requests
 1. OBA API requests
 
-All API requests require API keys for access, as described in [API Key Authentication].
+All API requests require API keys for access, as described in [API Key Authentication](Api Key Authentication).
 
 #### Transit Data Federation
 
