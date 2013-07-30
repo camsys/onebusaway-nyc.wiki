@@ -10,8 +10,8 @@ The Inbound interfaces refer to inputs into the system. These include:
 # [[DSC-Data|Destination Sign Code Data]]; mapping headsign to code and route number
 # [[Pullouts-Data|Pullouts Data]]; Linking buses to runs, blocks, and operators
 # [[Service Alert Data|Service Alert Data]]; Service Interface for Real-time Data (SIRI) is currently used to describe service alerts (interruptions to service both scheduled and instantaneous)
-# [[Real-time Bus Data|TCIP Bus Message]]; Transit Communication Interface Profiles (TCIP), used to describe the real-time bus messages input into the system and placed on the real-time queue. 
-# [[Inferred Bus Data|Inference Data]]; a JSON serialization of the java objects describing the inference engine results, as placed on the inference queue.
+# [[Real-time Bus Data|TCIP Bus Message]]; Transit Communication Interface Profiles (TCIP), used to describe the real-time bus messages input into the system and placed on the real-time queue. The real-time Enterprise Queue is implemented as a ZeroMQ socket publishing on port 5564 as shown on the [[Queue Data Flow Diagram|https://github.com/camsys/onebusaway-nyc/wiki/Queue#data-flow]]
+# [[Inferred Bus Data|Inference Data]]; a JSON serialization of the Java objects describing the inference engine results, as placed on the inference queue.  The inference Enterprise Queue is implemented as a ZeroMQ socket publishing on port 5567 as shown on the [[Queue Data Flow Diagram|https://github.com/camsys/onebusaway-nyc/wiki/Queue#data-flow]]
 
 The Outbound interfaces refer to RESTful-like services that allow data retrieval from the system, including both real-time and historical perspectives:
 # App Services
