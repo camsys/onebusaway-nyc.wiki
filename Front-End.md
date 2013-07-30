@@ -179,6 +179,10 @@ Examples:
 
 The onebusaway-nyc-transit-data-federation-*webapp* exposes all of the above via Hessian so that multiple front-end webapps (e.g. nyc-webapp and nyc-sms-webapp) can all connect to one running instance and avoid the requirement to have multiple bundles loaded into memory at once. 
 
+# Display Logic
+
+The above User Interfaces remain consistent with respect to displaying formal vs. informal bus information.  This logic is described in [User Interface String Display Logic](https://github.com/camsys/onebusaway-nyc/wiki/User-Interface-String-Display-Logic)
+
 # High Availability
 
 The front-end is designed to scale linearly by adding instances as user demand increases.  As such, it works nicely behind a load balancer, especially in auto-scaling situations.  The SMS session state provides a slight hiccup, being the exception to the otherwise stateless APIs that make up the front-end.  For this exception alone, [memcahced](http://memcached.rog/) is required to share session state across instances.  Sticky-session load-balancers can reduce the need for memcached.
