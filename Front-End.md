@@ -166,7 +166,7 @@ The transit data service can reference the bundle to provide:
 
 
 ##### onebusaway-nyc-transit-data-federation-webapp
-The onebusaway-nyc-transit-data-federation is a collection of transit data services that are an overlay over the existing OBA core services. These are things that are imagined to be NYC specific, that may be merged into OBA core in the future depending on community appetite. 
+The onebusaway-nyc-transit-data-federation is a collection of transit data services that are an overlay over the existing OBA core services. These are things that are imagined to be NYC specific, that may be merged into OBA core in the future depending on community appetite. The webapp portion provides a thin wrapper allowing the transit data federation to be deployed to a Java web container, this exposing the Transit Data Service as webservices.
 
 Examples:
 * Bundle switching service: switches bundles when the currently loaded one expires.
