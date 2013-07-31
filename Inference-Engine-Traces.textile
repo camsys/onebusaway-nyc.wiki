@@ -39,8 +39,8 @@ These are the columns that define the expected outputs of the Inference Engine. 
 | actual_trip_id | Trip ID, fully agency-qualified | Optional | MTA NYCT_JG_C3-Weekday-SDon-080200_B35_27 | |
 | actual_block_id | Block ID, fully agency-qualified | Optional | MTA NYCT_JG_C3-Weekday-SDon_E_JG_46920_B35-27  | |
 | actual_dsc | Destination Sign Code | Optional | 4630 | |
-| actual_phase | Operational Phase (see "Inference Engine page":Inference Engine) | Optional | IN_PROGRESS | Also supports prefixes (e.g. "LAYOVER_" meaning any layover phase) and/or multiple values separated by "+" character (e.g. "IN_PROGRESS+LAYOVER_") |
-| actual_status | Operational Status (see "Inference Engine page":Inference Engine) | Optional | default | Also supports multiple values separated by '+' character (e.g. "default+stalled") |
+| actual_phase | Operational Phase (see "Inference Engine page":Inference%20Engine) | Optional | IN_PROGRESS | Also supports prefixes (e.g. "LAYOVER_" meaning any layover phase) and/or multiple values separated by "+" character (e.g. "IN_PROGRESS+LAYOVER_") |
+| actual_status | Operational Status (see "Inference Engine page":Inference%20Engine) | Optional | default | Also supports multiple values separated by '+' character (e.g. "default+stalled") |
 
 h1. Creating Traces
 
