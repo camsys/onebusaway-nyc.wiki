@@ -14,7 +14,7 @@ Go to [create a trace](https://github.com/camsys/onebusaway-nyc/wiki/Inference%2
 If the bundle was build with the onebusaway-nyc-admin-webapp, the inputs directory of the bundle associated with this trace will contain the original GTFS.  Place the GTFS in a directory named after the bundle ({BUNDLE_NAME}) in this directory:
 <pre>onebusaway-nyc/onebusaway-nyc-integration-tests/src/integration-test/resources/bundle/gtfs</pre>
 
-You may pair down the GTFS to what is appropriate to increase the speed of the integration test.
+You may pare down the GTFS to what is appropriate to increase the speed of the integration test.
 
 # Add external source data
 Occasionally other source data is combined with the GTFS to aid in inference.  If any external data is required, add it in a subdirectory of 
