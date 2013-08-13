@@ -2,43 +2,47 @@ The configuration service acts as a central repository for all runtime configura
 
 ===Call===
 {|
-!Intent !! Call !! Example
+!Intent !! Call
 |-
-|Set a Configuration Value ||<code> /api/config/(component)/(key)/set </code> ||{"config":{"value":"teeth"}}
+|Set a Configuration Value ||<code> /api/config/(component)/(key)/set </code>
 |-
-|Get all stored values|| <code> /api/config/list </code> || See Response Section
+|Get all stored values|| <code> /api/config/list </code>
 |-
-|Get all stored values by component || <code> /api/config/(component)/list </code> || See Response Section
+|Get all stored values by component || <code> /api/config/(component)/list </code>
 |-
-|Get a stored value by component, key || <code> /api/config/(component)/(key) /get </code> || See Response Section
+|Get a stored value by component, key || <code> /api/config/(component)/(key) /get </code>
 |-
 |}
-===Response===
-For the "Get" calls:
+===Examples===
+=====For "Get" calls=====( example from http://tdm.dev.obanyc.com/api/config/tdm/list ) :
  {
- "config":[
- {
-     "value":"20",
-     "key":"tdm.crewAssignmentRefreshInterval",
-     "description":null,
-     "valueType":"String",
-     "units":"minutes",
-     "component":"tdm",
-     "updated":null
- },
- {
-     "value":"30",
-     "key":"tdm.vehicleAssignmentRefreshInterval",
-     "description":null,
-     "valueType":"String",
-     "units":"minutes",
-     "component":"tdm",
-     "updated":null
- },
- ],
- "status":"OK"
+    "status":"OK","message-text":null,
+    "config": [
+    {
+       "component":"tdm",
+       "key":"tdm.crewAssignmentRefreshInterval",
+       "value":"500",
+       "units":null,
+       "value-type":"String",
+       "description":null,
+       "updated":"2013-08-13T10:15:38-04:00"
+    },
+    {
+       "component":"tdm",
+       "key":"tdm.vehicleAssignmentRefreshInterval",
+       "value":"900",
+       "units":null,
+       "value-type":"String",
+       "description":null,
+       "updated":"2013-04-30T12:08:43-04:00"
+    }
+    ]
  }
-
+=====For "Set" calls:=====
+To modify the value for "tdm.crewAssignmentRefreshInterval" from the command line, insert:
+ curl -X POST -d @file2468 http://tdm.dev.obanyc.com/api/config/tdm/tdm.crewAssignmentRefreshInterval/set --header "Content-Type:application/json"
+where the sample file (file2468) may contain the following change in config value:
+ {"config":{"value":"800"}}
 ====Notes:====
 * Value is the only required field in the content of the set post. If others are omitted they will be set as null, or String in the case of valuetype.
 * Although component and key may be included in the content, they will be overwritten by the values included in the URL.
