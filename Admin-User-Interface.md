@@ -86,7 +86,7 @@ The user interface for validating bundle looks like this
 
 ![Validate Bundle page](images/screenshots/admin/bundle-validate.png)
 
-Validation process can be started by entering bundle name in the text box and then clicking 'Validate' button. A useful convention to for bundle name is "General Data Set Name"_"Release Number"_"Build_Number" (e.g 2013Sept_AllCity_r01_b01).  
+Validation process can be started by entering bundle name in the text box and then clicking 'Validate' button. A useful convention for bundle name is "General Data Set Name"_"Release Number"_"Build_Number" (e.g 2013Sept_AllCity_r01_b01).  
 
 The validation progress can be viewed by expanding 'Validation Progress' list. The process displays a list of generated .html files on the page once the validation process finishes successfully.
 
