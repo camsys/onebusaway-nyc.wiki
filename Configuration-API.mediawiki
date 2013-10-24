@@ -43,6 +43,12 @@ To modify the value for "tdm.crewAssignmentRefreshInterval" from the command lin
  curl -X POST -d @file2468 http://tdm.dev.obanyc.com/api/config/tdm/tdm.crewAssignmentRefreshInterval/set --header "Content-Type:application/json"
 where the sample file (file2468) may contain the following change in config value:
  {"config":{"value":"800"}}
+
+Another example for setting "tds.timePredictionQueueHost" to "queue.dev.obanyc.com":
+curl -X POST -d @file3647 http://tdm.dev.obanyc.com/api/config/tds/tds.timePredictionQueueHost/set --header "Content-Type:application/json"
+where the sample file (file3647) contains:
+{"config":{"value":"queue.dev.obanyc.com"}}
+
 ===Notes:===
 * Value is the only required field in the content of the set post. If others are omitted they will be set as null, or String in the case of valuetype.
 * Although component and key may be included in the content, they will be overwritten by the values included in the URL.
