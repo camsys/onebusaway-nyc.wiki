@@ -26,7 +26,7 @@ This API returns the last known information of a bus, combining the TCIP-JSON [[
 |bounding box in lat/lon (min_lon, min_lat, max_lon, max_lat).  any bus whose lat/lon *or* inferred_lat_lon fall w/in that bbox should be returned.
 |}
 example with options
-<code>(archive component URL)/api/record/last-known/list?depot-id=<depot-id>&inferred-phase=<inferred-phase>&inferred-route-id=<inferred-route-id>&bbox=<min lon, min lat, max lon, max lat coordinates></code>
+<code>(archive component URL)/api/record/last-known/list?depot-id=<depot-id>&bbox=<min lon, min lat, max lon, max lat></code>
 
 ===Call (single vehicles)===
 <code>(archive component URL)/api/record/last-known/vehicle/<vehicle_id></code>
