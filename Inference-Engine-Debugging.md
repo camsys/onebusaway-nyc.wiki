@@ -12,10 +12,22 @@ The best examples of debugging exist in the integration tests, and the bundles a
 1. Copy the built bundles to the location the vehicle-tracking-webapp expects them:
     <pre>sudo mkdir -r /var/lib/obanyc/oba-bundle && sudo chown dev:dev /var/lib/obanyc/oba-bundle && cp -r ~/src/onebusaway-nyc/onebusaway-nyc-integration-tests/target/transit-data-bundle/* /var/lib/obanyc/oba-bundle/</pre>
 1. Right-click on onebusaway-nyc-vehicle-tracking-webapp, select Maven, and add the profile "local-ie-testing", click apply
-1. Right-click on onebusaway-nyc-vehicle-tracking-webapp, select Run-as, Run On Server (assuming you have tomcat installed, and configured with the proper memory args)
+1. (This assumes tomcat-eclipse integration)  Open the properties and then launch configuration of Tomcat.  Add the following to the arguments:
+    <pre>-Dorg.onebusaway.webapp.port=8080 -Dorg.onebusaway.transit_data_federation_webapp.port=8080 -Xmx6096m -XX:MaxPermSize=256m</pre>
+1. Right-click on onebusaway-nyc-vehicle-tracking-webapp, select Run-as, Run On Server 
+
+## Running SIRI Integrations Tests
+
+**Skip this section if you are running a typical integration test.**  SIRI tests introduce a dependency on the NYC webapp.
+
+1. Edit to onebusaway-nyc-webapp/src/main/resources/org/onebusaway/nyc/webapp/application-context-webapp.xml, changing the create api key value from OBANYC to TEST
+    <pre>property name="key" value="TEST"</pre>
+1. Right-click on onebusaway-nyc-webapp, select Maven, and add the profile "local-ie", click apply.
+1. Right-click on onebusaway-nyc-webapp, select Run-as, Run On Server.
+
 
 ## Loading a Trace
-1. A browser should popup.  If not, browse to http://localhost:8080/onebusway-nyc-vehicle-tracking-webapp
+1. Browse to http://localhost:8080/onebusway-nyc-vehicle-tracking-webapp
 1. Click Bundle Status
 1. Select 2012September_Bronx_r10_b03 from the bundle drop down list and click "Change Bundle..."
 1. Browse back to http://localhost:8080/onebusway-nyc-vehicle-tracking-webapp
