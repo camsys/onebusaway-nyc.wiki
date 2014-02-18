@@ -26,4 +26,31 @@ Create /var/lib/obanyc/config.json
  ]
 }
 ```
-
+## Server configuration
+Add this to your context.xml
+```
+	<Resource name="jdbc/appDB"
+    auth="Container"
+    type="javax.sql.DataSource"
+    maxActive="100"
+    maxIdle="30"
+    maxWait="10000"
+    username="root"
+    password="changeme"
+    driverClassName="com.mysql.jdbc.Driver"
+    url="jdbc:mysql://localhost:3306/onebusaway_nyc" />
+       <Resource name="jdbc/archiveDB"
+    auth="Container"
+    type="javax.sql.DataSource"
+    maxActive="100"
+    maxIdle="30"
+    maxWait="10000"
+    username="root"
+    password="changeme"
+    driverClassName="com.mysql.jdbc.Driver"
+    url="jdbc:mysql://localhost:3306/onebusaway_nyc_archive" />
+  <Parameter name="obanyc.environment" value="dev" override="false" />
+  <Parameter name="admin.instanceId" value="localhost" override="false" />
+  <Parameter name="file.bundle.bucketName" value="/var/lib/obanyc/st_bundles" override="false" />
+  <Parameter name="obanyc.resource" value="onebusaway-sound" override="false" />
+```
