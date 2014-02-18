@@ -22,7 +22,8 @@ Create /var/lib/obanyc/config.json
  {"component": "admin", "key": "showBundleUtil", "value": "true"},
  {"component": "admin", "key": "showVehicleStatus", "value": "false"},
  {"component": "admin", "key": "showUpdateConfig", "value": "false"},
- {"component": "admin", "key": "showQrCode", "value": "false"}
+ {"component": "admin", "key": "showQrCode", "value": "false"},
+ {"component": "admin", "key": "admin.default_agency", "value": "interrogateAgency"}
  ]
 }
 ```
