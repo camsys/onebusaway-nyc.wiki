@@ -17,15 +17,16 @@ Create /var/lib/obanyc/config.json
  [
  {"component": "admin", "key": "useTdm", "value": "false"},
  {"component": "admin", "key": "bundleStagingDir", "value": "/var/lib/obanyc/bundles/staged"},
- {"component": "admin", "key": "showApiKey", "value": "true"},
+ {"component": "admin", "key": "showApiKey", "value": "false"},
  {"component": "admin", "key": "showManageUsers", "value": "false"},
  {"component": "admin", "key": "showBundleUtil", "value": "true"},
  {"component": "admin", "key": "showVehicleStatus", "value": "false"},
  {"component": "admin", "key": "showUpdateConfig", "value": "false"},
  {"component": "admin", "key": "showQrCode", "value": "false"},
- {"component": "admin", "key": "admin.default_agency", "value": "interrogateAgency"}
+ {"component": "admin", "key": "no_default_agency", "value": "true"}
  ]
 }
+
 ```
 ## Server configuration
 Add this to your context.xml
