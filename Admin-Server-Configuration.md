@@ -28,7 +28,8 @@ Create /var/lib/obanyc/config.json
  {"component": "admin", "key": "3_modurl", "value": "https://raw.github.com/wiki/camsys/onebusaway-application-modules/PierceTransitModifications.mediawiki"},
  {"component": "admin", "key": "19_modurl", "value": "https://raw.github.com/wiki/camsys/onebusaway-application-modules/IntercityTransitModifications.mediawiki"},
  {"component": "admin", "key": "40_modurl", "value": "https://raw.github.com/wiki/camsys/onebusaway-application-modules/SoundTransitModifications.mediawiki"},
- {"component": "admin", "key": "1_transform", "value": "{\"op\":\"transform\",\"class\":\"org.onebusaway.king_county_metro_gtfs.transformations.KingCountyMetroStrategy\",\"base_url\":\"https://raw.github.com/wiki/camsys/onebusaway-application-modules\",\"path\":\":path\"}"}
+ {"component": "admin", "key": "1_transform", "value": "{\"op\":\"transform\",\"class\":\"org.onebusaway.king_county_metro_gtfs.transformations.KingCountyMetroStrategy\",\"base_url\":\"https://raw.github.com/wiki/camsys/onebusaway-application-modules\",\"path\":\":path\"}"},
+  {"component":"admin", "key":"otpNotificationUrl", "value":"https://otp/stub/path/:uuid"}
  ]
 }
 
