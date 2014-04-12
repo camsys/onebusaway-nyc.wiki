@@ -54,10 +54,10 @@ Start with a fresh Ubuntu 12.04.02 LTS instance, such as an Amazon EC2 instance.
     $ cd ~/src
     $ // for 32 bit
     $ wget http://download.springsource.com/release/STS/3.1.0/dist/e3.8/spring-tool-suite-3.1.0.RELEASE-e3.8-linux-gtk.tar.gz
-    $ tar zxf springsource-tool-suite-3.1.0.RELEASE-e3.8-linux-gtk.tar.gz
+    $ tar zxf spring-tool-suite-3.1.0.RELEASE-e3.8-linux-gtk.tar.gz
     $ // for 64 bit
     $ wget http://download.springsource.com/release/STS/3.1.0/dist/e3.8/spring-tool-suite-3.1.0.RELEASE-e3.8-linux-gtk-x86_64.tar.gz
-    $ tar zxf springsource-tool-suite-3.1.0.RELEASE-e3.8-linux-gtk-x86_64.tar.gz
+    $ tar zxf spring-tool-suite-3.1.0.RELEASE-e3.8-linux-gtk-x86_64.tar.gz
     $ cd springsource/sts-3.1.0.RELEASE/
     $ ./STS
 * create a fresh workspace
