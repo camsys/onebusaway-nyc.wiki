@@ -292,7 +292,7 @@ Edit _/var/lib/tomcat6/conf/context.xml_ and add:
         username="root"
         password="changeme"
         driverClassName="com.mysql.jdbc.Driver"
-        url="jdbc:mysql://localhost:3306/onebusaway_nyc_archive" 
+        url="jdbc:mysql://localhost:3306/onebusaway_nyc_archive" />
 Create _/var/lib/obanyc/tdm-config/tdm_config.xml_
 
     <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
