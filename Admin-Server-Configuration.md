@@ -9,28 +9,127 @@ New Features of the Admin Server under construction:
 Create /var/lib/obanyc/config.json
 ```
 {
-        "oba": {
-                "env": "local",
-                "config": "local"
-        },
-        "config":
- [
- {"component": "admin", "key": "useTdm", "value": "false"},
- {"component": "admin", "key": "bundleStagingDir", "value": "/var/lib/obanyc/bundles/staged"},
- {"component": "admin", "key": "showApiKey", "value": "false"},
- {"component": "admin", "key": "showManageUsers", "value": "false"},
- {"component": "admin", "key": "showBundleUtil", "value": "true"},
- {"component": "admin", "key": "showVehicleStatus", "value": "false"},
- {"component": "admin", "key": "showUpdateConfig", "value": "false"},
- {"component": "admin", "key": "showQrCode", "value": "false"},
- {"component": "admin", "key": "no_default_agency", "value": "true"},
- {"component": "admin", "key": "1_modurl", "value": "https://raw.github.com/wiki/camsys/onebusaway-application-modules/KingCountyMetroModifications.mediawiki"},
- {"component": "admin", "key": "3_modurl", "value": "https://raw.github.com/wiki/camsys/onebusaway-application-modules/PierceTransitModifications.mediawiki"},
- {"component": "admin", "key": "19_modurl", "value": "https://raw.github.com/wiki/camsys/onebusaway-application-modules/IntercityTransitModifications.mediawiki"},
- {"component": "admin", "key": "40_modurl", "value": "https://raw.github.com/wiki/camsys/onebusaway-application-modules/SoundTransitModifications.mediawiki"},
- {"component": "admin", "key": "1_transform", "value": "{\"op\":\"transform\",\"class\":\"org.onebusaway.king_county_metro_gtfs.transformations.KingCountyMetroStrategy\",\"base_url\":\"https://raw.github.com/wiki/camsys/onebusaway-application-modules\",\"path\":\":path\"}"},
- {"component": "admin", "key": "otpNotificationUrl", "value": "https://otp/stub/path/:uuid"}
- ]
+   "oba":{
+      "env":"local",
+      "config":"local"
+   },
+   "config":[
+      {
+         "component":"tdm",
+         "key":"minimumValue",
+         "value":"false"
+      },
+      {
+         "component":"admin",
+         "key":"useTdm",
+         "value":"false"
+      },
+      {
+         "component":"admin",
+         "key":"bundleStagingDir",
+         "value":"/var/lib/obanyc/bundles/staged"
+      },
+      {
+         "component":"admin",
+         "key":"showApiKey",
+         "value":"false"
+      },
+      {
+         "component":"admin",
+         "key":"showManageUsers",
+         "value":"false"
+      },
+      {
+         "component":"admin",
+         "key":"showBundleUtil",
+         "value":"true"
+      },
+      {
+         "component":"admin",
+         "key":"showVehicleStatus",
+         "value":"false"
+      },
+      {
+         "component":"admin",
+         "key":"showUpdateConfig",
+         "value":"false"
+      },
+      {
+         "component":"admin",
+         "key":"showQrCode",
+         "value":"false"
+      },
+      {
+         "component":"admin",
+         "key":"no_default_agency",
+         "value":"true"
+      },
+      {
+         "component":"admin",
+         "key":"1_modurl",
+         "value":"https://raw.github.com/wiki/camsys/onebusaway-application-modules/KingCountyMetroModifications.mediawiki"
+      },
+      {
+         "component":"admin",
+         "key":"3_modurl",
+         "value":"https://raw.github.com/wiki/camsys/onebusaway-application-modules/PierceTransitModifications.mediawiki"
+      },
+      {
+         "component":"admin",
+         "key":"19_modurl",
+         "value":"https://raw.github.com/wiki/camsys/onebusaway-application-modules/IntercityTransitModifications.mediawiki"
+      },
+      {
+         "component":"admin",
+         "key":"29_modurl",
+         "value":"https://raw.github.com/wiki/camsys/onebusaway-application-modules/CommunityTransitModifications.md"
+      },
+      {
+         "component":"admin",
+         "key":"40_modurl",
+         "value":"https://raw.github.com/wiki/camsys/onebusaway-application-modules/SoundTransitModifications.mediawiki"
+      },
+      {
+         "component":"admin",
+         "key":"1_transform",
+         "value":"{\"op\":\"transform\",\"class\":\"org.onebusaway.king_county_metro_gtfs.transformations.KingCountyMetroStrategy\",\"base_url\":\"https://raw.github.com/wiki/camsys/onebusaway-application-modules\",\"path\":\":path\"}"
+      },
+      {
+         "component":"admin",
+         "key":"otpNotificationUrl",
+         "value":"http://google.com?id=:uuid"
+      },
+      {
+         "component":"agency",
+         "key":"1",
+         "value":"KCM,1;EOS,23;SoundTransit,40"
+      },
+      {
+         "component":"agency",
+         "key":"3",
+         "value":"PT,3;PierceTransit,3;SoundTransit,40"
+      },
+      {
+         "component":"agency",
+         "key":"19",
+         "value":"IntercityTransit,19"
+      },
+      {
+         "component":"agency",
+         "key":"29",
+         "value":"29,29"
+      },
+      {
+         "component":"agency",
+         "key":"40",
+         "value":"SoundTransit,40"
+      },
+      {
+         "component":"agency",
+         "key":"99",
+         "value":"A01,99"
+      }
+   ]
 }
 
 ```
