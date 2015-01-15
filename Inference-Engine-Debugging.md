@@ -16,6 +16,8 @@ The best examples of debugging exist in the integration tests, and the bundles a
     <pre>-Dorg.onebusaway.webapp.port=8080 -Dorg.onebusaway.transit_data_federation_webapp.port=8080 -Xmx6096m -XX:MaxPermSize=256m</pre>
 1. Right-click on onebusaway-nyc-vehicle-tracking-webapp, select Run-as, Run On Server 
 
+> The `local-ie-testing` profile expects the bundle to be at `/var/lib/obanyc/oba-vtw-bundle`.
+
 ## Running SIRI Integrations Tests
 
 **Skip this section if you are running a typical integration test.**  SIRI tests introduce a dependency on the NYC webapp.
@@ -59,4 +61,3 @@ The best examples of debugging exist in the integration tests, and the bundles a
 1. Click Back...
 1. Click records
 1. Select a record, then select a logP link.  This contains the internal state for the highest probabililty particle.  Most tweaks to the inference engine go off this page versus the values of the competing particles.
-
