@@ -3,7 +3,7 @@ The inference engine provides functionality equivalent to a Automatic Vehicle Lo
 At the core of the inference engine is a [particle filter](http://en.wikipedia.org/wiki/Particle_filter) which uses a particle to represent the probability of a bus being in a certain location and serving a certain trip via likelihood calculations.  A configurable number of particles represent the set of likely states, of which the most likely is returned after sampling all particles.
 
 # Design
-The inference engine (IE) is comprised of several modules:
+The inference engine (IE) is comprised of several modules listed below.  For a sequence-based discussion see [Inference-Engine-Sequence-Discussion](https://github.com/camsys/onebusaway-nyc/wiki/Inference-Engine-Sequence-Discussion)
 
 ## onebusaway-nyc-vehicle-tracking-webapp
 
