@@ -21,6 +21,10 @@ Once an instance of `VehicleInferenceInstance` has been secured, it is passed to
 
 `VehicleInferenceInstance` is colloquially known as the "wrapper" for the IE.  It does a large amount of setup to create an `Observation` that the particle filter requires, and calls directly into `ParticleFilter.updateFilter(...)` with that `Observation`.
 
+## Observation
+
+An [`Observation`](https://github.com/camsys/onebusaway-nyc/blob/master/onebusaway-nyc-vehicle-tracking/src/main/java/org/onebusaway/nyc/vehicle_tracking/impl/inference/Observation.java) wraps the `NycRawLocationRecord` along with additional state about the `Observation`.  It's just a container which includes that plus several state variables (all set externally), as well as refs to the previous `Observation`, `RunResults`, and a comparator.
+
 ## ParticleFilter
 
 `ParticleFilter.runSingleStep(...)`  appropriately delegates to `updateFilter(...)` which updates the particle filter based on the single observation, which then potentially includes resampling based on that observation.  I say potentially, as some particles are dropped for performance reasons.  `runSingleStep(...)` invokes `MotionModel.move(...)` which incorporates the current observation into the existing state of the IE, after which it invokes `computeBestState(...)`.  `computeBestState(...)` computes the probability of each particle and selects the most likely state for return.
