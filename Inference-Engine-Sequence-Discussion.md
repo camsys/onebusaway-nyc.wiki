@@ -15,7 +15,7 @@ Once an instance of `VehicleInferenceInstance` has been secured, it is passed to
 
 ## ProcessingTask
 
-`ProcessingTask` contains an instance of `VehicleInferenceInstance` and updates it with the latest observation from the `NYCRawLocationRecord`.  The methods that query for state of the `VehicleInferenceInstance` are not thread safe, so `handleUpdate` attempts to synchronized the smallest possible block of contentious data.  Once complete, it returns a `NycQueueInferredLocationBean`, the second key data model inside the IE.  With `NycRawLocationRecord` populating the input of the observation, the equally poorly named `NycQueueInferredLocationBean` represents the output of the IE as it will be placed on the Queue.  Returning this data represents completion of the `PartitionedInputQueueListenerTask.processMessage(...)` method.
+`ProcessingTask` contains an instance of `VehicleInferenceInstance` and updates it with the latest observation from the `NYCRawLocationRecord`.  The methods that query for state of the `VehicleInferenceInstance` are not thread safe, so `handleUpdate` attempts to synchronized the smallest possible block of contentious data.  Once complete, it returns a `NycQueuedInferredLocationBean`, the second key data model inside the IE.  With `NycRawLocationRecord` populating the input of the observation, the equally poorly named `NycQueuedInferredLocationBean` represents the output of the IE as it will be placed on the Queue.  Returning this data represents completion of the `PartitionedInputQueueListenerTask.processMessage(...)` method.
 
 ## VehicleInferenceInstance
 
