@@ -58,6 +58,54 @@ Given a trace file that has been populated from the OBA-NYC databases, the trace
 # If missing, add the 'actual_is_run_formal' column, as it is required.
 # Remove, add, or modify the 'actual_*' columns according to what is actually being tested by this particular trace, as discussed below.
 
+h2. Prototype SQL query
+
+This SQL query can be used as a prototype for generating a trace file.  If executed in a SQL tool (e.g. DbVisualizer) the results can generally then be exported as a CSV in the right format.  Obviously the specifics of the @WHERE@ clause need to be adjusted to get the exact records for a trace; this is just an example.
+
+```
+SELECT
+    COALESCE(cc.vehicle_id, '')               AS vid,
+    COALESCE(cc.latitude, '')                 AS lat,
+    COALESCE(cc.longitude, '')                AS lon,
+    COALESCE(cc.operator_id_designator, '')   AS operator_id,
+    COALESCE(cc.run_id_designator, '')        AS reported_run_id,
+    COALESCE(inf.assigned_run_number, '')     AS assigned_run_id,
+    COALESCE(cc.time_reported, '')            AS TIMESTAMP,
+    COALESCE(cc.dest_sign_code, '')           AS dsc,
+    COALESCE(cc.direction_deg, '')            AS direction_deg,
+    COALESCE(cc.speed, '')                    AS speed,
+    COALESCE('', '')                          AS assigned_block_id,
+    inf.inference_is_formal                   AS actual_is_run_formal,
+    COALESCE(inf.inferred_run_id, '')         AS actual_run_id,
+    COALESCE(inf.inferred_trip_id, '')        AS actual_trip_id,
+    COALESCE(inf.inferred_block_id, '')       AS actual_block_id,
+    COALESCE(inf.inferred_dest_sign_code, '') AS actual_dsc,
+    COALESCE(inf.inferred_phase, '')          AS actual_phase,
+    COALESCE(inf.inferred_status, '')         AS actual_status
+FROM
+    (
+        SELECT
+            *
+        FROM
+            obanyc_cclocationreport
+        WHERE
+            vehicle_id=423
+        AND time_reported>='2015-01-26'
+        AND time_reported <= '2015-01-27') cc
+LEFT OUTER JOIN
+    (
+        SELECT
+            *
+        FROM
+            obanyc_inferredlocation
+        WHERE
+            vehicle_id=423
+        AND time_reported>='2015-01-26'
+        AND time_reported <= '2015-01-27') inf
+ON
+    cc.uuid=inf.uuid
+```
+
 h2. Labeling Traces
 
 Deciding (a) which 'actual_*' columns should be in the trace, and (b) the values of those columns, is the most subtle part of this process.  It depends on understanding exactly what the trace is attempting to accomplish in terms of constraining the behavior of the Inference Engine in a desired yet feasible manner.  As such, it is not possible to thoroughly document all ways in which the output/actual columns would be populated.
