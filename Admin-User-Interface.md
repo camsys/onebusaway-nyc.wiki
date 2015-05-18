@@ -56,7 +56,7 @@ This tool allows an admin user to build and deploy a 'transit bundle,' or an opt
 
 This utility can be accessed by clicking **Transit Data Bundle Utility** link on the welcome page. Building and deploying a bundle is a five step process. These steps are shown below
 
-#### Create/Select Bundle Directory
+#### 1. Create/Select Bundle Directory
 
 This is the very first step which involves creating/selecting directory on S3. This directory acts as a source of required files in further steps of bundle building process. The user can either create or select an existing directory. The interface for creating directory looks like this 
 
@@ -70,7 +70,7 @@ A user can select an existing directory on S3 as well. The interface for selecti
 
 User can choose 'Select Directory' radio button to select an existing directory. Once this option is chosen, the UI displays a list of existing directories from S3 bucket. User can then choose the required  directory and click 'Select' button. User can then press 'Continue' button to proceed.
 
-#### Upload Files
+#### 2. Upload Files
 
 This is a manual step in which a user has to upload bundle files to the created/selected directory in S3, using either the S3 console or another method. Any pre-processing that will affect the schedule data in the bundle needs to happen before uploading to the listed directories. Following image shows the UI for this
 
@@ -78,7 +78,7 @@ This is a manual step in which a user has to upload bundle files to the created/
 
 As shown in the screen shot, the tool displays exact S3 location for uploading GTFS and other schedule-related files. Once the files are uploaded on S3, user can then press 'Continue' button to proceed.
 
-#### Pre Validate Inputs
+#### 3. Pre Validate Inputs
 
 This step runs a pre-validation process on the files uploaded on S3. Currently, this step uses the [GTFS Feed Validator](https://code.google.com/p/googletransitdatafeed/) from the Google Transit Data Feed toolset. 
 
@@ -90,7 +90,7 @@ Validation process can be started by entering bundle name in the text box and th
 
 The validation progress can be viewed by expanding 'Validation Progress' list. The process displays a list of generated .html files on the page once the validation process finishes successfully.
 
-#### Build Bundle
+#### 4. Build Bundle
 
 This step actually builds a bundle and uploads it to the required directories in S3. The user interface for building a bundle looks like this
 
@@ -100,7 +100,7 @@ Bundle name is auto populated from the previous step. Note that the Bundle 'Star
 
 The bundle building process begins when start and end dates are entered and 'Build Bundle' button is clicked. Optionally, user can enter an email address on the left, which will result in an email sent once the bundle is built. The UI also displays 'Result Link' which shows the location of bundle build results. A more verbose bundle build progress can be viewed by expanding the 'Bundle Build Progress' field. The output files generated can be downloaded using 'Download as Zip' button on the UI and reviewed locally.
 
-#### Deploy Bundle
+#### 5. Deploy Bundle
 
 ![Deploy Bundle page](images/screenshots/admin/bundle-deploy.png)
 
