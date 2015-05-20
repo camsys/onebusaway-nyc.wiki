@@ -80,7 +80,7 @@ As shown in the screen shot, the tool displays exact S3 location for uploading G
 
 #### 3. Pre Validate Inputs
 
-This step runs a pre-validation process on the files uploaded on S3. Currently, this step uses the [GTFS Feed Validator](https://code.google.com/p/googletransitdatafeed/) from the Google Transit Data Feed toolset. 
+This step runs a pre-validation process on the files uploaded on S3. Currently, this step uses the [GTFS Feed Validator](https://github.com/google/transitfeed) from the Google Transit Data Feed toolset. 
 
 The user interface for validating bundle looks like this 
 
