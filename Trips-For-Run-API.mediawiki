@@ -3,10 +3,8 @@
 This interface returns the list of trips assigned to a particular run.
 
 ===Call===
-<code>(inference engine component)/onebusaway-nyc-vehicle-tracking-webapp/vehicle-location-simulation!tripsForRun.do</code>
+<code>(tdm component)/api/trips/(runId)/run-route</code>
 
-===Input===
-Unknown/archive?
 ===Options===
 
 {|
@@ -15,14 +13,9 @@ Unknown/archive?
 !Description
 !Default
 |-
-|id 
+|runId 
 |B63-119 
 |The runID initially applied to a trip
-|N/A
-|-
-|agencyId 
-|MTA 
-|Agency ID of the run
 |N/A
 |-
 |time (optional)
