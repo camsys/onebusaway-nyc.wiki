@@ -18,6 +18,7 @@ The OneBusAway-NYC platform consists of the following components. All components
 * *Transit Data Manager (TDM)* provides web service support of operational data such as bundle retrieval, configuration services, operator and depot data, etc.
 * *Report And Archive* persists real-time, inference and other operational data to the short, mid, and long term databases.
 * *Admin* provides a UI for configuration and management utilities.
+* *GTFS-RT web application* provides web services that return [GTFS-RT](https://developers.google.com/transit/gtfs-realtime/reference/)
 
 
 ### Transit Data Bundle
