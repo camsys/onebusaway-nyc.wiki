@@ -151,7 +151,7 @@ The Reporting and Archiving server consumes messages from both the raw and infer
 
 The Admin component provides web interfaces for performing administrative tasks such as transit bundle building, vehicle status tracking, user management etc. The application can be accessed only by "admin" users having valid credentials in the system.
 
-### [Admin](https://github.com/camsys/onebusaway-nyc/wiki/GTFS-RT-interface)
+### [GTFS-RT](https://github.com/camsys/onebusaway-nyc/wiki/GTFS-RT-interface)
 
 The GTFS-RT interface provides bus locations, predictions, and service alerts in GTFS-RT, a widely-used open-source realtime transit data format. It is intended as an alternative to the SIRI and OBA APIs.
 
