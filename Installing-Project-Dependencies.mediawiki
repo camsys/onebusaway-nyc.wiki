@@ -2,7 +2,7 @@ Start with a fresh Ubuntu 12.04.02 LTS instance, such as an Amazon EC2 instance.
 
 * install the following packages
 
-    $ sudo apt-get install openjdk-6-jdk git tomcat6 mysql-server libtool autoconf automake uuid-dev g++ make pkg-config
+    $ sudo apt-get install openjdk-6-jdk git tomcat6 mysql-server libtool libtool-bin autoconf automake uuid-dev g++ make pkg-config
 
 * Let tomcat use more memory to load larger bundles
 
