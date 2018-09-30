@@ -18,7 +18,7 @@ The core inference engine module, containing queue listening logic, inference re
 Package layout overview:
 
 ### org.onebusaway.nyc.vehicle_tracking.impl.inference.likelihood
-Modules that are used to weight particles. Each has a likelihood() method that returns a conditional probability that is used to generate a final weight for the entire particle. Each weights a certain characteristic of the particle--e.g. DSC, whether the vehicle has moved or not, scheduled position vs. actual position along route, etc.
+Modules that are used to weight particles. Each has a likelihood() method that returns a conditional probability that is used to generate a final weight for the entire particle. Each weights a certain characteristic of the particle--e.g. Destination Sign Code (DSC), whether the vehicle has moved or not, scheduled position vs. actual position along route, etc.
 
 Some key services/implementations:
 
