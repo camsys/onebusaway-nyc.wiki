@@ -6,6 +6,11 @@ The primary purpose of the IE is to determine which block each vehicle is servic
 
 ## The Measurements (Signals)
 
+### Destination Sign Code 
+Use the DSC to determine if the particle is a good estimate of the state. [Code Here](https://github.com/camsys/onebusaway-nyc/blob/831218fe100eaaadc99596ea1c02adca977530a1/onebusaway-nyc-vehicle-tracking/src/main/java/org/onebusaway/nyc/vehicle_tracking/impl/inference/likelihood/DscLikelihood.java)
+
+
+
 ## Modeling the change in estimated variables over time
 
 # Potential Enhancements 
