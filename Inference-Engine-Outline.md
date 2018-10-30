@@ -35,6 +35,12 @@ Uses: Lat/Lng
 
 Looking at the estimated block and distance into the block, you can arrive at a GPS coordinate.  Look at the GPS coordinate returned in the observation and us this to determine if the particle closely matches.
 
+### Moved
+Uses: Lat/Lng
+Is the vehicle schedule to move or is the vehicle scheduled to not be moving right now. (Double check this, not sure if this is the correct interpretation).  If that matches the observation, this is particle might be a good match.
+
+###
+
 ## Modeling the change in estimated variables over time
 
 ### Distance Along Block
