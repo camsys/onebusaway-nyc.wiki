@@ -23,8 +23,7 @@ Each block has a set of trips that it serves.  Vehicles on those trips will disp
 ### Edge 
 Uses: Lat/Lng, Orientation
 
-### Lat/Lng
-
+Basically, the particle has a guess as to what edge it is on where the edge is either the straight line distance between two stops (or the straight line distance between to points in a shape file).  If you are traveling along this edge, you will have an expected average velocity and an expected heading.  Does the velocity of the vehicle and the heading of the vehicle match what is expected?
 
 
 
