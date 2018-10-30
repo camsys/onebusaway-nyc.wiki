@@ -28,6 +28,8 @@ Basically, the particle has a guess as to what edge it is on where the edge is e
 ### Block 
 Uses: block_id 
 
+Is block id occasionally returned in the observation? In the example trace (4855), that I have been using, this never happens.
+
 
 
 ## Modeling the change in estimated variables over time
