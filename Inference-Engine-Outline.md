@@ -13,6 +13,8 @@ Each block has a set of trips that it serves.  Vehicles on those trips will disp
 
 -----Discuss addition weightings related i.s., o.o.s, etc.
 
+### Edge
+
 
 
 
@@ -23,6 +25,10 @@ Each block has a set of trips that it serves.  Vehicles on those trips will disp
 ## Potential new Signals
 ## Automated Particle Weighting
 Are the current weight assignments optimal? Can they be improved with an automated process.
+
+# Measuring Improvements 
+--- Describe the approach to comparing the current IE to any changes that are implemented.  How will we know if the changes have lead to improved matching? How will we know that the improved matching leads to improved predictions? How will success be measured?
+
 
 
 
