@@ -2,7 +2,10 @@
 A high level description of the variables (state) that are being estimated, the measurements (signals) used to estimate the state, how those signals relate to the state, and how the estimated state is modeled. 
 
 ## The Estimated Variables
-The primary purpose of the IE is to determine which block each vehicle is servicing.
+The primary purpose of the IE is to determine which block each vehicle is servicing and the distance along the block.
+
+* block: an id of one of the blocks in the GTFS
+* distance along block (dab): the distance in meters that a vehicle has traveled along that block.
 
 ## The Measurements (Signals)
 
