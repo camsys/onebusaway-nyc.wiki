@@ -30,7 +30,10 @@ Uses: block_id (or is it runNumber). Can we tie a run number to a block_id?
 
 Is block id occasionally returned in the observation? In the example trace (4855), that I have been using, this never happens.
 
+### Gps
+Uses: Lat/Lng
 
+Looking at the estimated block and distance into the block, you can arrive at a GPS coordinate.  Look at the GPS coordinate returned in the observation and us this to determine if the particle closely matches.
 
 ## Modeling the change in estimated variables over time
 
