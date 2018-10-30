@@ -26,7 +26,7 @@ Uses: Lat/Lng, Orientation
 Basically, the particle has a guess as to what edge it is on where the edge is either the straight line distance between two stops (or the straight line distance between to points in a shape file).  If you are traveling along this edge, you will have an expected average velocity and an expected heading.  Does the velocity of the vehicle and the heading of the vehicle match what is expected?
 
 ### Block 
-Uses: block_id 
+Uses: block_id (or is it runNumber). Can we tie a run number to a block_id?
 
 Is block id occasionally returned in the observation? In the example trace (4855), that I have been using, this never happens.
 
