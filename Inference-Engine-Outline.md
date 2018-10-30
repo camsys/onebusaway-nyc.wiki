@@ -5,9 +5,10 @@ A high level description of the variables (state) that are being estimated, the 
 The primary purpose of the IE is to determine which block each vehicle is servicing and the distance along the block.
 
 * block: an id of one of the blocks in the GTFS 
-* distance along block (dab): the distance in meters that a vehicle has traveled along that block.
-* orientation
-* location (lat/lng)
+* distance along block (dab): (derived from block and time) the distance in meters that a vehicle has traveled along that block.
+* orientation (derived from block and time)
+* location (lat/lng) (derived for block and time)
+* journey state (can be derived from block and time)
 
 ## The Measurements (Signals)
 
