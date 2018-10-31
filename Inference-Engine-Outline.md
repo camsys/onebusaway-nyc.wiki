@@ -51,7 +51,9 @@ If the state of the particle is anything except in-progress, the weight is being
 # Potential Enhancements 
 ## Potential new Signals
 
-### Pull-In and Pull-Oute Service
+### Pull-In and Pull-Out Service
+### Stalled Status
+
 
 ## Automated Particle Weighting
 Are the current weight assignments optimal? Can they be improved with an automated process.
