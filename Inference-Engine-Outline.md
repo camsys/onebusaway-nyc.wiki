@@ -34,7 +34,7 @@ Is block id occasionally returned in the observation? In the example trace (4855
 ### Gps
 Uses: Lat/Lng
 
-Looking at the estimated block and distance into the block, you can arrive at a GPS coordinate.  Look at the GPS coordinate returned in the observation and us this to determine if the particle closely matches.
+Looking at the estimated block and distance into the block, you can arrive at a GPS coordinate.  Look at the GPS coordinate returned in the observation and us this to determine if the particle closely matches. 'Closely matching' is based on far away (in meters) the observed lat/lng is from the particles guess at the lat/lng.  The weight is derived from observing where the observed point falls in a 'folded pdf' with a known mean and standard deviation.
 
 ### Moved
 Uses: Lat/Lng
