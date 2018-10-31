@@ -62,6 +62,15 @@ If any changes are made to the inference engine, then we will need to measure ho
 ### How will we know if the changes have lead to improved matching? 
 In the absence of ground-truth data, it is difficult to know if additional changes will lead to increased correct matching.  However, we can check to see if there is an increase in matching, even if we are not sure if the match is correct.  Additionally, using non-revenue data to improve performance should lead to better matching at the start of trips or on trips that have yet to begin. One measure of success will be to determine if the improvements lead to earlier matching. E.g., if a previous trip matches with high confidence after 3 or 4 observations, we can call the improvements a success if they are matching after only 1 or 2 observations, or even matching before any observations have been recorded on the trip.
 
+The Measurement of Success
+A representative set of traces need to be found.
+This set of traces should include:
+* traces with good matching along the entire length of the trip
+* traces for trips that include deadhead during where matching is less successful immediately after the deadhead period
+* traces for trips that do not match initially due to a layover or deadhead before the trip begins
+
+Improvements to the IE should increase successful matching on trips that include deadhead before/during, or layover before/during.  The IE should not affect matching on trips that already match successfully for the full length of the trip.
+
 ### How will we know that the improved matching leads to improved predictions? 
 The prediction algorithms exists outside of the inference engine.  The goal is the proved the prediction algorithm with better matching.  With better matching (and earlier matching),  . . . 
 
