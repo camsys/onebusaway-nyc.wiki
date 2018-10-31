@@ -50,12 +50,20 @@ If the state of the particle is anything except in-progress, the weight is being
 
 # Potential Enhancements 
 ## Potential new Signals
+
+### Pull-In and Pull-Oute Service
+
 ## Automated Particle Weighting
 Are the current weight assignments optimal? Can they be improved with an automated process.
 
 # Measuring Improvements 
---- Describe the approach to comparing the current IE to any changes that are implemented.  How will we know if the changes have lead to improved matching? How will we know that the improved matching leads to improved predictions? How will success be measured?
+If any changes are made to the inference engine, then we will need to measure how those changes affect matching vehicles to blocks and whether or not improved matching leads to improved predictions downstream of the IE.
 
+### How will we know if the changes have lead to improved matching? 
+In the absence of ground-truth data, it is difficult to know if additional changes will lead to increased correct matching.  However, we can check to see if there is an increase in matching, even if we are not sure if the match is correct.  Additionally, using non-revenue data to improve performance should lead to better matching at the start of trips or on trips that have yet to begin. One measure of success will be to determine if the improvements lead to earlier matching. E.g., if a previous trip matches with high confidence after 3 or 4 observations, we can call the improvements a success if they are matching after only 1 or 2 observations, or even matching before any observations have been recorded on the trip.
+
+### How will we know that the improved matching leads to improved predictions? 
+The prediction algorithms exists outside of the inference engine.  The goal is the proved the prediction algorithm with better matching.  With better matching (and earlier matching),  . . . 
 
 
 
