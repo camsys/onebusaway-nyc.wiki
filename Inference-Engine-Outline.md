@@ -24,10 +24,10 @@ Each block has a set of trips that it serves.  Vehicles on those trips will disp
 ### Edge 
 Uses: Lat/Lng, Orientation
 
-Basically, the particle has a guess as to what edge it is on where the edge is either the straight line distance between two stops (or the straight line distance between to points in a shape file).  If you are traveling along this edge, you will have an expected average velocity and an expected heading.  Does the velocity of the vehicle and the heading of the vehicle match what is expected?
+Basically, the particle has a guess as to what edge it is on, where the edge is either the straight line distance between two stops (or the straight line distance between to points in a shape file).  If you are traveling along this edge, you will have an expected average velocity and an expected heading.  Does the velocity of the vehicle and the heading of the vehicle match what is expected?
 
 ### Block 
-Uses: block_id (or is it runNumber). Can we tie a run number to a block_id?
+Uses: block_id.  This likelihood is made possible by the pull-in/pull-out service. The block id for each vehicle can be retrieved from that service. This can be a huge weighting since the block is being explicitly defined.
 
 Is block id occasionally returned in the observation? In the example trace (4855), that I have been using, this never happens.
 
