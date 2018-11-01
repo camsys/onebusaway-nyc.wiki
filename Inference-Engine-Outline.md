@@ -50,6 +50,12 @@ Very similar to NullLocation, return a very lower number if the vehicle is DEADH
 
 If the vehicle has no schedule deviation, return a low number.  If the schedule is NOT in one of the states above and the schedule deviation is non-zero, return a high number.
 
+### Run
+
+Has the Op (operator?) assigned a run to this vehicle? The logic does not seem to concern the particle at all, only the observation.  I must be missing something there.
+
+
+
 ## Modeling the change in estimated variables over time
 
 ### Distance Along Block
