@@ -52,6 +52,7 @@ If the state of the particle is anything except in-progress, the weight is being
 ## Potential new Signals
 
 ### Pull-In and Pull-Out Service
+The Pull-In/Pull-Out service will assign a block id (assignedBlockId) to the vehicle instance. 
 ### Stalled Status
 
 
