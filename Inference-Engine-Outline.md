@@ -76,6 +76,51 @@ Improvements to the IE should increase successful matching on trips that include
 ### How will we know that the improved matching leads to improved predictions? 
 The prediction algorithms exists outside of the inference engine.  The goal is the proved the prediction algorithm with better matching.  With better matching (and earlier matching),  . . . 
 
+#Index
+
+## All Current Measurements/Inputs
+```
+"RealtimeEnvelope":{ 
+    "UUID":"alphanumericstrring",
+    "timeReceived": 1538438400629,
+    "UUID":"alphanumbericstring",
+    "timeReceived":1538438400528,
+    "CcLocationReport":{
+        "request-id":1808,
+        "vehicle":{
+            "vehicle-id":297,
+            "agency-id":2008,
+            "agencydesignator":"MTA NYCT"
+        },
+        "status-info":0,
+        "time-reported":"2018-10-02T23:59:57.0-00:00",
+        "latitude":40836203,
+        "longitude":-73879575,
+        "direction":{"deg":203.51},
+        "speed":30,
+        "manufacturer-data":"alphanumericstring",
+        "operatorID":{
+            "operator-id":0,
+            "designator":"0"
+        },
+        "runID":{
+          "run-id":0,
+          "designator":"000"
+        },
+       "destSignCode":6,
+       "routeID":{
+           "route-id":0,
+           "route-designator":"0"
+       },
+       "localCcLocationReport":{
+           "NMEA":{
+               "sentence":["$GPGGA,235957.000,4050.17222,N,07352.77448,W,1,10,01.0,+00014.0,M,,M,,*4F","$GPRMC,235957.00,A,4050.172222,N,07352.774480,W,000.000,203.51,021018,,,A*70"]
+           },
+          "vehiclepowerstate":1
+       }
+   }
+} 
+```
 
 
 
