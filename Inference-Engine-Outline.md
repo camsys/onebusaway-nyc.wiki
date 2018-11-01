@@ -76,7 +76,7 @@ Improvements to the IE should increase successful matching on trips that include
 ### How will we know that the improved matching leads to improved predictions? 
 The prediction algorithms exists outside of the inference engine.  The goal is the proved the prediction algorithm with better matching.  With better matching (and earlier matching),  . . . 
 
-#Index
+# Index
 
 ## All Current Measurements/Inputs
 ```
