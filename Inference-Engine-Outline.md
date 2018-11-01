@@ -44,6 +44,12 @@ Is the vehicle schedule to move or is the vehicle scheduled to not be moving rig
 
 If the state of the particle is anything except in-progress, the weight is being lowered. Not sure why.
 
+### NullState
+
+Very similar to NullLocation, return a very lower number if the vehicle is DEADHEAD_AFTER, AT_BASE, DEADHEAD_BEFORE, or LAYOVER_BEFORE AND has zero schedule deviation.  
+
+If the vehicle has no schedule deviation, return a low number.  If the schedule is NOT in one of the states above and the schedule deviation is non-zero, return a high number.
+
 ## Modeling the change in estimated variables over time
 
 ### Distance Along Block
