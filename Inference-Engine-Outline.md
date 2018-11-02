@@ -69,7 +69,7 @@ The Pull-In/Pull-Out service will assign a block id (assignedBlockId) to the veh
 
 
 ## Automated Particle Weighting
-Are the current weight assignments optimal? Can they be improved with an automated process.
+Are the current weight assignments optimal? Can they be improved with an automated process? The weights inside each likelihood are hardcoded.  E.g., the weight in the DscLikelihood for matching a DSC while in service is 13/30.  How as that number derived? Would it be possible to make these variables and run several trials of different weights to see if other numbers lead to better results.  Something like particle swarm optimization could be used to close in on the optimal weights.
 
 # Measuring Improvements 
 If any changes are made to the inference engine, then we will need to measure how those changes affect matching vehicles to blocks and whether or not improved matching leads to improved predictions downstream of the IE.
