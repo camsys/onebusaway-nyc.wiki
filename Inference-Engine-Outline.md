@@ -65,7 +65,11 @@ Has the Op (operator?) assigned a run to this vehicle? The logic does not seem t
 
 ### Pull-In and Pull-Out Service
 The Pull-In/Pull-Out service will assign a block id (assignedBlockId) to the vehicle instance. 
+
 ### Stalled Status
+
+### Potential New Likelihood
+Each block contains a set of trips in the STIF. This includes deadhead trips. Deadhead trips have a known origin, destination, start time, and end time.
 
 
 ## Automated Particle Weighting
