@@ -68,7 +68,7 @@ The Pull-In/Pull-Out service will assign a block id (assignedBlockId) to the veh
 
 ### Stalled Status
 
-### Potential New Likelihood
+## Potential New Likelihood
 Each block contains a set of trips in the STIF. This includes deadhead trips. Deadhead trips have a known origin, destination, start time, and end time.
 
 
