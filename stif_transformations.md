@@ -1,1 +1,1 @@
-{"op":"update","match":{"class":"EventRecord","location":"1473"},"update":{"boardingAlightingFlag":"N"}}
+{"op":"update","match":{"class":"EventRecord","distanceFromStartOfTrip":"0","locationBoxID":"804017","fileName","stif.q_0027__"},"update":{"stopFlag":"N"}}
