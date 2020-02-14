@@ -5,6 +5,4 @@
 {"op":"remove_unused_routes"}
 
 
-{"op":"transform", "class":"org.onebusaway.gtfs_transformer.impl.RemoveUnusedRoutes"}
-
-{"op":"transform", "class":"org.onebusaway.gtfs_transformer.impl.RemoveOldCalendarStatements"}
+{"op":"transform", "class":"org.onebusaway.nyc.admin.service.bundle.task.gtfsTransformation.RemoveOldCalendarStatements"}
