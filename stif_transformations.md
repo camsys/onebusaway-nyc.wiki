@@ -1,1 +1,2 @@
 {"op":"update","match":{"class":"EventRecord","distanceFromStartOfTrip":"0","locationBoxID":"804017","fileName":".*stif.q_0027__.*"},"update":{"stopFlag":"N"}}
+{"op":"update","match":{"class":"EventRecord","distanceFromStartOfTrip":"0","locationBoxID":"551849","fileName":".*stif.Q_64_.*"},"update":{"stopFlag":"N"}}
