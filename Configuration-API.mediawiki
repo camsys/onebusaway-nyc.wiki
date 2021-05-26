@@ -2,15 +2,17 @@ The configuration service acts as a central repository for all runtime configura
 
 ===Call===
 {|
-!Intent !! Call
+!Intent !! Call !! Request Type
 |-
-|Set a Configuration Value ||<code> /api/config/(component)/(key)/set </code>
+|Set a Configuration Value ||<code> /api/config/(component)/(key)/set </code> || POST
 |-
-|Get all stored values|| <code> /api/config/list </code>
+|Get all stored values|| <code> /api/config/list </code> || GET
 |-
-|Get all stored values by component || <code> /api/config/(component)/list </code>
+|Get all stored values by component || <code> /api/config/(component)/list </code> || GET
 |-
-|Get a stored value by component, key || <code> /api/config/(component)/(key) /get </code>
+|Get a stored value by component, key || <code> /api/config/(component)/(key)/get </code> || GET
+|-
+|Delete a stored value by component, key || <code> /api/config/(component)/(key)/delete</code> || GET
 |-
 |}
 ===Examples===
@@ -38,6 +40,8 @@ The configuration service acts as a central repository for all runtime configura
     }
     ]
  }
+
+
 ====For "Set" calls:====
 To modify the value for "tdm.crewAssignmentRefreshInterval" from the command line, insert:
  curl -X POST -d @file2468 http://tdm.dev.obanyc.com/api/config/tdm/tdm.crewAssignmentRefreshInterval/set --header "Content-Type:application/json"
