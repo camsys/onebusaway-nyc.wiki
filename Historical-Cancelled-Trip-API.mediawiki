@@ -1,0 +1,63 @@
+This API returns archived information about trips that have been cancelled and uncancelled. A new archived cancelled trip record is created every time the status changes from unknown to cancelled. A new archived uncancelled record if a cancelled record is no longer available for a particular trip which can happen if a vehicle is able to fulfill a trip or if a trip is no longer scheduled. Uncancelled trip records are copies of cancelled trip records with updated statuses. 
+
+===Call===
+<code>(archive component)/api/cancelled-trips/{serviceDate}/list</code>
+
+* One or more arguments may be passed in the URL to filter which cancelled trips are returned.  
+* The <b>service date</b> parameter and the api path must be specified in order to return records for a particular day.  
+* All other parameters are optional. 
+* The records are sorted in descending order with the most recent entry being listed first (if no other filters are specified). 
+* The upper bound for record limit defaults to 5000 (this number is configurable by system administrators) if the record limit is not specified or is more than 5000 in the record limit parameter. 
+
+
+===Options===
+{|
+!Argument!!Example Value !!Description!!Required
+|-
+|serviceDate || 2022-03-08 || Service date in yyyy-mm-dd format || Yes
+|-
+|numberOfRecords  || 100  || max number of records to return  || No
+|-
+|trip || MTABC_32058871-YOPA2-YO_A2-Weekday-01  || fully agency-qualified trip id  || No
+|-
+|block || MTABC_YOPA2-YO_A2-Weekday-01_6161905 || fully agency-qualified block id || No
+|}
+
+===Response===
+The API defaults to returning a JSON response of the data:
+```
+{
+	"records": [{
+			"id": 140417,
+			"recordTimeStamp": 1646753365992,
+			"block": "MTABC_YOPA2-YO_A2-Weekday-01_6161905",
+			"trip": "MTABC_32058871-YOPA2-YO_A2-Weekday-01",
+			"status": "uncanceled",
+			"timestamp": "2022-03-08T12:24:43",
+			"scheduledPullOut": "2022-03-08T08:55:00",
+			"serviceDate": "2022-03-08",
+			"route": "BXM1",
+			"routeId": "MTABC_BXM3",
+			"firstStopId": "MTA_985006",
+			"firstStopDepartureTime": "09:05:00",
+			"lastStopArrivalTime": "10:29:00"
+		},
+		{
+			"id": 140382,
+			"recordTimeStamp": 1646747145115,
+			"block": "MTABC_YOPA2-YO_A2-Weekday-01_6161905",
+			"trip": "MTABC_32058871-YOPA2-YO_A2-Weekday-01",
+			"status": "canceled",
+			"timestamp": "2022-03-08T12:24:43",
+			"scheduledPullOut": "2022-03-08T08:55:00",
+			"serviceDate": "2022-03-08",
+			"route": "BXM1",
+			"routeId": "MTABC_BXM3",
+			"firstStopId": "MTA_985006",
+			"firstStopDepartureTime": "09:05:00",
+			"lastStopArrivalTime": "10:29:00"
+		}
+	],
+	"status": "OK"
+}
+```
