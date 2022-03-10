@@ -1,4 +1,7 @@
-This API returns archived information about trips that have been cancelled and uncancelled. A new archived cancelled trip record is created every time a trip is newly designated as cancelled. A new archived uncancelled record if a cancelled record is no longer available for a particular trip which can happen if a vehicle is able to fulfill the trip or if the trip is no longer scheduled. Uncancelled trip records are copies of cancelled trip records with updated statuses. 
+This API returns archived information about trips that have been cancelled and uncancelled. 
+
+A new archived <b>cancelled</b> trip record is created when a trip is newly marked as cancelled. 
+If a trip is no longer marked as cancelled, which can happen if a vehicle is able to fulfill the trip or if the current time is after the trip's scheduled completion time, a new <b>uncancelled</b> trip record is created. 
 
 ===Call===
 <code>(archive component)/api/cancelled-trips/{serviceDate}/list</code>
