@@ -7,6 +7,7 @@ That happens under the following conditions:
 * If the current time is after the first trip's scheduled completion time, .
 
 An uncanceled record's field values are identical to the corresponding canceled record, except for the status field.
+
 ===Call===
 <code>(archive component)/api/cancelled-trips/{serviceDate}/list</code>
 
