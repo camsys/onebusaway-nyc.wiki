@@ -1,17 +1,17 @@
 This API returns a list of historical cancelled and uncancelled trip records.
 
-A new <b>cancelled</b> trip record is created when a trip is newly marked as cancelled. 
+A new <b>cancelled</b> trip record is created by the archiver component when a trip is newly marked as cancelled. 
 If a trip is no longer marked as cancelled, which can happen if a vehicle is able to fulfill the trip or if the current time is after the trip's scheduled completion time, a new <b>uncancelled</b> trip record is created. 
 
 ===Call===
 <code>(archive component)/api/cancelled-trips/{serviceDate}/list</code>
 
 * One or more arguments may be passed in the URL to filter which cancelled trips are returned.  
-* The <b>service date</b> parameter and the api path must be specified in order to return records for a particular day.  
+* The <b>service date</b> parameter and the API path must be specified in order to return records for a particular day.  
 * All other parameters are optional. 
-* The records are sorted in descending order with the most recent entry being listed first (if no other filters are specified). 
+* The records are sorted in descending order with the most recent entry being listed first. 
 * The upper bound for record limit defaults to 5000 (this number is configurable by system administrators) if the record limit is not specified or is more than 5000 in the record limit parameter. 
-
+* For more information on the archive component vist this link: https://github.com/camsys/onebusaway-nyc/wiki/Archive 
 
 ===Options===
 {|
@@ -26,8 +26,11 @@ If a trip is no longer marked as cancelled, which can happen if a vehicle is abl
 |block || MTABC_YOPA2-YO_A2-Weekday-01_6161905 || fully agency-qualified block id || No
 |}
 
+===Sample Call===
+http://localhost/api/cancelled-trips/2022-03-10/list?numberOfRecords-100&trip=MTABC_32058871-YOPA2-YO_A2-Weekday-01
+
 ===Response===
-The API defaults to returning a JSON response of the data:
+The API returns a JSON response of the data:
 ```
 {
 	"records": [{
