@@ -11,6 +11,8 @@ If a trip is no longer marked as cancelled, which can happen if a vehicle is abl
 * All other parameters are optional. 
 * The records are sorted in descending order with the most recent entry being listed first. 
 * The upper bound for record limit defaults to 5000 (this number is configurable by system administrators) if the record limit is not specified or is more than 5000 in the record limit parameter. 
+* For more information on the archive component vist this link: https://github.com/camsys/onebusaway-nyc/wiki/Archive 
+
 
 ===Options===
 {|
