@@ -28,7 +28,7 @@ If a trip is no longer marked as cancelled, which can happen if a vehicle is abl
 |}
 
 ===Sample Call===
-http://localhost/api/cancelled-trips/2022-03-10/list?numberOfRecords-100&trip=MTABC_32058871-YOPA2-YO_A2-Weekday-01
+http://localhost/api/cancelled-trips/2022-03-10/list?numberOfRecords=100&trip=MTABC_32058871-YOPA2-YO_A2-Weekday-01
 
 ===Response===
 The API returns a JSON response of the data:
