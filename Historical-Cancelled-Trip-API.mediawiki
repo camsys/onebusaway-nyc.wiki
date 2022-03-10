@@ -4,10 +4,10 @@ The archiver component creates a new <b>cancelled</b> trip record when block is 
 It creates a a new corresponding <b>uncancelled</b> trip record when the corresponding trip is removed from the CAPI list.
 That happens under the following conditions:
 * A Yard Dispatcher fills the block, or
-* If the current time is after the first trip's scheduled completion time, .
+* If the current time is after the first trip's scheduled completion time.
 
 An uncanceled record's field values are identical to the corresponding canceled record, except for the status field.
-
+<br/><br/>
 ===Call===
 <code>(archive component)/api/cancelled-trips/{serviceDate}/list</code>
 
