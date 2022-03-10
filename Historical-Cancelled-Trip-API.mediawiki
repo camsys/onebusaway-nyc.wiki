@@ -1,8 +1,12 @@
-This API returns a list of historical cancelled and uncancelled trip records.
+The archiver component exposes the historical record of canceled and uncanceled blocks through this API.
 
-A new <b>cancelled</b> trip record is created by the archiver component when a trip is newly marked as cancelled. 
-If a trip is no longer marked as cancelled, which can happen if a vehicle is able to fulfill the trip or if the current time is after the trip's scheduled completion time, a new <b>uncancelled</b> trip record is created. 
+The archiver component creates a new <b>cancelled</b> trip record when block is first added to CAPI list.
+It creates a a new corresponding <b>uncancelled</b> trip record when the corresponding trip is removed from the CAPI list.
+That happens under the following conditions:
+* A Yard Dispatcher fills the block, or
+* If the current time is after the first trip's scheduled completion time, .
 
+An uncanceled record's field values are identical to the corresponding canceled record, except for the status field.
 ===Call===
 <code>(archive component)/api/cancelled-trips/{serviceDate}/list</code>
 
