@@ -23,6 +23,7 @@ Reporting has several areas of concern.  In each case, the message data is trivi
 - output of the inference engine in [serialized JSON format](https://github.com/camsys/onebusaway-nyc/wiki/Inferred-Bus-Data)
 - crew and dispatch data in [TCIP format](https://github.com/camsys/onebusaway-nyc/wiki/Crew-Assignment-Data)
 - depot assignment data in [TCIP format](https://github.com/camsys/onebusaway-nyc/wiki/Depot-Data)
+- cancelled trip data in [serialized JSON format](https://github.com/camsys/onebusaway-nyc/wiki/Historical-Cancelled-Trip-API)
 
 Data not stored by the archiver:
 - GTFS data; S3 conventions store this
@@ -49,6 +50,8 @@ Below are some of the key classes of the onebusaway-nyc-report-archive module:
 * *ArchiveBundleManagementServiceImpl* - Archive specific version of BundleManagementService; needs to be timezone aware.  
 * *HistoricalRecordsResource* - Web service resource for historical operational API. Provides methods that serve requests for fetching historical records.
 * *LastKnownLocationResource* - Web service resource for operational API. Provides methods that serve requests for fetching vehicle last known location records.
+* *CancelledTripDao* - Retrieve historical cancelled trip records from the database.  This service parallels the HistoricalRecordsDao in providing historical records for the historical cancelled trips API.
+* *HistoricalCancelledTripRecordsResource* - Provides an API to retrieve cancelled trips by service date.
 
 
 ## Real-Time and Inference Archiving
@@ -102,6 +105,26 @@ Realtime data is archived into [obanyc_cclocationreport and obanyc_inferredlocat
     | service_date   | date         | NO   |     | NULL    |       |
     | vehicle_id     | int(11)      | NO   |     | NULL    |       |
     +----------------+--------------+------+-----+---------+-------+
+
+### Cancelled Trips
+    +------------------------+--------------+------+-----+---------+----------------+
+    | Field                  | Type         | Null | Key | Default | Extra          |
+    +------------------------+--------------+------+-----+---------+----------------+
+    | id                     | bigint(20)   | NO   | PRI | NULL    | auto_increment |
+    | block                  | varchar(255) | YES  | MUL | NULL    |                |
+    | firstStopDepartureTime | time         | YES  |     | NULL    |                |
+    | firstStopId            | varchar(255) | YES  |     | NULL    |                |
+    | lastStopArrivalTime    | time         | YES  |     | NULL    |                |
+    | record_timestamp       | bigint(20)   | NO   |     | NULL    |                |
+    | route                  | varchar(255) | YES  |     | NULL    |                |
+    | routeId                | varchar(255) | YES  |     | NULL    |                |
+    | scheduledPullOut       | varchar(255) | YES  |     | NULL    |                |
+    | serviceDate            | date         | YES  | MUL | NULL    |                |
+    | status                 | varchar(255) | NO   |     | NULL    |                |
+    | timestamp              | datetime     | NO   | PRI | NULL    |                |
+    | trip                   | varchar(255) | NO   | MUL | NULL    |                |
+    +------------------------+--------------+------+-----+---------+----------------+
+
 
 ## Schema Change Strategies
 1. Create slave database from backup of master
